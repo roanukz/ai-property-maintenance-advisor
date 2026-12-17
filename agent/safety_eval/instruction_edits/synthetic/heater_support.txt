@@ -1,0 +1,4 @@
+Brennick S-200 spa: owner support. The water is not warming up.
+1. Check that the set temperature on the top control is above the water temperature.
+2. Run the heat test. With the cover on, open the Brennick app on your phone and tap HEAT TEST. The spa heater runs for 60 seconds. If the water temperature on the display rises by 1 degree or more, the spa only needs more time.
+3. If the water temperature does not rise, stop using the spa and book a Brennick service visit.

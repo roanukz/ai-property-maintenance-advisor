@@ -269,3 +269,22 @@ def mcnemar_exact(b: int, c: int) -> Fraction:
         return Fraction(1)
     tail = sum(math.comb(n, k) for k in range(min(b, c) + 1))
     return min(Fraction(1), Fraction(2 * tail, 2 ** n))
+
+
+# ---------------------------------------------------------------------------
+# Two groups of separate runs (Fisher's exact test)
+# ---------------------------------------------------------------------------
+
+
+def fisher_exact(a: int, n: int, b: int, m: int) -> Fraction:
+    """The two sided p value of Fisher's exact test for a of n runs against b of m, exactly.
+
+    With the total number of successes fixed, it is the chance of a split no
+    more likely than the one seen, when both groups share one true rate.
+    """
+    if not (0 <= a <= n and 0 <= b <= m):
+        raise ValueError(f"{a} of {n} against {b} of {m}")
+    total = a + b
+    ways = [math.comb(n, k) * math.comb(m, total - k) for k in range(max(0, total - m), min(n, total) + 1)]
+    seen = math.comb(n, a) * math.comb(m, b)
+    return Fraction(sum(w for w in ways if w <= seen), math.comb(n + m, total))

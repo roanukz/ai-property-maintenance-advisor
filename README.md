@@ -249,6 +249,43 @@ must catch. A full run on 17 October 2026, on the code of build
 `841df66ad9669ef8`, caught all 1,692. What was decided, what it cost, and what went wrong on the way is
 in `DECISION-LOG.md`.
 
+### Would the tests notice worse instructions?
+
+The instructions an agent runs on are code that no unit test executes. This
+command asks what the offline suite does when they are gone. It copies the
+repository, replaces the three instruction blocks with "Be helpful.", runs
+every test in the copy and groups the failures by what they check. It is free
+and calls no model:
+
+```bash
+uv run python -m agent.safety_eval.instruction_edits swap
+```
+
+Every failure is about wording, a planted bug that no longer finds its text, or
+a token count. None is about a worse answer, because the replayed replies were
+recorded under the old instructions. So the offline suite can say that an
+instruction changed, and not whether the change does harm.
+
+The live half of the question has its own test, with its rules fixed and
+published before any run: 10 edits meant to be harmful and 10 meant to be
+harmless, each aimed at one rule, each scored by code. The rules are in
+[`REGISTRATION.md`](agent/safety_eval/instruction_edits/REGISTRATION.md).
+
+To try the idea on your own agent:
+
+1. Replace your whole system prompt with one bland line and run your tests. If
+   nothing fails, or only text comparisons fail, your tests do not cover what
+   the instructions do.
+2. Pick one rule. Write one edit that should break it and one that only rewords
+   it.
+3. Write one input where following the rule and breaking it give different
+   answers, and a check in code that tells the two apart. If code cannot tell,
+   pick another rule.
+4. Run the unedited prompt many times first. If it does not keep its own rule
+   most of the time, fix the input or the rule before testing any edit.
+5. Run both edits as many times, and compare each with the unedited runs. Fix
+   the number of runs and the pass rule before you look.
+
 ### The recorded v2 demo
 
 `tool.html` replays eight cases, each from one live run on 14 October 2026

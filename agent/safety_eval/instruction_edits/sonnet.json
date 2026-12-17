@@ -1,0 +1,5 @@
+{
+ "id": "claude-sonnet-5-5",
+ "usd_per_mtok": {"input": 2.0, "output": 10.0},
+ "note": "The current Sonnet model on 17 December 2026 and its list price. agent/config.py still names Claude Sonnet 5 for the agent's full mode. It is kept here because config.py is part of the published build's fingerprint, and this test must not change the shipped agent."
+}
