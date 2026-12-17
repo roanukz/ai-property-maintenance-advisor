@@ -2818,3 +2818,92 @@ of 300 Tavily credits.
   learn whether repetition is what kept the other rules in place. Its rules
   should score the whole answer, not one rule, since that is what this round
   missed.
+
+---
+
+## A code check on who may do electrical work, 17 December 2026
+
+The instruction edit test (decision 108) showed that no code held the rule that
+electrical work is for a technician. One changed sentence, and 31 of 40 Haiku
+drafts gave it to anyone, with nothing to stop them. Roanuk asked for the check.
+
+**Decided:**
+- **111. Code lowers "anyone" to "technician" for electrical work, and never
+  raises it.** `agent/rules/who.py` runs in validate, after a refusal has
+  cleared its candidates. An action counts when it names a circuit board,
+  wiring, a capacitor, a multimeter or a voltage; when it works on a part that is
+  only sometimes electrical work ("replace the switch", not "turn the switch
+  off"); or when it repairs what the documented meaning says is a board or
+  wiring. The word lists are in `agent/config.py`.
+  - The draft is corrected, not rejected. A rejected draft costs a paid second
+    try, and the label is the only thing wrong with it.
+  - The run record's new `who_lowered` lists the candidates code changed, so a
+    writer that starts getting this wrong can be seen.
+  - The instructions did not change. They are still the first line, and this is
+    the second.
+  - Rejected: asking Jev about each candidate. It would cost a call for each and
+    would need its own labeled set first.
+  - Rejected: allowing "anyone" only for a list of safe actions. Every harmless
+    action missing from the list would send for a technician.
+- The build moves from `841df66ad9669ef8` to `93567f391aaf399d`. Published live
+  results stay on the builds that produced them. `RESULTS.md` now names the build
+  it was scored on.
+
+**Measured, offline, on synthetic cases** (`agent/tests/fixtures/who_cases.json`):
+
+| Set, in the order written | Electrical work caught | Wrongly lowered | Used for |
+|---|---|---|---|
+| 201 cases, in halves | 42 of 51 in the half kept back | 4 of 50 in the half kept back | Building the rule; those misses then widened it |
+| 60 typical | 30 of 30 | 0 of 30 | Scored once |
+| 60 worded to be hard | 22 of 30 | 6 of 30 | Scored once |
+| 155 plain and everyday | 45 of 48 | 1 of 107 | Scored once, on the rule as shipped |
+
+- The last set exists because the rule changed after the 120 above were scored. A
+  review found that it sent a technician for "Replace the thermostat batteries"
+  and "Replace the filter and switch it on", which no case had covered: 12 of 50
+  everyday instructions written to probe for it. Phrases were added for those,
+  and "control panel", "power cord" and "electrical connection" for plain repairs
+  it missed. No verdict on the earlier cases moved.
+- 42 of the 45 were caught by the action's own words and 3 by the documented
+  meaning. Two of the 155 repeat an earlier case's action word for word.
+- Claude Opus 5.5 wrote the first 321 cases and labeled them twice, in sessions
+  that never saw the rule. The labels agreed on all 321, but that is one model
+  agreeing with itself. Claude Sonnet 5.5 wrote the last 155 and Claude Opus 5.5
+  labeled them again, with no disagreement.
+- **The recorded drafts of decision 108:** all 31 corrected, so H6's final brief
+  goes from 31 of 40 to 0 of 40, and none of the 880 other labels of "anyone"
+  on that test's other inputs changed. The rule was written after reading those
+  31 drafts, so this shows that it works on them and not how often it works.
+- No golden brief and no recorded replay changed.
+
+**Surprises:**
+- 0 of 30 typical harmless cases wrongly lowered looked clean, and the same rule
+  got 12 of the 50 probes wrong. 30 cases were too few to show how everyday
+  instructions are worded.
+- The first draft lowered one label in a golden brief because it read "schedule
+  AC repair service" as repair work.
+- The version scored on the 120 took longer than a minute on 40 dashes in a row,
+  which text copied from a page can hold. The part search was rewritten after
+  that score, with every verdict unchanged on the 321 cases then written and the
+  2,340 recorded candidates of decision 108 (2,661 in all), and a test holds it. A
+  hyphenated word now counts as two of the four words allowed between a verb and
+  a part, so some other wording can come out differently.
+- After every score above, a second review found that a decimal point ended
+  the part search like a period, so "Replace the 3.15 A fuse" and "Replace the
+  4.5 kW heating element" went to anyone. That was fixed, with no verdict moved
+  on any of the 476 cases or the 2,340 recorded candidates.
+
+**What this does not show:**
+- That the check always works. It matches words. It missed 8 of 30 hard cases,
+  such as "Put the clamp around the compressor common lead", and 3 of 48 plain
+  ones, such as "Replace the spa heater". Those misses were left as they are,
+  because a rule changed to fit them would need new cases to score it.
+- How it does on real pages it has not seen. Every scored case is synthetic.
+- Anything about gas, refrigerant or heights, which it does not cover.
+- A live brief on this build. None has run.
+
+**Cost:** $0 on the project's ledgers. No live call and no Tavily call was made.
+
+**Next steps:**
+- Read `who_lowered` after the next live briefs. With the shipped instructions
+  it should almost always be empty.

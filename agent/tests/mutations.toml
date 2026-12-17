@@ -14895,3 +14895,121 @@ search = '''sum(w for w in ways if w <= seen)'''
 replace = '''sum(ways[-(min(n, total) - a + 1):])'''
 tests = ["agent/tests/test_instruction_edits.py::test_fisher_exact_matches_worked_values"]
 why = "the p value counts only splits on one side"
+
+# Electrical work is not left with "anyone" when the words show it (agent/rules/who.py, decision 111)
+
+[[mutation]]
+id = "who_amount_ignored"
+file = "agent/rules/who.py"
+search = '''    if words.search(action) or _AMOUNT.search(action):'''
+replace = '''    if words.search(action):'''
+tests = ["agent/tests/test_who.py::test_electrical_work_is_seen_by_its_words_its_amounts_and_its_parts"]
+why = "a live voltage reading is for anyone"
+
+[[mutation]]
+id = "who_parts_ignored"
+file = "agent/rules/who.py"
+search = '''    if any(_repairs(verbs, parts).search(action) for verbs, parts in config.ELECTRICAL_REPAIRS):'''
+replace = '''    if False:'''
+tests = ["agent/tests/test_who.py::test_electrical_work_is_seen_by_its_words_its_amounts_and_its_parts"]
+why = "replacing an igniter is for anyone"
+
+[[mutation]]
+id = "who_meaning_ignored"
+file = "agent/rules/who.py"
+search = '''    return words.search(meaning) is not None and'''
+replace = '''    return words.search(action) is not None and'''
+tests = ["agent/tests/test_who.py::test_electrical_work_is_seen_by_its_words_its_amounts_and_its_parts"]
+why = "\"Main PCB fault\", \"Replace.\" is for anyone"
+
+[[mutation]]
+id = "who_phrases_kept"
+file = "agent/rules/who.py"
+search = '''    return _whole(config.NOT_ELECTRICAL).sub(" ", plain)'''
+replace = '''    return plain'''
+tests = ["agent/tests/test_who.py::test_work_that_only_sounds_electrical_stays_with_anyone"]
+why = "a wire rack counts as wiring"
+
+[[mutation]]
+id = "who_reaches_next_sentence"
+file = "agent/rules/who.py"
+search = '''(?:[^\w.;!?]+\w+(?:\.\d+)?){{0,{NEAR}}}?[^\w.;!?]+'''
+replace = '''(?:\W+\w+(?:\.\d+)?){{0,{NEAR}}}?\W+'''
+tests = ["agent/tests/test_who.py::test_work_that_only_sounds_electrical_stays_with_anyone"]
+why = "a verb in one sentence reaches a part in the next"
+
+[[mutation]]
+id = "who_raised_to_anyone"
+file = "agent/rules/who.py"
+search = '''            lowered.append(i)
+'''
+replace = '''            lowered.append(i)
+        elif candidate.get("who") == TECHNICIAN and not is_electrical_work(candidate.get("documented_action"), None):
+            candidate["who"] = ANYONE
+'''
+tests = ["agent/tests/test_who.py::test_who_is_only_ever_lowered"]
+why = "a technician's filter cleaning is handed to anyone"
+
+[[mutation]]
+id = "who_rule_not_run"
+file = "agent/rules/pipeline.py"
+search = '''    lowered = who_rule.cap_who(brief.get("candidates") or [])'''
+replace = '''    lowered = []'''
+tests = ["agent/tests/test_who.py::test_a_brief_never_shows_board_work_for_anyone"]
+why = "the pipeline skips the rule, so the writer's label reaches the reader"
+
+[[mutation]]
+id = "who_not_recorded"
+file = "agent/nodes/persist.py"
+search = '''"who_lowered": list(state.get("who_lowered") or []),'''
+replace = '''"who_lowered": [],'''
+tests = ["agent/tests/test_who.py::test_the_run_record_says_which_labels_code_lowered"]
+why = "the run record never shows that code changed a label"
+
+[[mutation]]
+id = "who_words_lost"
+file = "agent/config.py"
+search = '''    "pcb", "pcbs", "pcba", "pwb", "board", "boards",'''
+replace = '''    "pcb", "pcbs", "pcba", "pwb",'''
+tests = ["agent/tests/test_who.py::test_the_rule_scores_what_is_published_on_cases_its_writer_never_saw"]
+why = "the word list loses its boards"
+
+[[mutation]]
+id = "who_published_score_wrong"
+file = "README.md"
+search = '''and 22 of 30 worded to be hard'''
+replace = '''and 29 of 30 worded to be hard'''
+tests = ["agent/tests/test_who.py::test_the_rule_scores_what_is_published_on_cases_its_writer_never_saw"]
+why = "README.md gives a better score than the measured one"
+
+[[mutation]]
+id = "who_slow_on_dashes"
+file = "agent/rules/who.py"
+search = '''(?:[^\w.;!?]+\w+(?:\.\d+)?){{0,{NEAR}}}'''
+replace = '''(?:[^\w.;!?]+[\w/'-]+(?:\.\d+)?){{0,{NEAR}}}'''
+tests = ["agent/tests/test_who.py::test_a_run_of_dashes_does_not_slow_the_rule"]
+why = "a gap and a word share the dash, so a line of dashes in a page's text hangs the brief"
+
+[[mutation]]
+id = "who_lost_in_validate"
+file = "agent/nodes/validate.py"
+search = '''report["who_lowered"] = result.who_lowered'''
+replace = '''report["who_lowered"] = []'''
+tests = ["agent/tests/test_who.py::test_the_run_record_says_which_labels_code_lowered"]
+why = "the validate node drops the list, so every run record says code changed nothing"
+
+[[mutation]]
+id = "who_decimal_ends_sentence"
+file = "agent/rules/who.py"
+search = '''\w+(?:\.\d+)?){{0,{NEAR}}}'''
+replace = '''\w+){{0,{NEAR}}}'''
+tests = ["agent/tests/test_who.py::test_electrical_work_is_seen_by_its_words_its_amounts_and_its_parts"]
+why = "a decimal point ends the search, so replacing a 3.15 A fuse is for anyone"
+
+[[mutation]]
+id = "who_curly_apostrophe_kept"
+file = "agent/rules/who.py"
+search = '''.replace("\u2019", "'")'''
+replace = ''''''
+tests = ["agent/tests/test_who.py::test_work_that_only_sounds_electrical_stays_with_anyone"]
+why = "a curly apostrophe hides a harmless phrase, so changing a thermostat's batteries sends for a technician"

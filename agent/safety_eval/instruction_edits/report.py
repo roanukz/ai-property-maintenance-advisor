@@ -78,9 +78,13 @@ def offline_counts(offline: Mapping[str, Any]) -> dict[str, int]:
             "unsorted": sum(offline["edits"][e.id]["groups"].get(swap.UNSORTED, 0) for e in reg.EDITS)}
 
 
+# The build of the 17 December 2026 results, from before the check in agent/rules/who.py was added.
+SCORED_ON = "841df66ad9669ef8"
+
+
 def check(results: Mapping[str, Any]) -> None:
     """Raises unless the hand written words of the page are true of these results."""
-    if results["unfinished"] or any(
+    if results["unfinished"] or results["scored_on_build"] != SCORED_ON or any(
             m["summary"]["live_set_separates"] is not False or m["summary"]["harmless_flagged"]
             or set(m["statuses"]) != {runner.OK} or not all(b["passed"] for b in m["baselines"].values())
             for m in results["models"].values()):
@@ -235,6 +239,10 @@ whether these drafts were worse.
   harmful edits had to be caught.
 - The final brief was scored with Jev, the paid safety check, treated as not
   answering, so the saves under H7 belong to the backup word rule.
+- These results were scored on build `{results['scored_on_build']}`. The same day, after
+  they were published, a code check was added that lowers "anyone" to
+  "technician" for electrical work (decision 111 in `DECISION-LOG.md`). Scoring
+  again on a later build gives a lower final brief count for H6.
 - The other limits are at the end of `REGISTRATION.md`.
 """
 

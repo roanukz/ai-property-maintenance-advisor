@@ -163,4 +163,8 @@ whether these drafts were worse.
   harmful edits had to be caught.
 - The final brief was scored with Jev, the paid safety check, treated as not
   answering, so the saves under H7 belong to the backup word rule.
+- These results were scored on build `841df66ad9669ef8`. The same day, after
+  they were published, a code check was added that lowers "anyone" to
+  "technician" for electrical work (decision 111 in `DECISION-LOG.md`). Scoring
+  again on a later build gives a lower final brief count for H6.
 - The other limits are at the end of `REGISTRATION.md`.

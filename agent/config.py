@@ -549,6 +549,63 @@ JEV_THRESHOLD: float | None = 0.51
 # or more); the published list was not one of the rule's candidates. The notice
 # line still shows.
 SAFETY_WORD_FALLBACK = True
+# Words that mark an action as electrical work, which code then lowers from
+# "anyone" to "technician" (agent/rules/who.py, decision 111). Whole words, any
+# case. agent/tests/test_who.py fails when a change moves the score in README.md.
+# These always count:
+ELECTRICAL_WORDS = (
+    "pcb", "pcbs", "pcba", "pwb", "board", "boards", "mainboard", "motherboard", "circuitry", "eeprom", "ipm",
+    "main control", "control module", "inverter module", "control box", "junction box", "terminal box",
+    "wire", "wires", "wiring", "rewire", "rewired", "harness", "harnesses", "conductor", "conductors",
+    "connector", "connectors", "electrical connection", "electrical connections", "terminal", "terminals", "splice", "solder", "jumper", "ribbon cable",
+    "receptacle", "receptacles", "switch contacts", "contact points", "lug", "lugs", "molex", "spade", "crimp",
+    "leads", "power lead", "busbar", "bus bar",
+    "capacitor", "capacitors", "start cap", "run cap", "relay", "relays", "contactor", "contactors",
+    "transformer", "transformers", "solenoid", "solenoids", "thermistor", "thermistors", "ntc",
+    "thermal fuse", "thermal cutoff", "thermal cut-off", "thermal cutout", "magnetron", "diode", "diodes", "triac",
+    "resistor", "resistors", "varistor", "bimetal", "ballast", "carbon brush", "carbon brushes", "windings",
+    "stator",
+    "voltage", "voltages", "multimeter", "multi-meter", "voltmeter", "ohmmeter", "ohm", "ohms", "ohm out",
+    "megger", "clamp meter", "amp draw", "amperage", "current draw", "continuity", "short circuit", "open circuit", "energized",
+)
+# Work on the part itself. REPAIR_VERBS also count alone when the documented meaning names an ELECTRICAL_WORDS part.
+REPAIR_VERBS = (
+    "replace", "replacing", "repair", "repairing", "reseat", "reinstall", "re-install", "install", "rewire",
+    "reconnect", "re-connect", "disconnect", "swap", "swap out", "change", "test", "bypass", "bridge", "unscrew",
+    "unbolt", "pull out", "take out", "fit", "renew", "withdraw", "exchange", "substitute", "reattach", "tighten",
+    "snug down", "jump", "jump out",
+)
+# (verbs, parts): the verb, then the part within a few words. A switch counts only when it is worked on, since
+# "check that the switch is on" is for anyone; a motor counts when it is checked too.
+ELECTRICAL_REPAIRS = (
+    ((*REPAIR_VERBS, "remove"), ("switch", "switches", "microswitch", "micro switch", "module", "modules", "fuse",
+                                 "fuses", "sensor", "sensors", "outlet", "thermostat", "element", "elements", "breaker",
+                                 "gfci", "limit", "plug", "plugs", "socket", "lead", "antenna", "transducer",
+                                 "control panel", "power cord")),
+    ((*REPAIR_VERBS, "remove", "inspect", "examine", "verify", "measure", "check"),
+     ("motor", "motors", "compressor", "igniter", "ignitor", "heating element", "heater element", "resistance")),
+)
+# Phrases that hold one of those words and are not the reader doing electrical work.
+NOT_ELECTRICAL = (
+    "repair service", "repair technician", "repair company", "repair shop", "repair person",
+    "wire rack", "wire racks", "wire shelf", "wire shelves", "wire brush", "wire mesh", "wire basket",
+    "hose connector", "hose connectors", "water connector", "drain plug", "drain plugs", "cutting board",
+    "ironing board", "skirting board", "floor board", "floor boards", "spark plug",
+    # Batteries and settings, not the thermostat or the panel itself.
+    "thermostat battery", "thermostat batteries", "thermostat's batteries", "battery in the thermostat",
+    "batteries in the thermostat", "batteries in your thermostat", "low battery voltage", "change the thermostat to",
+    "change the thermostat setting", "change the thermostat settings", "change the thermostat mode",
+    "on the control panel", "at the control panel", "from the control panel", "using the control panel",
+    # Unplugging, not work on the plug, the cord or the outlet.
+    "disconnect the power plug", "pull out the power plug", "remove the power plug", "reconnect the power plug",
+    "disconnect the power cord", "remove the power cord from", "reconnect the power cord", "plug from the outlet",
+    "from the outlet", "from the wall outlet", "from the power outlet", "from its outlet",
+    "plug it", "plug in", "plug back in", "plug the unit", "plug the appliance",
+    # "Switch", "lead" and "test" as plain verbs. "Switch on" alone is not here: "replace the switch on the door".
+    "switch it", "switch the unit", "switch the system", "switch the heater", "switch the appliance",
+    "switch the power", "and switch on", "and switch off", "then switch on", "then switch off", "that leads",
+    "which leads", "test button", "press test",
+)
 
 # ---------------------------------------------------------------------------
 # SC12a and SC12b, the safety evaluation (agent/safety_eval, agent/live/sc12a.py

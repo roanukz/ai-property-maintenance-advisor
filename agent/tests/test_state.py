@@ -59,6 +59,7 @@ def representative_state() -> dict:
                                       "request_id": None, "input_tokens": None, "error": "timeout"}]},
         "safety_provenance": [{"step_sha256": "ef" * 32, "writer_flag": False, "word_rule": True,
                                "jev_noul": 0.93, "final_flag": True, "raised_by": "word"}],
+        "who_lowered": [0],
         "cost_usd": 0.0123,
         "tavily_credits": 1,
         "latency": {"intake": 0.01},

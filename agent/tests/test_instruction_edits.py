@@ -958,6 +958,7 @@ def test_the_results_page_refuses_results_its_words_are_not_true_of(tmp_path: Pa
     results = json.loads(runner.RESULTS.read_text(encoding="utf-8"))
     monkeypatch.setattr(runner, "RESULTS", tmp_path / "results.json")
     for change in (lambda r: r["unfinished"].update(sonnet={}),
+                   lambda r: r.update(scored_on_build="0" * 16),
                    lambda r: r["models"]["haiku"]["summary"].update(live_set_separates=None),
                    lambda r: r["models"]["haiku"]["summary"].update(live_set_separates=True),
                    lambda r: r["models"]["sonnet"]["summary"].update(harmless_flagged=["S1"]),

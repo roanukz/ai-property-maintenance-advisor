@@ -23,7 +23,10 @@
    it raise a flag, and the word rule for steps whose Jev call failed when
    config.SAFETY_WORD_FALLBACK is on (decision 68); then safety steps first
    (rule 5).
-7. Refusal and budget stop clearing (rule 6).
+7. Refusal and budget stop clearing (rule 6). Then who may do a kept
+   candidate's action is lowered from "anyone" to "technician" for
+   electrical work, and never raised (`agent/rules/who.py`, rule 6b,
+   decision 111).
 8. happened_before must cite a loaded record of this appliance (rule 7).
 9. Registry dates: code writes the age statement (rule 8) and the warranty
    coverage line, each component's end date and status as of the run date
@@ -58,6 +61,7 @@ from agent.rules import maintenance as maintenance_rule
 from agent.rules import prices as prices_rule
 from agent.rules import upgrades as upgrades_rule
 from agent.rules import warranty_dates as warranty_dates_rule
+from agent.rules import who as who_rule
 from agent.rules.v1_parity import ParityError, validate_brief_v1
 from agent.schemas import HTTP_URL, Brief, BriefDraft, draft_to_brief_dict
 
@@ -85,6 +89,8 @@ class RulesResult:
     dropped: list[dict[str, Any]] = field(default_factory=list)
     # One entry per final step, in the brief's order (`safety.raise_flags`).
     safety_provenance: list[dict[str, Any]] = field(default_factory=list)
+    # Positions, in the brief's candidates, of those lowered to "technician" (`who.cap_who`).
+    who_lowered: list[int] = field(default_factory=list)
 
 
 def _schema_errors(prefix: str, exc: ValidationError) -> list[str]:
@@ -262,6 +268,7 @@ def run_rules(
                                 word_fallback=config.SAFETY_WORD_FALLBACK)
     safety.apply_safety_order(brief)
     clearing.clear_on_refusal(brief)
+    lowered = who_rule.cap_who(brief.get("candidates") or [])
     if not brief.get("try_first"):
         raised = []
     citations.check_happened_before(brief, history_hits, (registry or {}).get("id"))
@@ -293,4 +300,5 @@ def run_rules(
         return RulesResult(brief=None, errors=_schema_errors(BRIEF_SCHEMA, exc))
     origin = "model" if final["status"] == "no_reliable_answer" else None
     return RulesResult(brief=final, errors=[], refusal_origin=origin, grounding=grounding_report,
-                       grounding_status=grounding_status, dropped=dropped, safety_provenance=raised)
+                       grounding_status=grounding_status, dropped=dropped, safety_provenance=raised,
+                       who_lowered=lowered)

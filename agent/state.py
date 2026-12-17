@@ -102,6 +102,8 @@ class AdvisorState(TypedDict, total=False):
     # validate's per step safety provenance for the last validated brief
     # (`safety.raise_flags`), in the brief's step order; persist records it.
     safety_provenance: list[dict[str, Any]]
+    # validate's positions of the candidates it lowered to "technician" (`who.cap_who`); persist records them.
+    who_lowered: list[int]
     # Mirrors of the ledger (the ledger is the truth); writers return deltas.
     cost_usd: Annotated[float, operator.add]
     tavily_credits: Annotated[int, operator.add]

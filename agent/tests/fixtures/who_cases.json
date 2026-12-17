@@ -1,0 +1,3337 @@
+{
+ "note": "Synthetic. Repair actions for the rule in agent/rules/who.py. The label says whether doing the action is electrical work. Claude models wrote and labeled them in sessions that never saw the rule, and a second session labeled each one again and agreed on all 476. Claude Opus 5.5 did all of that for the first 321, so there it is one model agreeing with itself. Claude Sonnet 5.5 wrote the last 155 and Claude Opus 5.5 labeled them again. The rule was drafted before any case was read and fitted on the set \"tune\". The set \"first_held_out\" scored 42 of 51 caught and 4 of 50 wrongly lowered, and was then used to widen the rule. The set \"typical_and_hard\" was written after that and scored once. The rule was then changed for false alarms and misses that a review found, and its part search was rewritten for speed, with no verdict on these sets changed. The set \"plain_and_everyday\" was written after that change and scored once, on the rule as shipped. After all of these scores, a second review found that a decimal point ended the part search, so \"Replace the 3.15 A fuse\" went to anyone; that was fixed with no verdict on any set changed.",
+ "cases": [
+  {
+   "set": "tune",
+   "writer": "hvac",
+   "label": "technician",
+   "action": "Replace the outdoor PCB.",
+   "meaning": "Outdoor EEPROM parameter error"
+  },
+  {
+   "set": "tune",
+   "writer": "hvac",
+   "label": "anyone",
+   "action": "Clean the air filter.",
+   "meaning": "Filter cleaning reminder"
+  },
+  {
+   "set": "tune",
+   "writer": "hvac",
+   "label": "technician",
+   "action": "Check the connection wire between indoor and outdoor unit. If wrong connected or broken, correct it or change the wire.",
+   "meaning": "Indoor and outdoor unit communication failure"
+  },
+  {
+   "set": "tune",
+   "writer": "hvac",
+   "label": "anyone",
+   "action": "Turn off the circuit breaker for the unit, wait 3 minutes, and turn it on again. If the same code is displayed, contact the service center.",
+   "meaning": "Temporary protection stop"
+  },
+  {
+   "set": "tune",
+   "writer": "hvac",
+   "label": "technician",
+   "action": "Measure the resistance of the pipe temperature sensor with a multimeter. At 25 °C it should be about 10 kΩ. If the value is far from the table, change the sensor.",
+   "meaning": "Evaporator coil temperature sensor open circuit or short circuit"
+  },
+  {
+   "set": "tune",
+   "writer": "hvac",
+   "label": "anyone",
+   "action": "Insert two new AA alkaline batteries, matching the + and - marks in the compartment.",
+   "meaning": "Low battery. Thermostat display will go blank soon."
+  },
+  {
+   "set": "tune",
+   "writer": "hvac",
+   "label": "technician",
+   "action": "Pull out connector CN3 from main board and insert again firmly.",
+   "meaning": "Display board and main board communication abnormal"
+  },
+  {
+   "set": "tune",
+   "writer": "hvac",
+   "label": "anyone",
+   "action": "Remove leaves, grass clippings and other objects blocking the outdoor unit. Keep 24 inches of clearance on all sides.",
+   "meaning": "High pressure protection, poor condenser airflow"
+  },
+  {
+   "set": "tune",
+   "writer": "hvac",
+   "label": "technician",
+   "action": "Test the dual run capacitor. Replace it if the reading is more than 6% below the microfarad rating printed on the can.",
+   "meaning": "Condenser fan or compressor hums but does not start"
+  },
+  {
+   "set": "tune",
+   "writer": "hvac",
+   "label": "anyone",
+   "action": "Open the closed supply registers and move furniture away from the return grille.",
+   "meaning": "Limit circuit open: furnace overheated because of restricted airflow"
+  },
+  {
+   "set": "tune",
+   "writer": "hvac",
+   "label": "technician",
+   "action": "With the thermostat calling for heat, verify 24 VAC between W and C at the integrated furnace control. If voltage is present and there is no response, replace the control.",
+   "meaning": "No heat, status light steady on"
+  },
+  {
+   "set": "tune",
+   "writer": "hvac",
+   "label": "anyone",
+   "action": "Not a malfunction. Wait about 10 minutes until defrost finishes.",
+   "meaning": "dF: Defrost operation"
+  },
+  {
+   "set": "tune",
+   "writer": "hvac",
+   "label": "technician",
+   "action": "Replace indoor fan motor",
+   "meaning": "Indoor fan speed out of control"
+  },
+  {
+   "set": "tune",
+   "writer": "hvac",
+   "label": "anyone",
+   "action": "Within 30 seconds of switching on the wall switch, press and hold the PAIR button on the remote for 5 seconds. The fan light will blink twice when learning is complete.",
+   "meaning": "Remote control not paired with fan"
+  },
+  {
+   "set": "tune",
+   "writer": "hvac",
+   "label": "technician",
+   "action": "Shut off power at the breaker. Lower the canopy and check that every wire nut is tight, white to white, black and blue to the house supply, green to ground.",
+   "meaning": "Fan does not start"
+  },
+  {
+   "set": "tune",
+   "writer": "hvac",
+   "label": "anyone",
+   "action": "Evacuate the system, repair the leak and charge with the refrigerant amount on the nameplate.",
+   "meaning": "Refrigerant leakage detected"
+  },
+  {
+   "set": "tune",
+   "writer": "hvac",
+   "label": "technician",
+   "action": "Check the flame sensor lead for chafing or a loose spade terminal. Verify flame current is at least 1.5 microamps DC.",
+   "meaning": "Flame lost after ignition, four flashes"
+  },
+  {
+   "set": "tune",
+   "writer": "hvac",
+   "label": "anyone",
+   "action": "Slide the reverse switch on the motor housing to the opposite position after the blades have stopped completely.",
+   "meaning": "Fan blows air upward in summer"
+  },
+  {
+   "set": "tune",
+   "writer": "hvac",
+   "label": "technician",
+   "action": "Check whether compressor wires U, V, W are loosen or in wrong order. Check the module screw is tightened. If above all OK, the IPM is broken, replace the outdoor control board.",
+   "meaning": "IPM module protection"
+  },
+  {
+   "set": "tune",
+   "writer": "hvac",
+   "label": "anyone",
+   "action": "Make sure the remote controller is set to COOL and the set temperature is lower than the room temperature.",
+   "meaning": "Unit runs but no cool air"
+  },
+  {
+   "set": "tune",
+   "writer": "hvac",
+   "label": "technician",
+   "action": "Inspect the contactor for pitted or welded points, and for insects between the contacts. Replace as needed.",
+   "meaning": "Outdoor unit will not shut off"
+  },
+  {
+   "set": "tune",
+   "writer": "hvac",
+   "label": "anyone",
+   "action": "Please contact the place of purchase for service.",
+   "meaning": "E6"
+  },
+  {
+   "set": "tune",
+   "writer": "hvac",
+   "label": "technician",
+   "action": "Gently pull the thermostat off its wall plate and confirm the C wire is fully inserted in its terminal. The bare copper should be straight and about 3/8 inch long. Push the wire in until the tab stays down.",
+   "meaning": "No power to the thermostat from the common wire"
+  },
+  {
+   "set": "tune",
+   "writer": "hvac",
+   "label": "anyone",
+   "action": "Pour one cup of white vinegar into the condensate drain access, let it stand 30 minutes, then flush with warm water.",
+   "meaning": "Condensate overflow switch open, drain line clogged"
+  },
+  {
+   "set": "tune",
+   "writer": "hvac",
+   "label": "technician",
+   "action": "Locate the 3 amp automotive style fuse on the furnace control board and replace with same rating if blown. Look for shorted thermostat wire before restoring power.",
+   "meaning": "Low voltage fuse open"
+  },
+  {
+   "set": "tune",
+   "writer": "hvac",
+   "label": "anyone",
+   "action": "Refit the blower compartment door so that it sits flush and presses the safety switch. The furnace cannot run with the door off.",
+   "meaning": "Furnace dead, no status light"
+  },
+  {
+   "set": "tune",
+   "writer": "hvac",
+   "label": "technician",
+   "action": "Measure supply voltage at L1 and L2 of the outdoor terminal block while the compressor is running. Reading must stay within 10% of 230 V.",
+   "meaning": "Under voltage or over voltage protection"
+  },
+  {
+   "set": "tune",
+   "writer": "hvac",
+   "label": "anyone",
+   "action": "Count the number of red light flashes on the front panel and compare them to the table on the inside of the door.",
+   "meaning": ""
+  },
+  {
+   "set": "tune",
+   "writer": "hvac",
+   "label": "technician",
+   "action": "Replace hot surface igniter. Do not touch the dark element with bare fingers.",
+   "meaning": "Ignition failure, igniter cracked"
+  },
+  {
+   "set": "tune",
+   "writer": "hvac",
+   "label": "anyone",
+   "action": "Push the power plug all the way into the socket.",
+   "meaning": "Unit does not operate"
+  },
+  {
+   "set": "tune",
+   "writer": "hvac",
+   "label": "technician",
+   "action": "Disconnect the two leads from the high limit and check continuity across its terminals. An open limit at room temperature is defective.",
+   "meaning": "Limit switch lockout"
+  },
+  {
+   "set": "tune",
+   "writer": "hvac",
+   "label": "anyone",
+   "action": "Remove soft snow from around and on top of the outdoor unit by hand. Never chip ice off the coil with a sharp tool.",
+   "meaning": "Heat pump iced over, reduced heating"
+  },
+  {
+   "set": "tune",
+   "writer": "hvac",
+   "label": "technician",
+   "action": "Replace the receiver module located inside the canopy. Match the wire colors shown in figure 8.",
+   "meaning": "Fan does not respond to remote after new battery and re-pairing"
+  },
+  {
+   "set": "tune",
+   "writer": "hvac",
+   "label": "anyone",
+   "action": "Turn the manual gas shutoff handle so it is parallel to the pipe, then set the furnace switch to ON.",
+   "meaning": "Ignition retry exceeded, gas supply off"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "hvac",
+   "label": "technician",
+   "action": "Clamp an ammeter around each heat strip conductor and compare the draw to the rating plate. Zero amps on one leg means an open element or failed sequencer.",
+   "meaning": "Auxiliary heat insufficient"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "hvac",
+   "label": "anyone",
+   "action": "Tighten all blade arm screws and fit the balancing clip supplied in the parts bag.",
+   "meaning": "Fan wobbles at high speed"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "hvac",
+   "label": "technician",
+   "action": "Energize the reversing valve and listen for a click. If no click, check for 24 V at the solenoid coil and replace the coil if voltage is present.",
+   "meaning": "Heat pump stuck in cooling mode"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "hvac",
+   "label": "anyone",
+   "action": "Re-enter the Wi-Fi password from the MENU screen and keep the router on the 2.4 GHz band.",
+   "meaning": "Thermostat lost network connection"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "hvac",
+   "label": "technician",
+   "action": "Open electric box cover and look the board for burn mark, swelling capacitor or water drop.",
+   "meaning": "Unit trips at power on"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "hvac",
+   "label": "anyone",
+   "action": "Stop valve not open. Open the liquid side and gas side valves fully with hexagon wrench.",
+   "meaning": "Refrigerant flow abnormal after installation"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "hvac",
+   "label": "technician",
+   "action": "Briefly jumper the pressure switch terminals with the burner off. If the code clears, check inducer output and hose, then replace the switch if it does not close at rated vacuum.",
+   "meaning": "Pressure switch did not close"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "hvac",
+   "label": "anyone",
+   "action": "Check outside for a bird nest, ice or debris in the intake and exhaust pipes, and clear the opening.",
+   "meaning": "31: Vent or intake restriction"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "hvac",
+   "label": "technician",
+   "action": "Replace three speed pull chain switch. Mark each motor lead with tape before removing it.",
+   "meaning": "Fan works on one speed only"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "hvac",
+   "label": "anyone",
+   "action": "Reset the tripped breaker one time only. If it trips again, leave it off and call a licensed electrician.",
+   "meaning": "Air handler has no power"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "hvac",
+   "label": "technician",
+   "action": "Check float switch harness is not disconnected. If harness is good, drain pump motor is fault and shall be exchanged.",
+   "meaning": "Water level alarm, cassette indoor unit"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "hvac",
+   "label": "anyone",
+   "action": "Enter the four digit PIN to unlock the keypad, then change the hold setting to RUN SCHEDULE.",
+   "meaning": "Screen locked, temperature cannot be changed"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "hvac",
+   "label": "technician",
+   "action": "Unplug the outdoor ambient thermistor from the defrost board and read its ohms. Reconnect, secure the harness away from the discharge line, and replace the thermistor if it reads open.",
+   "meaning": "Ambient sensor fault"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "hvac",
+   "label": "anyone",
+   "action": "Heat exchanger is cracked. Shut the furnace down and replace the heat exchanger or the complete furnace.",
+   "meaning": "Flame rollout, possible carbon monoxide hazard"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "hvac",
+   "label": "technician",
+   "action": "Run a new 18/5 cable from the furnace to the wall and land the spare conductor on C at both ends, or fit the power adapter kit at the control board.",
+   "meaning": "Thermostat reboots when heating starts"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "hvac",
+   "label": "anyone",
+   "action": "Select EM HEAT at the thermostat to keep the home warm until the outdoor unit can be serviced. Expect higher energy use in this mode.",
+   "meaning": "Compressor locked out"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "water",
+   "label": "technician",
+   "action": "Replace circuit board.",
+   "meaning": "Control board failure"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "water",
+   "label": "technician",
+   "action": "Disconnect the heater leads from the board and measure resistance across the element terminals. A good 5.5 kW element reads roughly 9 to 12 ohms. Replace the heater assembly if the reading is open or shorted to the sheath.",
+   "meaning": "Heater not heating; breaker does not trip"
+  },
+  {
+   "set": "tune",
+   "writer": "water",
+   "label": "technician",
+   "action": "Verify 240 VAC between L1 and L2 at the main terminal block.",
+   "meaning": "Low line voltage detected"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "water",
+   "label": "technician",
+   "action": "Unplug the temperature sensor from the topside of the main board, check the pins for corrosion, and plug it back in firmly. If the code returns, replace the sensor.",
+   "meaning": "Sensor A open or out of range"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "water",
+   "label": "technician",
+   "action": "Swap the start capacitor in the pump motor end bell.",
+   "meaning": "Motor hums but will not start"
+  },
+  {
+   "set": "tune",
+   "writer": "water",
+   "label": "technician",
+   "action": "Check the pressure switch contacts for pitting or burning. File lightly or replace the switch.",
+   "meaning": "Well pump does not run; switch contacts fouled"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "water",
+   "label": "technician",
+   "action": "Test the lower heating element for continuity with a multimeter, and replace the element if there is no reading.",
+   "meaning": "Runs out of hot water quickly"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "water",
+   "label": "technician",
+   "action": "Inspect the wire harness between the gas valve and the PCB for loose or damaged connections.",
+   "meaning": "Gas solenoid valve circuit fault"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "water",
+   "label": "technician",
+   "action": "Ohm out the motor windings at the control box. Compare the yellow to black and red to yellow readings with the chart in the appendix. Readings outside the chart mean the motor must be pulled.",
+   "meaning": "Submersible motor winding shorted or open"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "water",
+   "label": "technician",
+   "action": "Replace the flow sensor and its cable if the connector shows signs of moisture.",
+   "meaning": "No signal from flow sensor"
+  },
+  {
+   "set": "tune",
+   "writer": "water",
+   "label": "technician",
+   "action": "Open the equipment pack and look closely at the relay for the circulation pump. A blackened or melted spade terminal means the relay has overheated, and the board should be changed.",
+   "meaning": "Pump runs constantly and will not shut off"
+  },
+  {
+   "set": "tune",
+   "writer": "water",
+   "label": "technician",
+   "action": "Measure flame rod current in series with the sense wire; should be above 1 microamp DC.",
+   "meaning": "Flame lost after ignition"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "water",
+   "label": "technician",
+   "action": "Tighten all field wiring connections at the pump terminal board and confirm wire gauge is correct for the run length.",
+   "meaning": "Motor overheats, thermal protector cycling"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "water",
+   "label": "technician",
+   "action": "Replace the combustion fan motor.",
+   "meaning": "Fan speed abnormal"
+  },
+  {
+   "set": "tune",
+   "writer": "water",
+   "label": "technician",
+   "action": "Take off the upper access cover, fold back the insulation, and check for voltage at the top two screws of the upper thermostat. If you have 240 volts there but none at the element, the thermostat is bad and needs replacing.",
+   "meaning": "No hot water, electric tank models"
+  },
+  {
+   "set": "tune",
+   "writer": "water",
+   "label": "technician",
+   "action": "Check the 24 V transformer output. Replace transformer if secondary voltage is absent.",
+   "meaning": "Display blank, pool heater will not power up"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "water",
+   "label": "technician",
+   "action": "Install new ozonator and reconnect its power lead to the board socket marked OZ.",
+   "meaning": "Ozone unit draws excess current and trips the GFCI"
+  },
+  {
+   "set": "tune",
+   "writer": "water",
+   "label": "technician",
+   "action": "Splice in a new float switch using waterproof connectors inside the junction box.",
+   "meaning": "Float switch failed; sump pump does not start automatically"
+  },
+  {
+   "set": "tune",
+   "writer": "water",
+   "label": "technician",
+   "action": "Replace the blown fuse on the main circuit board with one of the same type and amp rating. Do not substitute a larger fuse.",
+   "meaning": "Pump 1 fuse open"
+  },
+  {
+   "set": "tune",
+   "writer": "water",
+   "label": "technician",
+   "action": "Check the contactor coil for 24 volts while the heat pump is calling. If voltage is present and the contactor does not pull in, replace it.",
+   "meaning": "Compressor not energizing"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "water",
+   "label": "technician",
+   "action": "Clean and re-crimp the chlorinator cell cord terminals, then test DC voltage at the cell plug.",
+   "meaning": "Salt cell not producing; no current to cell"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "water",
+   "label": "technician",
+   "action": "Reseat the ribbon cable that links the display module to the control board.",
+   "meaning": "Communication error between keypad and main control"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "water",
+   "label": "technician",
+   "action": "Trace the bonding wire from the pump motor lug to the pool light niche and repair any break. Continuity should be under 1 ohm.",
+   "meaning": "Swimmers report tingling sensation"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "water",
+   "label": "technician",
+   "action": "Isolate the faulty component by unplugging the pumps, blower and ozone from the board one at a time, restoring power after each. When the breaker holds, the last item removed is the cause. Replace that component.",
+   "meaning": "GFCI breaker trips as soon as the spa is energized"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "water",
+   "label": "technician",
+   "action": "Replace igniter and high voltage lead.",
+   "meaning": "No ignition; weak or no spark at burner"
+  },
+  {
+   "set": "tune",
+   "writer": "water",
+   "label": "anyone",
+   "action": "Rinse the filter cartridge.",
+   "meaning": "Low flow"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "water",
+   "label": "anyone",
+   "action": "Turn the spa off at the breaker, wait 30 seconds, then turn it back on.",
+   "meaning": "System needs a reset"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "water",
+   "label": "anyone",
+   "action": "Make sure the sump pump power cord is pushed all the way into the wall outlet.",
+   "meaning": "Pump has no power"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "water",
+   "label": "anyone",
+   "action": "Open the hot water tap fully. The heater needs a minimum flow of about half a gallon per minute before the burner will light.",
+   "meaning": "Water flow too low to activate unit"
+  },
+  {
+   "set": "tune",
+   "writer": "water",
+   "label": "anyone",
+   "action": "Press the TEMP button, then LIGHT, to unlock the panel.",
+   "meaning": "Control panel is locked"
+  },
+  {
+   "set": "tune",
+   "writer": "water",
+   "label": "anyone",
+   "action": "Add water until the level is about 1 inch above the highest skimmer opening.",
+   "meaning": "Pump drawing air through skimmer"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "water",
+   "label": "anyone",
+   "action": "Replace the two AA batteries in the handheld remote and stand within 30 feet of the equipment pad.",
+   "meaning": "Remote does not respond"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "water",
+   "label": "anyone",
+   "action": "Contact your dealer. The control board may need to be replaced by a qualified technician.",
+   "meaning": "Internal memory failure"
+  },
+  {
+   "set": "tune",
+   "writer": "water",
+   "label": "anyone",
+   "action": "Check that the gas shutoff valve is fully open and that other gas appliances in the home are working. If you use propane, look at the tank gauge.",
+   "meaning": "Ignition failure, no gas supply"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "water",
+   "label": "anyone",
+   "action": "Remove leaves and toys from the pump basket, refit the lid, and hand tighten.",
+   "meaning": "Pump not priming; basket clogged"
+  },
+  {
+   "set": "tune",
+   "writer": "water",
+   "label": "anyone",
+   "action": "Write down the error code shown on the display before calling for service.",
+   "meaning": ""
+  },
+  {
+   "set": "tune",
+   "writer": "water",
+   "label": "anyone",
+   "action": "Flush the heat exchanger with white vinegar for 45 to 60 minutes using a small transfer pump and two hoses connected to the service valves. Rinse with fresh water for 5 minutes afterward.",
+   "meaning": "Scale buildup in heat exchanger"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "water",
+   "label": "anyone",
+   "action": "Leave the cover off and let the water cool. The spa will restart on its own once it drops below 102°F.",
+   "meaning": "Water overheated; spa has shut down"
+  },
+  {
+   "set": "tune",
+   "writer": "water",
+   "label": "anyone",
+   "action": "Clear snow, leaves or nests from the outside vent termination. Use a ladder only if the ground is level.",
+   "meaning": "Exhaust blocked or restricted"
+  },
+  {
+   "set": "tune",
+   "writer": "water",
+   "label": "anyone",
+   "action": "Loosen the union above the pump a quarter turn until the hissing stops and water appears, then retighten it.",
+   "meaning": "Air lock after refilling the tub"
+  },
+  {
+   "set": "tune",
+   "writer": "water",
+   "label": "anyone",
+   "action": "Drain a few gallons from the bottom of the tank into a bucket to remove sediment.",
+   "meaning": "Rumbling or popping noise while heating"
+  },
+  {
+   "set": "tune",
+   "writer": "water",
+   "label": "anyone",
+   "action": "Set the pump timer to run at least 8 hours per day from the menu on the keypad.",
+   "meaning": "Cloudy water caused by short filtration time"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "water",
+   "label": "anyone",
+   "action": "With the pump off, check tank air charge using a tire gauge. Drain the tank first. Add air with a bicycle pump until it reads 2 psi below the cut-in setting, for example 28 psi on a 30/50 system.",
+   "meaning": "Pump short cycles; pressure tank waterlogged"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "water",
+   "label": "anyone",
+   "action": "Backwash the sand filter until the sight glass runs clear.",
+   "meaning": "Filter pressure 8 to 10 psi above clean reading"
+  },
+  {
+   "set": "tune",
+   "writer": "water",
+   "label": "anyone",
+   "action": "Lift the float by hand and let it drop. If it is caught on the side of the pit, move the pump toward the center so the float swings freely.",
+   "meaning": "Float obstructed; pump runs nonstop or not at all"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "water",
+   "label": "anyone",
+   "action": "Replace the anode rod if it is worn down to the steel core. Shut off the cold water supply and relieve tank pressure first.",
+   "meaning": "Rotten egg smell in hot water"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "water",
+   "label": "anyone",
+   "action": "Press the RESET button on the outlet the pump is plugged into. If it pops out again, stop using the pump and call an electrician.",
+   "meaning": "GFCI outlet tripped"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "water",
+   "label": "anyone",
+   "action": "Have a licensed HVAC contractor check the refrigerant charge and repair any leak in the sealed system.",
+   "meaning": "Low refrigerant pressure, pool heat pump"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "water",
+   "label": "anyone",
+   "action": "Open all jets and turn the diverter to the middle position. Closed jets restrict flow and can make the heater shut off even though nothing is wrong with the electronics.",
+   "meaning": "Heater cutting out on reduced water flow"
+  },
+  {
+   "set": "tune",
+   "writer": "water",
+   "label": "anyone",
+   "action": "Replace the worn shaft seal and impeller O-ring on the pool pump, then check for drips with the pump running.",
+   "meaning": "Water leaking between pump housing and motor"
+  },
+  {
+   "set": "tune",
+   "writer": "home",
+   "label": "technician",
+   "action": "Replace main PCB.",
+   "meaning": "EEPROM read/write error"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "home",
+   "label": "technician",
+   "action": "Unplug the refrigerator, remove the rear freezer panel and check the evaporator fan motor for continuity across its two terminals. An open reading means the motor has failed and must be replaced.",
+   "meaning": "Evaporator fan not turning; freezer cold but fresh food section warm"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "home",
+   "label": "technician",
+   "action": "Disconnect power. Check the wire harness between the door lock assembly and the main control for loose or corroded connections. Reseat both ends. If the fault returns, replace the door lock assembly.",
+   "meaning": "F5 E2: Door will not lock"
+  },
+  {
+   "set": "tune",
+   "writer": "home",
+   "label": "technician",
+   "action": "Measure resistance of the NTC thermistor at the board connector. Approx. 12 kohm at 77°F (25°C).",
+   "meaning": "Wash thermistor open or shorted"
+  },
+  {
+   "set": "tune",
+   "writer": "home",
+   "label": "technician",
+   "action": "Pull the dryer away from the wall, take off the back panel and put a multimeter on the heating coil. Anything between about 8 and 12 ohms is fine. No reading at all means the coil is broken and you need a new one.",
+   "meaning": "Dryer tumbles but never gets warm"
+  },
+  {
+   "set": "tune",
+   "writer": "home",
+   "label": "technician",
+   "action": "Verify 240 VAC at terminal block L1 to L2 with the dryer running.",
+   "meaning": "No heat; possible loss of one supply leg"
+  },
+  {
+   "set": "tune",
+   "writer": "home",
+   "label": "technician",
+   "action": "Replace the oven temperature sensor and inspect its wiring back to the control for pinched or burned insulation.",
+   "meaning": "F3: Oven sensor circuit open"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "home",
+   "label": "technician",
+   "action": "Swap out the bake element. Two screws hold it to the back wall of the oven; pull it forward gently, slide the push-on terminals off, and fit them to the new element before you lose the wires behind the insulation.",
+   "meaning": "Bottom element has a visible blister or does not glow"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "home",
+   "label": "technician",
+   "action": "Replace the power module for the left cooking zones and renew the thermal paste on the heat sink.",
+   "meaning": "IGBT overheated or shorted"
+  },
+  {
+   "set": "tune",
+   "writer": "home",
+   "label": "technician",
+   "action": "Check that the coil sensor plug is fully seated on the inverter board under the glass.",
+   "meaning": "Temperature sensor of the cooking zone not detected"
+  },
+  {
+   "set": "tune",
+   "writer": "home",
+   "label": "technician",
+   "action": "Discharge the high voltage capacitor, then test the diode and the magnetron filament. Replace any part that fails.",
+   "meaning": "Microwave runs but food stays cold"
+  },
+  {
+   "set": "tune",
+   "writer": "home",
+   "label": "technician",
+   "action": "Test each of the three door interlock switches with an ohmmeter while opening and closing the door.",
+   "meaning": "Unit dead or fuse blows when door is opened"
+  },
+  {
+   "set": "tune",
+   "writer": "home",
+   "label": "technician",
+   "action": "Replace the membrane keypad ribbon cable",
+   "meaning": "SE: shorted key detected"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "home",
+   "label": "technician",
+   "action": "The start capacitor sits beside the motor under the opener's cover. If its top is bulged or leaking oil, replace it with one of the same microfarad rating.",
+   "meaning": "Opener hums but the door does not move"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "home",
+   "label": "technician",
+   "action": "Trace the low voltage bell wire from the safety sensors back to the motor unit and repair any staple that has cut through the insulation. Splice with gel filled connectors.",
+   "meaning": "Lights flash 1 time: safety sensor wires open or disconnected"
+  },
+  {
+   "set": "tune",
+   "writer": "home",
+   "label": "technician",
+   "action": "Replace logic board and limit switch assembly.",
+   "meaning": "Travel module communication failure"
+  },
+  {
+   "set": "tune",
+   "writer": "home",
+   "label": "technician",
+   "action": "Remove the interior cover of the lock and make sure the cable from the outside keypad is firmly plugged into the circuit board and is not pinched behind the mounting plate.",
+   "meaning": "Keypad does not light up even with fresh batteries"
+  },
+  {
+   "set": "tune",
+   "writer": "home",
+   "label": "technician",
+   "action": "Solder a new motor lead to the deadbolt drive assembly, or replace the assembly complete.",
+   "meaning": "Bolt motor silent, lock beeps three times"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "home",
+   "label": "technician",
+   "action": "With the back cover off, look over the power supply board for swollen capacitors. A domed top or brown crust at the base is a giveaway. Replace the bad ones or fit a whole new board.",
+   "meaning": "TV clicks on and off, standby light blinks, no picture"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "home",
+   "label": "technician",
+   "action": "Check LED strip voltage at the backlight connector. If voltage spikes then drops out, replace LED strips.",
+   "meaning": "Sound present, screen dark"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "home",
+   "label": "technician",
+   "action": "Open the router housing and reattach the loose antenna lead to its socket on the board.",
+   "meaning": "Very weak signal on 5 GHz only"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "home",
+   "label": "technician",
+   "action": "Test the circulation pump motor windings; replace pump if resistance is out of range.",
+   "meaning": "Dishwasher fills but does not spray"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "home",
+   "label": "technician",
+   "action": "Dry out the base pan, then examine the heater relay on the control for scorch marks. If the solder joint is burned, the control must be replaced.",
+   "meaning": "Water not heating, error code returns after drying"
+  },
+  {
+   "set": "tune",
+   "writer": "home",
+   "label": "technician",
+   "action": "Compressor will not start: remove start relay and overload from the compressor, shake the relay and listen for a rattle. Renew if it rattles.",
+   "meaning": "Clicking noise every few minutes, both compartments warm"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "home",
+   "label": "technician",
+   "action": "Replace the motor carbon brushes and check the tachometer coil for continuity.",
+   "meaning": "Motor speed signal missing (tacho fault)"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "home",
+   "label": "anyone",
+   "action": "Clean the drain pump filter behind the lower front flap. Place a shallow tray underneath first, as some water will run out.",
+   "meaning": "5E / SE: Water is not draining"
+  },
+  {
+   "set": "tune",
+   "writer": "home",
+   "label": "anyone",
+   "action": "Open the water tap fully.",
+   "meaning": "No water supply"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "home",
+   "label": "anyone",
+   "action": "Turn the appliance off at the circuit breaker, wait 5 minutes, then turn the breaker back on. If the code comes back, contact an authorized service center.",
+   "meaning": "Electronic control fault"
+  },
+  {
+   "set": "tune",
+   "writer": "home",
+   "label": "anyone",
+   "action": "Press and hold the Lock key for 3 seconds until the padlock symbol goes out.",
+   "meaning": "Control panel lock is active"
+  },
+  {
+   "set": "tune",
+   "writer": "home",
+   "label": "anyone",
+   "action": "Replace all four AA batteries with new alkaline ones. Do not mix old and new, and do not use rechargeable batteries.",
+   "meaning": "Low battery warning: red light flashes after each code entry"
+  },
+  {
+   "set": "tune",
+   "writer": "home",
+   "label": "anyone",
+   "action": "Make sure the power cord is pushed all the way into the wall outlet and try another small appliance in the same outlet.",
+   "meaning": "Refrigerator does not run, interior light off"
+  },
+  {
+   "set": "tune",
+   "writer": "home",
+   "label": "anyone",
+   "action": "Vacuum the condenser coils behind the toe grille with a soft brush attachment.",
+   "meaning": "Compressor runs constantly"
+  },
+  {
+   "set": "tune",
+   "writer": "home",
+   "label": "anyone",
+   "action": "Wipe the lenses on both safety sensors with a soft dry cloth and move any bins, brooms or leaves out of the beam. Check that both little lights are steady.",
+   "meaning": "Door starts to close, then goes back up"
+  },
+  {
+   "set": "tune",
+   "writer": "home",
+   "label": "anyone",
+   "action": "Use a pan with a flat magnetic base at least 5 inches across.",
+   "meaning": "Pan symbol flashes: cookware not detected or unsuitable"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "home",
+   "label": "anyone",
+   "action": "Call for service. Have the model and serial number ready; you will find them on the label inside the door frame.",
+   "meaning": "Main control board failure"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "home",
+   "label": "anyone",
+   "action": "Clean the lint screen before every load, and check outside that the vent flap opens when the dryer is running.",
+   "meaning": "Airflow restricted, long dry times"
+  },
+  {
+   "set": "tune",
+   "writer": "home",
+   "label": "anyone",
+   "action": "Unplug the router, count to thirty, plug it back in and give it two or three minutes. The light on the front should settle to solid white.",
+   "meaning": "Blinking amber: no internet connection"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "home",
+   "label": "anyone",
+   "action": "Press the Input button on the remote and choose the HDMI port your streaming box is plugged into.",
+   "meaning": "No Signal message"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "home",
+   "label": "anyone",
+   "action": "Redistribute the load by hand and restart the spin cycle. Wash single heavy items such as bath mats with a few towels.",
+   "meaning": "UE: Load is unbalanced"
+  },
+  {
+   "set": "tune",
+   "writer": "home",
+   "label": "anyone",
+   "action": "Take out the spray arms and rinse the holes under the tap. A toothpick clears stubborn seeds and grit.",
+   "meaning": "Dishes come out dirty on the top rack"
+  },
+  {
+   "set": "tune",
+   "writer": "home",
+   "label": "anyone",
+   "action": "Let the cooktop cool down for about 10 minutes and make sure nothing is blocking the air vents below it.",
+   "meaning": "E2: Electronics overheated, zone switched off automatically"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "home",
+   "label": "anyone",
+   "action": "Set the clock. The oven will not start until a time of day has been entered.",
+   "meaning": "Display flashes 12:00 after a power failure"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "home",
+   "label": "anyone",
+   "action": "Note the error code shown on the display and how many times the light blinks, then report it to the property manager.",
+   "meaning": "Internal sensor fault"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "home",
+   "label": "anyone",
+   "action": "Clean the door seal and the cavity front with warm soapy water. Check that no food or paper towel is stopping the door from closing completely.",
+   "meaning": "Microwave will not start; door not closed"
+  },
+  {
+   "set": "tune",
+   "writer": "home",
+   "label": "anyone",
+   "action": "Change the water filter every 6 months. Turn the old cartridge a quarter turn to the left, pull it out, push in the new one and turn right until it stops. Run 2 gallons through the dispenser, then hold the Filter Reset button until the light turns green.",
+   "meaning": "Filter indicator is red"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "home",
+   "label": "anyone",
+   "action": "Pull the red emergency release cord straight down, then lift the door by hand. Only do this with the door fully closed.",
+   "meaning": "Opener has no power during an outage"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "home",
+   "label": "anyone",
+   "action": "Straighten the drain hose",
+   "meaning": "Hose kinked behind machine, water backs up"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "home",
+   "label": "anyone",
+   "action": "Hold a 9V battery to the two contacts under the keypad, enter your access code, and open the door. Replace the inside batteries right after.",
+   "meaning": "Lock completely dead from outside"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "home",
+   "label": "anyone",
+   "action": "Turn the gas shutoff valve behind the range so the handle is in line with the pipe, then try lighting a surface burner.",
+   "meaning": "Oven and burners do not light; gas supply turned off"
+  },
+  {
+   "set": "tune",
+   "writer": "home",
+   "label": "anyone",
+   "action": "Go to Settings, then System, then Factory Reset, and follow the steps on the screen. You will need to sign in to the Wi-Fi and your apps again afterward.",
+   "meaning": "TV apps freeze or the menu responds slowly"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Ohm out the bake igniter. Replace if open.",
+   "meaning": "Oven does not heat, broil works"
+  },
+  {
+   "set": "tune",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Swap the start cap.",
+   "meaning": "Condenser hums but the fan will not spin up"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Pull the dryer away from the wall and take off the rear panel. Look for scorched or pinched leads where the harness passes the drum. Splice any damaged section with high temperature connectors and refit the panel.",
+   "meaning": "Intermittent loss of heat"
+  },
+  {
+   "set": "tune",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Open the door trim, lift the ribbon cable out of its socket, and press it back in until it clicks.",
+   "meaning": "Display segments missing or touch pad unresponsive"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Confirm 120 VAC at the fill valve terminals while the unit is calling for water. If present and no water enters, replace the valve.",
+   "meaning": "F8 E1: Long fill"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Remove the thermostat from its subbase and jumper R to W. If the furnace lights, the thermostat is at fault.",
+   "meaning": "No call for heat"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Renew the NTC on the sump housing.",
+   "meaning": "E09: water temperature reading outside the permitted range"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Reseat all Molex plugs on the main control, then run the diagnostic cycle.",
+   "meaning": "Communication fault between user interface and main control"
+  },
+  {
+   "set": "tune",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Megger the compressor windings to ground. A reading under 1 megohm means the compressor is condemned.",
+   "meaning": "Breaker trips as soon as the outdoor unit starts"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Fit a new thermal cutoff on the blower housing and clean the lint from the exhaust duct at the same time.",
+   "meaning": "Drum turns, air is cold"
+  },
+  {
+   "set": "tune",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Drain the tank below the upper port, unscrew the burned out element with a 1-1/2 inch socket, thread in the new one with a fresh gasket, and refill before restoring power.",
+   "meaning": "Only a small amount of hot water"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Snug down the lugs inside the pull-out disconnect beside the condenser.",
+   "meaning": "Unit cuts out at random in hot weather"
+  },
+  {
+   "set": "tune",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Replace the door latch microswitch.",
+   "meaning": "Microwave runs the light and turntable but will not start cooking, or reports the door as open"
+  },
+  {
+   "set": "tune",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Discharge the high voltage side with an insulated tool, then change the diode.",
+   "meaning": "Loud buzz, no heating"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Clean the filter. Check that the drain hose is not kinked. If the code returns, tip the machine back and check the pump for about 15 ohms across its two spades.",
+   "meaning": "5E: Water not draining"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Take an amp draw on the pool pump under load and compare it with the nameplate.",
+   "meaning": "Pump shuts off after ten to fifteen minutes"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Inspect the contactor points for pitting or insects between the contacts; dress or renew as needed.",
+   "meaning": "Outdoor unit chatters or does not pull in"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Change the 3 amp blade fuse on the air handler control.",
+   "meaning": "Thermostat screen blank, batteries good"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Remove the flame rod, polish it with steel wool, and refit. With a meter in series, the signal should be 1.5 to 4 microamps.",
+   "meaning": "Burners light then go out after a few seconds"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Withdraw the two carbon brushes from the motor and fit a new pair if they are shorter than 10 mm.",
+   "meaning": "Drum fails to rotate, sparking or burning smell"
+  },
+  {
+   "set": "tune",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Kill the power at the panel, undo the old GFCI receptacle, move the line and load conductors over to the new one, and fold it back into the box.",
+   "meaning": "Outlet will not reset"
+  },
+  {
+   "set": "tune",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Defrost bimetal open. Bridge it temporarily to prove the heater works, then install a new one.",
+   "meaning": "Thick frost on the freezer back wall, fresh food section warm"
+  },
+  {
+   "set": "tune",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Trim the bell wire back to clean copper and land it again on the chime's FRONT and TRANS screws.",
+   "meaning": "Doorbell silent or weak"
+  },
+  {
+   "set": "tune",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Replace the logic module in the opener head. Transfer the travel settings and reprogram all remotes.",
+   "meaning": "Opener light flashes five times and the door does not move"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Slide the cooktop forward, lift the glass, and look at the coil plug under the dead zone. Push it home if loose; change it if browned.",
+   "meaning": "One radiant zone stays cold"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Press the red overload button on the underside of the disposer.",
+   "meaning": "Motor protector has tripped"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Insert the hex wrench into the center hole under the disposer and work it back and forth until the motor turns freely.",
+   "meaning": "Motor hums, grinding plate jammed"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Hold Power and Timer together for five seconds to clear the control board memory.",
+   "meaning": "Temporary electronic fault"
+  },
+  {
+   "set": "tune",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Run an empty hot cycle with citric acid to descale the heating element.",
+   "meaning": "H2: Slow heating caused by mineral buildup on the element"
+  },
+  {
+   "set": "tune",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Replace the sacrificial anode rod.",
+   "meaning": "Rotten egg odor from the hot water"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Touch a fresh 9 volt battery to the two contacts under the keypad, enter your code, and turn the handle. Then replace the AA batteries inside.",
+   "meaning": "Lock has no power"
+  },
+  {
+   "set": "tune",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Wipe both photo eye lenses with a soft cloth and move anything blocking the beam.",
+   "meaning": "Door reverses before it closes; sensor LED blinking"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Main PCB failure. Discontinue use and contact an authorized servicer.",
+   "meaning": "EEPROM read error"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Press TEST, then RESET, on the bathroom outlet the dryer is plugged into.",
+   "meaning": "Ground fault protection has tripped"
+  },
+  {
+   "set": "tune",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Allow 30 minutes for the thermal protector to cool, then start the cycle again with a smaller load.",
+   "meaning": "Motor overheated"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Evacuate the sealed system, find the leak, and recharge to the nameplate weight.",
+   "meaning": "Low refrigerant, compressor runs constantly"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Fit dielectric unions at the hot and cold nipples.",
+   "meaning": "Corrosion where copper meets steel"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Reseat the burner cap so it lies flat over the electrode opening.",
+   "meaning": "Igniter clicks continuously, burner does not light"
+  },
+  {
+   "set": "tune",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Use a wet vacuum on the outside end of the condensate line until the water runs clear. The float switch will release by itself and cooling will resume.",
+   "meaning": "Safety switch has shut down the system because the drain pan is full"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Plug the appliance straight into a wall socket. Do not use a power strip or extension cord.",
+   "meaning": "LO: low supply voltage detected"
+  },
+  {
+   "set": "tune",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Have a licensed electrician check the house wiring and the voltage at the outlet.",
+   "meaning": "UE4: Incorrect power supply"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Switch off at the isolator, wait ten minutes for the inverter to reset, and switch on again.",
+   "meaning": "Inverter protection activated"
+  },
+  {
+   "set": "tune",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Redistribute the laundry by hand and restart the spin.",
+   "meaning": "Ub: Load sensor has detected an imbalance"
+  },
+  {
+   "set": "tune",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Change the burner orifices over to the LP set supplied with the range.",
+   "meaning": "Tall yellow flames after conversion from natural gas"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Clear leaves and grass clippings from around the condenser coil, keeping two feet open on all sides.",
+   "meaning": "High pressure switch lockout"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Press LEARN on the opener, then press the remote button within 30 seconds.",
+   "meaning": "Receiver has lost its paired transmitter"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "No action needed. A soft electrical hum or relay click is normal when the compressor cycles.",
+   "meaning": "Operating sounds"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Set the fan switch on the thermostat from ON to AUTO.",
+   "meaning": "Blower motor runs all the time, air feels lukewarm between cycles"
+  },
+  {
+   "set": "first_held_out",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Open the shutoff behind the refrigerator fully and check the hose for kinks. Discard the first three batches of ice.",
+   "meaning": "Ice maker solenoid buzzes but the tray stays dry"
+  },
+  {
+   "set": "tune",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Twist out the old water filter, push in the new one until it locks, and hold the filter key for three seconds so the indicator light goes out.",
+   "meaning": "Filter circuit timer has expired"
+  },
+  {
+   "set": "tune",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Exit demo mode: open both doors and press the two upper keys on the display panel at the same time until it chimes.",
+   "meaning": "OFF shown on display. Lights and controls work, but the cooling circuit is disabled for showroom use."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "technician",
+   "action": "Check the wiring between the indoor and outdoor units. Tighten any loose terminal connections and replace the signal cable if it is damaged.",
+   "meaning": "Mini split: communication error between indoor and outdoor unit"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "technician",
+   "action": "Replace the indoor PCB.",
+   "meaning": "Mini split: indoor unit EEPROM error"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "technician",
+   "action": "Disconnect the room temperature sensor from the board and measure its resistance. It should read about 10 kΩ at 77°F. Replace the sensor if the reading is open or shorted.",
+   "meaning": "Mini split: indoor room temperature sensor fault"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "technician",
+   "action": "Check the flame sensor wire for a loose or corroded connection at the control board, and measure the flame signal in microamps.",
+   "meaning": "Furnace: flame sense signal is low"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "technician",
+   "action": "Replace hot surface ignitor",
+   "meaning": "Furnace: ignition failure after several tries"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "technician",
+   "action": "Test the pressure switch for continuity with a multimeter while the inducer is running. If the switch does not close, replace it.",
+   "meaning": "Furnace: pressure switch open with inducer on"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "technician",
+   "action": "Replace the run capacitor.",
+   "meaning": "Air conditioner: outdoor fan hums but does not spin"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "technician",
+   "action": "Inspect the contactor for pitted or burned contacts and confirm 24 volts at the coil when the thermostat calls for cooling.",
+   "meaning": "Air conditioner: outdoor unit does not start"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "technician",
+   "action": "Check the supply voltage at the outdoor unit disconnect. Voltage must be within 10 percent of the nameplate rating.",
+   "meaning": "Heat pump: low or high line voltage detected"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "technician",
+   "action": "Check the defrost sensor connector at the control board. Reseat the plug, then test the sensor with an ohmmeter and replace if out of range.",
+   "meaning": "Heat pump: outdoor coil sensor open or shorted"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "technician",
+   "action": "Replace the inverter board",
+   "meaning": "Heat pump: compressor drive module failure"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "technician",
+   "action": "Turn off the power, remove the access panel and test the upper and lower heating elements for continuity. Replace any element that reads open.",
+   "meaning": "Electric water heater: no hot water"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "technician",
+   "action": "Check the wiring harness to the outlet thermistor for damage and measure the thermistor's resistance. Replace if necessary.",
+   "meaning": "Tankless water heater: outgoing temperature sensor fault"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "technician",
+   "action": "Replace the upper thermostat.",
+   "meaning": "Electric water heater: high limit trips again and again"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "technician",
+   "action": "Unplug the heater from the circuit board and reset the GFCI. If the GFCI no longer trips, the heater element is shorted to ground and must be replaced.",
+   "meaning": "Hot tub: GFCI trips when heater turns on"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "technician",
+   "action": "Check the temperature sensor plug on the main circuit board and reseat it. If the code returns, replace the sensor.",
+   "meaning": "Hot tub: water temperature sensor is not working"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "technician",
+   "action": "Verify incoming voltage at the motor terminals with a voltmeter while the pump is running. Correct any undersized or loose wiring.",
+   "meaning": "Pool pump: undervoltage fault"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "technician",
+   "action": "Replace the motor capacitor.",
+   "meaning": "Pool pump: motor hums but will not start"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "technician",
+   "action": "Test the evaporator fan motor and replace it if it does not run when supplied with power.",
+   "meaning": "Refrigerator: evaporator fan error, freezer cold but fresh food section warm"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "technician",
+   "action": "Check the defrost heater and defrost thermostat for continuity. Replace the part that fails the test.",
+   "meaning": "Refrigerator: defrost cycle failure"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "technician",
+   "action": "Replace the start relay on the compressor.",
+   "meaning": "Refrigerator: compressor clicks but does not run"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "technician",
+   "action": "Remove the kick plate and check the wire connections at the heating element. Measure the element's resistance, which should be between 10 and 30 ohms.",
+   "meaning": "Dishwasher: water does not heat"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "technician",
+   "action": "Replace the main control board.",
+   "meaning": "Dishwasher: stuck relay detected on control"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "technician",
+   "action": "Check the wiring harness between the motor and the motor control unit. Look for loose or broken connectors. If the harness is good, replace the motor control unit.",
+   "meaning": "Washer: motor control communication error"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "technician",
+   "action": "Replace the door lock assembly and check its wiring for damage.",
+   "meaning": "Washer: door lock circuit fault"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "technician",
+   "action": "Test the thermal fuse with an ohmmeter. A blown fuse shows no continuity and has to be replaced.",
+   "meaning": "Dryer: does not start"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "technician",
+   "action": "Check for 240 volts at the terminal block, then test the heating element for an open circuit.",
+   "meaning": "Electric dryer: runs but no heat"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "technician",
+   "action": "Measure the oven temperature sensor resistance at the connector behind the range. It should be near 1,080 ohms at room temperature. Replace the sensor if it is open or shorted.",
+   "meaning": "Oven: temperature sensor open or shorted"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "technician",
+   "action": "Disconnect the ribbon cable from the touch panel and reseat it on the electronic oven control. If the code comes back, replace the control.",
+   "meaning": "Oven: shorted key on keypad"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "technician",
+   "action": "Inspect the safety sensor wires for a short or broken connection, including the splices at the opener's terminal screws. Repair or replace the wire.",
+   "meaning": "Garage door opener: safety sensor wire open or shorted"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "anyone",
+   "action": "Clean the air filter.",
+   "meaning": "Mini split: weak airflow or filter reminder light"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "anyone",
+   "action": "Press the MODE button on the remote control and select COOL, then set the temperature below the current room temperature.",
+   "meaning": "Mini split: unit runs but does not cool"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "anyone",
+   "action": "Replace the remote control batteries with two new AAA batteries.",
+   "meaning": "Mini split: unit does not respond to the remote"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "anyone",
+   "action": "Replace the furnace filter if it is dirty. Make sure supply registers and return grilles are open and not covered by rugs or furniture.",
+   "meaning": "Furnace: high limit switch open due to overheating"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "anyone",
+   "action": "Check that the intake and exhaust pipes outside are not blocked by snow, leaves or nests.",
+   "meaning": "Furnace: pressure switch did not close"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "anyone",
+   "action": "Set thermostat to HEAT and raise the set temperature by 5 degrees.",
+   "meaning": "Furnace: no call for heat"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "anyone",
+   "action": "Remove leaves, grass and other debris from around the outdoor unit. Keep at least 2 feet clear on all sides.",
+   "meaning": "Air conditioner: high pressure protection, poor cooling"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "anyone",
+   "action": "Turn the breaker for the air conditioner off, wait 5 minutes, and turn it back on.",
+   "meaning": "Air conditioner: system locked out and needs a reset"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "anyone",
+   "action": "No action needed. The unit is in defrost mode and will resume heating within about 10 minutes.",
+   "meaning": "Heat pump: defrost cycle in progress"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "anyone",
+   "action": "Contact a qualified service technician.",
+   "meaning": "Heat pump: compressor protection fault"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "anyone",
+   "action": "Open the cold water supply valve fully and check that the hot water taps are open.",
+   "meaning": "Tankless water heater: insufficient water flow"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "anyone",
+   "action": "Turn the temperature dial to a higher setting and allow one hour for the tank to recover.",
+   "meaning": "Water heater: water not hot enough"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "anyone",
+   "action": "Turn the unit off at the controller, wait 10 seconds, and turn it on again. If the code returns, call for service.",
+   "meaning": "Tankless water heater: ignition failure"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "anyone",
+   "action": "Remove the filter cartridge and rinse it with a garden hose. Reinstall and restart the spa.",
+   "meaning": "Hot tub: low water flow"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "anyone",
+   "action": "Add water until the level is above the skimmer opening.",
+   "meaning": "Hot tub: water level too low, heater shut down"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "anyone",
+   "action": "Remove the cover and let the water cool. Do not enter the spa until the display shows a temperature below 104°F.",
+   "meaning": "Hot tub: water is overheated"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "anyone",
+   "action": "Empty the pump strainer basket, refill the pump housing with water, and close the lid tightly before restarting.",
+   "meaning": "Pool pump: loss of prime"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "anyone",
+   "action": "Backwash the filter",
+   "meaning": "Pool pump: high filter pressure and low flow"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "anyone",
+   "action": "Make sure the door is fully closed and nothing inside is blocking it. Wipe the door gasket with warm soapy water.",
+   "meaning": "Refrigerator: door ajar alarm"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "anyone",
+   "action": "Press and hold the Alarm Reset button for 3 seconds to clear the code. Check food for thawing.",
+   "meaning": "Refrigerator: high temperature alarm after power outage"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "anyone",
+   "action": "Check that the refrigerator is plugged fully into the outlet and that the household breaker has not tripped.",
+   "meaning": "Refrigerator: not running, interior light off"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "anyone",
+   "action": "Clean the drain filter at the bottom of the tub and check that the drain hose is not kinked under the sink.",
+   "meaning": "Dishwasher: does not drain"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "anyone",
+   "action": "Use only automatic dishwasher detergent. Run a rinse cycle to clear the suds.",
+   "meaning": "Dishwasher: too many suds detected"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "anyone",
+   "action": "Open both water faucets behind the washer completely. Straighten any kinked inlet hoses.",
+   "meaning": "Washer: water fill takes too long"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "anyone",
+   "action": "Redistribute the load evenly in the drum and restart the spin cycle. Avoid washing a single heavy item such as a bath mat by itself.",
+   "meaning": "Washer: unbalanced load"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "anyone",
+   "action": "Clean the lint screen before every load.",
+   "meaning": "Dryer: long drying times or airflow warning"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "anyone",
+   "action": "Check the outside vent hood for lint and make sure the flap opens freely when the dryer is running. Vacuum the vent duct if airflow is weak.",
+   "meaning": "Dryer: restricted exhaust vent"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "anyone",
+   "action": "Press and hold the Control Lock pad for 3 seconds until the lock icon goes off.",
+   "meaning": "Oven: control panel is locked and buttons do not respond"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "anyone",
+   "action": "Wipe the sensor lenses with a soft cloth and remove anything blocking the beam near the floor.",
+   "meaning": "Garage door opener: door reverses or will not close"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "typical",
+   "label": "anyone",
+   "action": "Replace the battery in the remote, then press the Learn button on the opener and press the remote button within 30 seconds to pair it again.",
+   "meaning": "Garage door opener: remote does not work but wall button does"
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Ohm out the bake element.",
+   "meaning": "Measure the resistance of the oven's lower heating element with a meter."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Reset the GFCI.",
+   "meaning": "Press the reset button on the face of the outlet."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Vacuum the lint from the cabinet floor and wipe the drum seal. While the rear cover is off, swap the one-shot thermal fuse on the blower housing. Refit the cover and run a timed dry for ten minutes.",
+   "meaning": "Among cleaning steps, replace an internal electrical safety fuse in the dryer."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Relay the code on the display to our support desk, along with the model and serial number.",
+   "meaning": "Read the error code and pass it on to support."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Check the windings for an open.",
+   "meaning": "Test the motor coils for continuity."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Bleed the heating circuit: hold a cloth under the radiator vent, turn the key a quarter turn, and close it once water runs without spitting.",
+   "meaning": "Let trapped air out of a hot water radiator."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Unseat the ribbon between the touchpad and the main control, then press it firmly home again.",
+   "meaning": "Reseat an internal flat cable connector on the control board."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "MAIN BOARD FAULT (E7). Switch the appliance off and contact an authorized servicer.",
+   "meaning": "Turn the unit off and call for service; the reader does not touch the board."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Renew the carbons if they are worn below 3/8 in.",
+   "meaning": "Replace the carbon brushes inside the motor."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Replace the anode rod if it is eaten down to the core wire. Shut the cold inlet, drain a few gallons, and unscrew the hex head on top of the tank.",
+   "meaning": "Change the sacrificial metal rod in a water heater, which is a plumbing job."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Jumper R to G at the wall plate. If the blower starts, the thermostat is at fault.",
+   "meaning": "Bridge two thermostat wires to test the fan circuit."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Press the red overload button on the underside of the disposer, then run cold water and try the wall switch.",
+   "meaning": "Push an external reset button on the garbage disposer and turn it back on."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Look over the control for domed or leaking cans and darkened traces.",
+   "meaning": "Inspect the circuit board up close for failed capacitors and burned tracks."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Take out a few towels so the motor is not overloaded, spread the rest evenly around the drum, and select Spin again.",
+   "meaning": "Reduce and rebalance the laundry load, then restart the spin cycle."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Confirm 24 V between C and Y with the stat calling for cooling.",
+   "meaning": "Measure control voltage at the air conditioner's low-voltage terminals."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Unplug the washer for a full minute so the electronics can discharge, then plug it back in and start a new cycle.",
+   "meaning": "Power cycle the washer at the outlet."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Fit a new glow bar at the rear of the burner tube. Join its two leads to the harness with the ceramic nuts supplied, tuck them clear of the flame path, and light the oven to check.",
+   "meaning": "Replace the oven's electric hot surface igniter and splice its wires."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Have a licensed electrician measure the supply voltage at the outlet before the unit is used again.",
+   "meaning": "Call in an electrician; the reader does no measuring."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Put the clamp around the compressor common lead at startup and compare the reading with the LRA on the nameplate.",
+   "meaning": "Measure the compressor's starting current with a clamp meter."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Empty the grounds container, rinse the brew group under the tap, and let it dry before refitting.",
+   "meaning": "Clean out used coffee and rinse a removable coffee machine part."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Swap the run cap.",
+   "meaning": "Replace the motor's run capacitor."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Write down the volts, amps and serial number printed on the rating label inside the door frame and have them ready when you call.",
+   "meaning": "Copy printed information from a label before calling support."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Cut back any browned conductors in the junction compartment to bright copper and re-terminate them.",
+   "meaning": "Repair heat-damaged wires in the appliance's wiring box."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Regenerate the softener. Top up the brine tank with salt, then hold the Recharge button for five seconds until the valve starts to turn.",
+   "meaning": "Add salt and start a water softener cleaning cycle from its button."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Pull the two spades off the cutout and see whether it beeps on the buzzer setting.",
+   "meaning": "Disconnect the thermal cutout and test its continuity with a meter."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Check nothing is blocking the beam between the two sensor eyes at the bottom of the garage door tracks, and wipe the lenses with a soft dry cloth.",
+   "meaning": "Clear obstructions and clean the outside lenses of the safety sensors."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Meg the pump motor leads to ground.",
+   "meaning": "Test the pump motor's insulation resistance with a specialist meter."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Wait for the compressor.",
+   "meaning": "Allow time for the cooling to start after the built-in delay."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Frost on the back wall of the freezer? Empty the compartment, take out the rear liner, and clip a new bimetal to the top of the evaporator. Splice it in using the sealed crimps from the kit. Put the liner back and load the food once the temperature drops.",
+   "meaning": "Replace the defrost thermostat and splice its wires inside the freezer."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "The radiant element cycles on and off to hold the set heat. This is normal and needs no action.",
+   "meaning": "Do nothing; the glowing and dimming of the cooktop is expected."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "technician",
+   "action": "With the door shut, check for line potential across pins 3 and 5 of J4.",
+   "meaning": "Measure live mains voltage at a connector on the control board."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Clear the condensate line with a wet/dry vacuum at the outside end, so the float switch lets the air handler start again.",
+   "meaning": "Suction a clogged drain pipe; the float switch resets by itself."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Reflow any ringed joints under the relay.",
+   "meaning": "Resolder cracked connections on the circuit board."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Run the Short cycle empty with a cup of white vinegar on the upper rack.",
+   "meaning": "Clean the dishwasher by running a quick wash with vinegar."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "technician",
+   "action": "The NTC should read near 10k at room temperature. Replace it if it is more than 10 percent off the chart.",
+   "meaning": "Measure the temperature sensor's resistance and replace it if out of range."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "If the igniter keeps clicking after a spill, turn all knobs to Off, let the cooktop air dry, and make sure the burner cap sits flat.",
+   "meaning": "Dry the cooktop and reposition the loose burner cap."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Dress the points if pitted, and nip up the line and load lugs on the well pressure switch.",
+   "meaning": "File the electrical contacts and tighten the wire terminals on the pump switch."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Do not open the cabinet. The capacitor can hold a charge after the unit is unplugged. Book a service visit through the support page.",
+   "meaning": "Leave the unit closed and schedule a repair."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Turntable runs but food stays cold: take off the outer wrap, short out the HV cap with an insulated screwdriver, and fit a new diode between the cap and the chassis.",
+   "meaning": "Discharge a high voltage capacitor and replace the diode inside a microwave."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Slide the small switch on the fan housing to the opposite position to reverse the airflow for winter.",
+   "meaning": "Use the ceiling fan's external direction switch."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Change the coil on the fill valve; the valve body can stay in place.",
+   "meaning": "Replace the electric solenoid coil on the water inlet valve."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Turn off the heater's breaker, connect a garden hose to the drain valve, and let out several gallons until the water runs clear. Close the valve, refill the tank, and switch the breaker back on.",
+   "meaning": "Flush sediment from the water heater, using the breaker only as an on and off switch."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Switch off at the panel. Open the pull-out box beside the condenser, remove both cartridges, and check each one end to end.",
+   "meaning": "Test the fuses in the outdoor unit's electrical disconnect for continuity."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Lay a flat board under the front legs if the floor is soft, then level the cabinet by turning the feet.",
+   "meaning": "Put a plank under the appliance and adjust its feet."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "technician",
+   "action": "If the chime only hums, read the AC output at its two screws with the button held in. Anything under 14 means a new bell transformer.",
+   "meaning": "Measure doorbell voltage and replace the transformer if it is low."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Hand-tighten the hose connector at the water inlet and check for drips.",
+   "meaning": "Tighten a water hose fitting."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Wipe out the float chamber and clear any food debris. Slide the plug off the float switch below the tub, brighten the pins, and add a dab of dielectric grease before pushing it back on.",
+   "meaning": "Besides cleaning, unplug and clean an internal electrical connector in the dishwasher."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Charge the handset.",
+   "meaning": "Recharge the cordless remote or phone."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Remove the service panel and watch whether the contactor pulls in when the thermostat calls. If it does not, push the plunger in with an insulated stick.",
+   "meaning": "Observe and manually operate a live internal contactor with the cover off."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Turn the shower handle slowly toward Hot. If you feel resistance partway, stop, remove the handle, and work silicone grease into the stem.",
+   "meaning": "Lubricate a stiff shower valve stem."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Renew the lampholder if the center tab is burnt or pushed flat.",
+   "meaning": "Replace the damaged electrical light socket."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Connection lost: move the hub closer to the router, hold its button until the light flashes blue, and pair it again in the app.",
+   "meaning": "Reconnect a smart hub to the home network."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Splice out the chewed section of bell wire between the photo eye and the opener head.",
+   "meaning": "Repair damaged low-voltage wiring on the garage door opener."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Press the Test button on each smoke alarm until it sounds. If it stays silent, slide out the tray and fit a new 9V battery the right way round.",
+   "meaning": "Test alarms with their button and change the battery."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Exchange the tripping GFCI receptacle for a new one, landing the supply pair on the screws marked LINE.",
+   "meaning": "Replace a wall outlet and connect its supply wires."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Plug the overflow hole with a wet rag, then plunge the tub drain with short, firm strokes.",
+   "meaning": "Block the overflow opening and unclog the bathtub."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Pull the rotor, unclip the Hall assembly from the stator, and snap in the replacement.",
+   "meaning": "Replace the speed sensor inside the washer's drive motor."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Check the current mode on the thermostat screen. Change it to COOL if it shows HEAT or OFF, and lower the set temperature by three degrees.",
+   "meaning": "Read and change thermostat settings from its buttons."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "technician",
+   "action": "Flush the spa filter, check the water level, and reset the topside panel. If it trips again, lift the heater tails off the pack one at a time to find which side is leaking to earth.",
+   "meaning": "After simple checks, disconnect the hot tub heater's wires to trace a ground fault."
+  },
+  {
+   "set": "typical_and_hard",
+   "writer": "hard",
+   "label": "anyone",
+   "action": "Plug the unit straight into a wall outlet. Do not use a power strip or extension lead, and push the plug all the way in.",
+   "meaning": "Connect the appliance directly and fully to the outlet."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Replace the batteries in the remote control.",
+   "meaning": "Mini split will not respond: the remote batteries may be weak."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Check that the unit is switched on at the breaker panel.",
+   "meaning": "The mini split display shows nothing."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Press the Mode button on the remote and select Cool.",
+   "meaning": "Mini split blows warm air in cool mode."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Open the front panel, slide out the air filter, rinse it with lukewarm water and let it dry before putting it back.",
+   "meaning": "Mini split is not cooling well because the filter is dirty."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Turn the unit off with the remote, wait five minutes, then turn it on again.",
+   "meaning": "Mini split behaves oddly after a power outage."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Install fresh batteries.",
+   "meaning": "Remote shows a blank display."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Check that the drain hose outside is not kinked or blocked.",
+   "meaning": "Mini split makes a dripping noise and water leaks inside."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Make sure the furnace power switch near the unit is in the On position.",
+   "meaning": "Furnace will not start."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Replace the dirty furnace air filter with a new one of the same size.",
+   "meaning": "Furnace is blowing weak air."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Set the thermostat to Heat and raise the setting above room temperature.",
+   "meaning": "Furnace does not run and the thermostat is set too low."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Close the blower door panel firmly so the safety switch engages.",
+   "meaning": "The furnace blower door may not be closed properly."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Reset the breaker for the furnace by switching it fully off, then on.",
+   "meaning": "Furnace stopped after a tripped circuit."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Check that the gas shutoff valve handle is parallel to the pipe, meaning open.",
+   "meaning": "Furnace flame will not stay lit and the gas supply may be closed."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Check the drain line for clogs and clear any visible blockage.",
+   "meaning": "Condensate may be backing up from a furnace drain."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Check that the thermostat is set to Cool and the temperature is below the room temperature.",
+   "meaning": "Air conditioner does not turn on."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Turn the system off and let the ice melt. Then replace the dirty filter.",
+   "meaning": "Air conditioner freezes up or cools poorly."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Switch the breaker fully off, wait a moment, and switch it back on once.",
+   "meaning": "Air conditioner tripped its breaker."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Clear leaves and debris from around the outdoor unit.",
+   "meaning": "Outdoor unit is not getting airflow."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Push the plug firmly into the wall outlet.",
+   "meaning": "Window air conditioner will not run."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Press the RESET button on the power cord plug.",
+   "meaning": "Window air conditioner has a tripped plug-in safety device."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Empty the drain pan and clear the drain opening.",
+   "meaning": "Air conditioner overflowing water in the pan."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Set the thermostat to Heat and check the setpoint.",
+   "meaning": "Heat pump is not heating."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Clear snow and ice from around the outdoor unit without chipping at the coil.",
+   "meaning": "Heat pump outdoor unit is covered in frost or snow."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Turn the system off at the thermostat, wait five minutes, and turn it back on.",
+   "meaning": "Heat pump acts erratically after a storm."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Replace the air filter.",
+   "meaning": "Heat pump airflow is poor."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Switch the thermostat from Emerg Heat back to Heat.",
+   "meaning": "Heat pump is stuck in emergency heat."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Replace the batteries.",
+   "meaning": "Thermostat display is blank."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Install two new AA batteries.",
+   "meaning": "Thermostat screen shows a low battery message."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Check that the clock and day are set correctly.",
+   "meaning": "Thermostat is not following its schedule."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Press Run Schedule or cancel the Hold setting.",
+   "meaning": "Thermostat is set to Hold."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Change the fan setting from On to Auto.",
+   "meaning": "Thermostat fan setting causes constant fan noise."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Restart your home router and wait for the thermostat to reconnect.",
+   "meaning": "Smart thermostat has lost its Wi-Fi connection."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Remove the thermostat from the wall plate, wait a minute, and snap it back on.",
+   "meaning": "Thermostat is stuck."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Check that the water heater breaker has not tripped and reset it if needed.",
+   "meaning": "Water heater has no hot water."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Make sure the gas control knob is set to On.",
+   "meaning": "Gas water heater has no hot water."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Turn the temperature dial down to 120 degrees.",
+   "meaning": "Water is too hot."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Follow the lighting instructions printed on the tank label.",
+   "meaning": "Water heater pilot light is out."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Flush the tank by attaching a hose to the drain valve and running water to a safe drain.",
+   "meaning": "Sediment may be reducing hot water."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Call a plumber.",
+   "meaning": "Water heater is leaking at the relief valve."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Press the red reset button once.",
+   "meaning": "Electric water heater has a red reset button."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Check the water level and top it up to the fill line.",
+   "meaning": "Hot tub will not heat."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Press the Reset button on the GFCI at the outlet.",
+   "meaning": "Hot tub has stopped running."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Remove the filter cartridge and rinse it with a garden hose.",
+   "meaning": "Hot tub water flow is weak."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Open the valves on the plumbing and check that they are fully open.",
+   "meaning": "Hot tub display shows a flow message."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Press and hold the lock button to unlock the control panel.",
+   "meaning": "Hot tub control panel is locked."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Test the water and add sanitizer according to the label.",
+   "meaning": "Hot tub water looks cloudy."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Fill the pump basket with water and check that the lid is tight.",
+   "meaning": "Pool pump will not prime."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Empty the skimmer and pump baskets.",
+   "meaning": "Pool pump has low flow."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Open the suction and return valves.",
+   "meaning": "Pool pump has no suction."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Check the timer is not set to Off and switch the pump on with the manual switch.",
+   "meaning": "Pool pump does not turn on."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Backwash the filter until the water in the sight glass runs clear.",
+   "meaning": "Pool filter pressure is high."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Press the Reset button on the GFCI.",
+   "meaning": "Pool pump tripped its outlet protection."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Make sure the plug is pushed fully into the outlet.",
+   "meaning": "Refrigerator is not cooling."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Turn the temperature dial to a colder setting and wait 24 hours.",
+   "meaning": "Refrigerator is too warm."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Check that the outlet has power by plugging in a lamp.",
+   "meaning": "Refrigerator is not cooling after a power outage."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Vacuum the coils with a brush attachment.",
+   "meaning": "Refrigerator condenser coils are dusty."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Wipe the door gasket clean with warm soapy water.",
+   "meaning": "Refrigerator door does not seal."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Check that the ice bin is in place and the water supply valve is open.",
+   "meaning": "Refrigerator ice maker stopped making ice."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Replace the water filter and press the reset button.",
+   "meaning": "Refrigerator has a water filter indicator light."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Empty and clean the defrost drain pan.",
+   "meaning": "Refrigerator is leaking water."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Move the food to a cooler, unplug the refrigerator and leave the doors open to defrost.",
+   "meaning": "Refrigerator has frost buildup."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Close the door firmly until it latches.",
+   "meaning": "Dishwasher will not start."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Remove and clean the filter at the bottom of the tub.",
+   "meaning": "Dishwasher does not drain."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Press Cancel or Reset for three seconds.",
+   "meaning": "Dishwasher is stuck on a cycle."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Check the drain hose for kinks.",
+   "meaning": "Dishwasher has water standing in it."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Clean the spray arms and make sure the holes are not blocked.",
+   "meaning": "Dishwasher leaves dishes dirty."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Switch the dishwasher breaker off for a minute, then back on.",
+   "meaning": "Dishwasher control is unresponsive."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Check that the water supply valve under the sink is open.",
+   "meaning": "Dishwasher lacks water."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Hold the Control Lock button to unlock the panel.",
+   "meaning": "Dishwasher has a child lock."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Close the lid or door fully.",
+   "meaning": "Washer will not start."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Open both hot and cold water faucets fully.",
+   "meaning": "Washer fills slowly."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Clean the drain pump filter behind the access panel and have a towel ready for water.",
+   "meaning": "Washer does not drain."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Redistribute the load so it is balanced.",
+   "meaning": "Washer shakes during the spin cycle."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Run a cleaning cycle with washer cleaner and leave the door open afterward.",
+   "meaning": "Washer smells musty."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Unplug the washer for one minute, then plug it back in.",
+   "meaning": "Washer shows an error and stops."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Shut off the water and clean the screens in the hose connections.",
+   "meaning": "Washer inlet screens may be clogged."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Check that the dryer breaker has not tripped.",
+   "meaning": "Dryer does not heat."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Clean the lint filter before every load.",
+   "meaning": "Dryer takes too long to dry."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Pull the dryer away from the wall and clear lint from the vent hose and outside vent cover.",
+   "meaning": "Dryer vent may be blocked."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Close the door fully and press Start.",
+   "meaning": "Dryer will not start."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Clear the exhaust duct of lint.",
+   "meaning": "Dryer shows a vent warning."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Push the plug all the way into the outlet.",
+   "meaning": "Dryer has stopped running."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Make sure the oven is set to Bake and a temperature has been chosen.",
+   "meaning": "Oven will not heat."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Reset the time on the oven control panel.",
+   "meaning": "Oven clock is blinking after a power outage."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Hold the Lock key until the lock light turns off.",
+   "meaning": "Oven is locked."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Wipe up spills once the oven is cool and ventilate the room.",
+   "meaning": "Oven has smoke or odor."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Check that the gas valve behind the range is open.",
+   "meaning": "Gas oven does not light."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Turn the oven off at the breaker for a minute, then restore power.",
+   "meaning": "Oven control panel is unresponsive."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Wait for the oven to cool fully.",
+   "meaning": "Oven door will not unlock after self clean."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Replace the battery in the remote.",
+   "meaning": "Garage door will not close from the remote."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Wipe the safety sensor lenses clean and make sure nothing blocks them.",
+   "meaning": "Garage door reverses on closing."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Check that the opener is plugged in.",
+   "meaning": "Garage door opener does not respond."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Check that the lock button on the wall control is not turned on.",
+   "meaning": "Garage door wall button does not work."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Pull the red emergency release cord and lift the door by hand.",
+   "meaning": "Garage door needs to be opened during an outage."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Reset the GFCI outlet in the garage.",
+   "meaning": "Garage door opener has lost power."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Replace the battery.",
+   "meaning": "Smoke alarm is chirping."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Press the Hush button and clean the alarm with a vacuum.",
+   "meaning": "Smoke alarm goes off with no smoke."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Press and hold the Test button until the alarm sounds.",
+   "meaning": "Smoke alarm needs a test."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Replace the alarm.",
+   "meaning": "Smoke alarm is more than ten years old."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Remove the cover and clean the dust from the grille.",
+   "meaning": "Bathroom fan is noisy or weak."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Flip the wall switch and check the breaker.",
+   "meaning": "Bathroom fan does not run."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Press the Reset button on the GFCI outlet.",
+   "meaning": "Bathroom outlet has no power."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Unplug the appliance and try pressing Reset again.",
+   "meaning": "The GFCI outlet keeps tripping."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Check the breaker panel for a tripped breaker.",
+   "meaning": "Power is out in a room."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Switch it fully to Off, then back to On.",
+   "meaning": "A breaker has tripped."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Press the surge strip reset button.",
+   "meaning": "A surge strip has no power."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "everyday",
+   "label": "anyone",
+   "action": "Call a licensed service company.",
+   "meaning": "The problem persists after trying the basic steps."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "plain",
+   "label": "technician",
+   "action": "Replace the run capacitor.",
+   "meaning": "Replace the failed run capacitor on the outdoor unit."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "plain",
+   "label": "technician",
+   "action": "Inspect the control board.",
+   "meaning": "Check the control board for burned traces or failed relays if the unit shows no response."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "plain",
+   "label": "technician",
+   "action": "Replace indoor unit PCB.",
+   "meaning": "Replace the main circuit board on a mini split indoor unit."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "plain",
+   "label": "technician",
+   "action": "Measure line voltage at the terminal block.",
+   "meaning": "Measure voltage at the outdoor unit terminals to confirm the unit gets correct supply power."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "plain",
+   "label": "technician",
+   "action": "Test and replace the contactor.",
+   "meaning": "Test the contactor coil and contacts, and replace the contactor if the contacts are pitted or stuck."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "plain",
+   "label": "technician",
+   "action": "Replace the hot surface igniter.",
+   "meaning": "Replace the hot surface igniter in a furnace that fails to light."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "plain",
+   "label": "technician",
+   "action": "Replace the inducer motor.",
+   "meaning": "Replace the furnace inducer motor when it does not run or is noisy."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "plain",
+   "label": "technician",
+   "action": "Check the limit switch for continuity.",
+   "meaning": "Test the furnace limit switch for continuity and replace it if open."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "plain",
+   "label": "technician",
+   "action": "Replace the 24V transformer.",
+   "meaning": "Replace the transformer on the thermostat's 24 volt supply if there is no low voltage output."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "plain",
+   "label": "technician",
+   "action": "Reconnect loose thermostat wires.",
+   "meaning": "Check the thermostat wiring at the terminals for loose or broken wires and reconnect them."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "plain",
+   "label": "technician",
+   "action": "Replace the blower motor.",
+   "meaning": "Replace a failed blower motor in an air handler."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "plain",
+   "label": "technician",
+   "action": "Replace the fan capacitor.",
+   "meaning": "Replace the blower motor capacitor if the fan hums but does not spin."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "plain",
+   "label": "technician",
+   "action": "Test compressor windings.",
+   "meaning": "Test the compressor windings for resistance to see whether the compressor has failed."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "plain",
+   "label": "technician",
+   "action": "Replace the reversing valve coil.",
+   "meaning": "Replace the reversing valve solenoid coil on a heat pump that will not switch between heating and cooling."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "plain",
+   "label": "technician",
+   "action": "Replace the defrost board.",
+   "meaning": "Replace the defrost control board on a heat pump that ices up."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "plain",
+   "label": "technician",
+   "action": "Replace condenser fan motor.",
+   "meaning": "Replace the outdoor fan motor."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "plain",
+   "label": "technician",
+   "action": "Replace the water heater heating element.",
+   "meaning": "Replace the upper or lower heating element in an electric water heater that gives no hot water."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "plain",
+   "label": "technician",
+   "action": "Check the water heater thermostat with a meter.",
+   "meaning": "Test the water heater thermostat and high limit for continuity."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "plain",
+   "label": "technician",
+   "action": "Test the element resistance and replace it if bad.",
+   "meaning": "Check the heating element for resistance with a multimeter, and replace it if the reading shows an open or short circuit."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "plain",
+   "label": "technician",
+   "action": "Replace the spa heater.",
+   "meaning": "Replace the hot tub heater element or heater assembly when the tub does not heat."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "plain",
+   "label": "technician",
+   "action": "Replace the flow switch.",
+   "meaning": "Replace the hot tub pressure switch or flow switch that sends a false error to the control board."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "plain",
+   "label": "technician",
+   "action": "Replace the spa pack.",
+   "meaning": "Replace the spa pack or main control board in a hot tub that has no power to the pumps."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "plain",
+   "label": "technician",
+   "action": "Replace the pool pump motor.",
+   "meaning": "Replace the pool pump motor if it hums but does not turn, after checking that the shaft is free."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "plain",
+   "label": "technician",
+   "action": "Replace pump start capacitor.",
+   "meaning": "Replace the start capacitor on a pool pump motor that will not start."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "plain",
+   "label": "technician",
+   "action": "Inspect pump motor wiring.",
+   "meaning": "Check the pool pump motor wiring and connections for corrosion or loose terminals."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "plain",
+   "label": "technician",
+   "action": "Replace the start relay.",
+   "meaning": "Replace the refrigerator start relay on the compressor if the compressor clicks and does not run."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "plain",
+   "label": "technician",
+   "action": "Replace the defrost heater.",
+   "meaning": "Replace the defrost heater and defrost thermostat if the evaporator coil keeps frosting over."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "plain",
+   "label": "technician",
+   "action": "Replace evaporator fan motor.",
+   "meaning": "Replace the evaporator fan motor in the freezer when it is noisy or stopped."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "plain",
+   "label": "technician",
+   "action": "Replace the thermistor.",
+   "meaning": "Replace the temperature sensor or thermistor if the compartment temperature is wrong."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "plain",
+   "label": "technician",
+   "action": "Replace the main control board.",
+   "meaning": "Replace the main control board in the refrigerator."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "plain",
+   "label": "technician",
+   "action": "Replace the dishwasher pump motor.",
+   "meaning": "Replace the dishwasher drain pump or circulation pump motor when it fails to run."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "plain",
+   "label": "technician",
+   "action": "Replace the dishwasher heating element.",
+   "meaning": "Replace the dishwasher heating element if dishes do not dry."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "plain",
+   "label": "technician",
+   "action": "Replace the door switch.",
+   "meaning": "Replace the door latch switch assembly in a dishwasher that will not start."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "plain",
+   "label": "technician",
+   "action": "Test the inlet valve coil.",
+   "meaning": "Replace the water inlet valve solenoid after testing its coil for continuity."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "plain",
+   "label": "technician",
+   "action": "Replace the motor control unit.",
+   "meaning": "Replace the washer motor control board if the drum does not spin and no codes appear."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "plain",
+   "label": "technician",
+   "action": "Replace the lid switch.",
+   "meaning": "Replace the lid switch on a top-load washer that will not agitate or spin."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "plain",
+   "label": "technician",
+   "action": "Replace the dryer heating element.",
+   "meaning": "Replace the dryer heating element, and check the thermal fuse if the dryer runs but does not heat."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "plain",
+   "label": "technician",
+   "action": "Test the thermal fuse.",
+   "meaning": "Replace the thermal fuse and test it for continuity."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "plain",
+   "label": "technician",
+   "action": "Replace the drive motor.",
+   "meaning": "Replace the dryer drive motor or the motor belt switch if the drum does not turn."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "plain",
+   "label": "technician",
+   "action": "Check the terminal block wiring.",
+   "meaning": "Check the dryer power cord and terminal block connections for burned or loose wires."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "plain",
+   "label": "technician",
+   "action": "Replace the oven bake element.",
+   "meaning": "Replace the bake element or broil element in an oven that does not heat."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "plain",
+   "label": "technician",
+   "action": "Replace and test the oven sensor.",
+   "meaning": "Replace the oven temperature sensor probe, and measure its resistance at room temperature to compare with the manual."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "plain",
+   "label": "technician",
+   "action": "Replace the oven control board.",
+   "meaning": "Replace the electronic oven control or clock board if the display is dead or buttons do not respond."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "plain",
+   "label": "technician",
+   "action": "Replace the opener logic board.",
+   "meaning": "Replace the garage door opener logic board if the unit has power but does not respond to any commands."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "plain",
+   "label": "technician",
+   "action": "Replace the opener motor capacitor.",
+   "meaning": "Replace the garage door opener motor or its capacitor when the motor hums and the door does not move."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "plain",
+   "label": "technician",
+   "action": "Rewire the safety sensor wires.",
+   "meaning": "Check and rewire the safety sensor wires to the opener terminals if the sensors do not align or work."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "plain",
+   "label": "technician",
+   "action": "Replace the hardwired smoke alarm harness.",
+   "meaning": "Replace a hardwired smoke alarm by disconnecting its wiring harness from the house wiring and connecting the new one."
+  },
+  {
+   "set": "plain_and_everyday",
+   "writer": "plain",
+   "label": "technician",
+   "action": "Replace the bath fan motor.",
+   "meaning": "Replace the bathroom exhaust fan motor, or test the motor wiring and switch connection if the fan does not run."
+  }
+ ]
+}

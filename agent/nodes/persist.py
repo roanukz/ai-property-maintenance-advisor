@@ -712,6 +712,7 @@ def run_record(state: AdvisorState, ctx: RunContext, thread_id: str) -> dict[str
         "grounding_status": state.get("grounding_status"),
         "grounding": list(state.get("grounding") or []),
         "safety": safety_record(state),
+        "who_lowered": list(state.get("who_lowered") or []),
         "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "all_forum": bool(sources) and all(s.get("tier") == "forum" for s in sources),
         "cost_usd": ledger.run_total(run_id) if ledger is not None else float(state.get("cost_usd") or 0.0),

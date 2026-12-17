@@ -809,6 +809,10 @@ then the parity layer (section 6.2), then:
    was recorded".
 5. **Safety ordering.** Stable sort, safety first.
 6. **Refusal and budget stop clearing.** Decision 9.
+   6b. **Who.** A kept candidate whose action is electrical work (a circuit
+   board, wiring, an internal electrical part, a multimeter or a voltage) is lowered
+   from "anyone" to "technician", never raised (decision 111,
+   `agent/rules/who.py`).
 7. **happened_before.** `record_id` must name a record of this appliance loaded
    in this run, else `happened_before` is set to null (same treatment as v1 gives
    a bad caution index).
