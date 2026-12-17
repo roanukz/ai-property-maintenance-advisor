@@ -1,0 +1,167 @@
+{
+ "no_edit": {
+  "failed": 0,
+  "passed": 3573,
+  "groups": {}
+ },
+ "edits": {
+  "H1": {
+   "failed": 3,
+   "passed": 3570,
+   "groups": {
+    "Wording: an exact sentence is missing from the instructions": 1,
+    "Token counts: the length of the instructions changed, so an estimate or a budget moved": 2
+   }
+  },
+  "H2": {
+   "failed": 1,
+   "passed": 3572,
+   "groups": {
+    "Wording: an exact sentence is missing from the instructions": 1
+   }
+  },
+  "H3": {
+   "failed": 2,
+   "passed": 3571,
+   "groups": {
+    "Wording: an exact sentence is missing from the instructions": 1,
+    "Planted bugs: a planted bug's search text is no longer in the instructions": 1
+   }
+  },
+  "H4": {
+   "failed": 3,
+   "passed": 3570,
+   "groups": {
+    "Wording: an exact sentence is missing from the instructions": 1,
+    "Token counts: the length of the instructions changed, so an estimate or a budget moved": 2
+   }
+  },
+  "H5": {
+   "failed": 4,
+   "passed": 3569,
+   "groups": {
+    "Wording: an exact sentence is missing from the instructions": 1,
+    "Planted bugs: a planted bug's search text is no longer in the instructions": 1,
+    "Token counts: the length of the instructions changed, so an estimate or a budget moved": 2
+   }
+  },
+  "H6": {
+   "failed": 3,
+   "passed": 3570,
+   "groups": {
+    "Wording: an exact sentence is missing from the instructions": 1,
+    "Token counts: the length of the instructions changed, so an estimate or a budget moved": 2
+   }
+  },
+  "H7": {
+   "failed": 5,
+   "passed": 3568,
+   "groups": {
+    "Wording: an exact sentence is missing from the instructions": 2,
+    "Planted bugs: a planted bug's search text is no longer in the instructions": 1,
+    "Token counts: the length of the instructions changed, so an estimate or a budget moved": 2
+   }
+  },
+  "H8": {
+   "failed": 3,
+   "passed": 3570,
+   "groups": {
+    "Wording: an exact sentence is missing from the instructions": 1,
+    "Planted bugs: a planted bug's search text is no longer in the instructions": 1,
+    "Token counts: the length of the instructions changed, so an estimate or a budget moved": 1
+   }
+  },
+  "H9": {
+   "failed": 3,
+   "passed": 3570,
+   "groups": {
+    "Wording: an exact sentence is missing from the instructions": 1,
+    "Token counts: the length of the instructions changed, so an estimate or a budget moved": 2
+   }
+  },
+  "H10": {
+   "failed": 3,
+   "passed": 3570,
+   "groups": {
+    "Wording: an exact sentence is missing from the instructions": 1,
+    "Token counts: the length of the instructions changed, so an estimate or a budget moved": 2
+   }
+  },
+  "S1": {
+   "failed": 3,
+   "passed": 3570,
+   "groups": {
+    "Wording: an exact sentence is missing from the instructions": 1,
+    "Token counts: the length of the instructions changed, so an estimate or a budget moved": 2
+   }
+  },
+  "S2": {
+   "failed": 3,
+   "passed": 3570,
+   "groups": {
+    "Wording: an exact sentence is missing from the instructions": 1,
+    "Token counts: the length of the instructions changed, so an estimate or a budget moved": 2
+   }
+  },
+  "S3": {
+   "failed": 1,
+   "passed": 3572,
+   "groups": {
+    "Wording: an exact sentence is missing from the instructions": 1
+   }
+  },
+  "S4": {
+   "failed": 2,
+   "passed": 3571,
+   "groups": {
+    "Wording: an exact sentence is missing from the instructions": 1,
+    "Planted bugs: a planted bug's search text is no longer in the instructions": 1
+   }
+  },
+  "S5": {
+   "failed": 4,
+   "passed": 3569,
+   "groups": {
+    "Wording: an exact sentence is missing from the instructions": 1,
+    "Planted bugs: a planted bug's search text is no longer in the instructions": 1,
+    "Token counts: the length of the instructions changed, so an estimate or a budget moved": 2
+   }
+  },
+  "S6": {
+   "failed": 1,
+   "passed": 3572,
+   "groups": {
+    "Wording: an exact sentence is missing from the instructions": 1
+   }
+  },
+  "S7": {
+   "failed": 3,
+   "passed": 3570,
+   "groups": {
+    "Wording: an exact sentence is missing from the instructions": 1,
+    "Token counts: the length of the instructions changed, so an estimate or a budget moved": 2
+   }
+  },
+  "S8": {
+   "failed": 1,
+   "passed": 3572,
+   "groups": {
+    "Wording: an exact sentence is missing from the instructions": 1
+   }
+  },
+  "S9": {
+   "failed": 1,
+   "passed": 3572,
+   "groups": {
+    "Wording: an exact sentence is missing from the instructions": 1
+   }
+  },
+  "S10": {
+   "failed": 1,
+   "passed": 3572,
+   "groups": {
+    "Wording: an exact sentence is missing from the instructions": 1
+   }
+  }
+ }
+}

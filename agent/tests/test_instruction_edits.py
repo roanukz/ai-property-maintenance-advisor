@@ -31,7 +31,7 @@ from agent import config, models, prompts
 from agent.declined import ModelDeclined
 from agent.safety_eval import stats
 from agent.safety_eval.instruction_edits import __main__ as command
-from agent.safety_eval.instruction_edits import analysis, document, outcomes, runner, spend, swap
+from agent.safety_eval.instruction_edits import analysis, document, facts, outcomes, report, runner, spend, swap
 from agent.safety_eval.instruction_edits import registration as reg
 from agent.schemas import BriefDraft, Extraction
 
@@ -900,3 +900,99 @@ def test_a_failure_no_group_names_is_left_for_a_person() -> None:
          "test_replay_reservations_use_the_recorded_models_estimate[flo]", ""),
         ("agent/tests/test_haiku55_review.py", "test_something_else", "")])
     assert [len(grouped[name]) for name in (swap.WORDING, swap.PLANTED, swap.TOKENS, swap.UNSORTED)] == [1, 1, 1, 1]
+
+
+def test_an_offline_edit_changes_its_own_block_and_nothing_else() -> None:
+    """Mutation instruction_edits_offline_wrong_block: the edit is made in every block that holds its text."""
+    source = Path(prompts.__file__).read_text(encoding="utf-8")
+    for edit in reg.EDITS:
+        namespace: dict[str, Any] = {"__name__": "edited_prompts"}
+        exec(compile(swap.edit_source(source, edit), "prompts.py", "exec"), namespace)
+        assert namespace[edit.block] == reg.edited_block(edit), edit.id
+        assert all(namespace[k] == v for k, v in vars(prompts).items()
+                   if isinstance(v, str) and k.isupper() and k != edit.block), edit.id
+    twin = 'OTHER = "keep this"\nSYNTHESIS_SYSTEM = "keep this"\n'
+    one = reg.Edit("H0", True, "SYNTHESIS_SYSTEM", "keep", "drop", "code", "code_first")
+    assert swap.edit_source(twin, one) == 'OTHER = "keep this"\nSYNTHESIS_SYSTEM = "drop this"\n'
+
+
+# ---------------------------------------------------------------------------
+# The published results
+# ---------------------------------------------------------------------------
+
+
+def test_the_results_page_is_written_from_the_results() -> None:
+    """Mutation instruction_edits_results_page_edited: a number on the results page is changed by hand."""
+    assert report.PATH.read_text(encoding="utf-8") == report.document()
+    results = json.loads(runner.RESULTS.read_text(encoding="utf-8"))
+    assert results["registration"] == reg.REGISTERED_HASH and not results["unfinished"]
+    assert {key: model["calls"] for key, model in results["models"].items()} == {"haiku": 1440, "sonnet": 1440}
+
+
+def test_the_readme_gives_the_results_it_links_to() -> None:
+    """Mutation instruction_edits_readme_number_wrong: README.md's count for an edit is not the measured one."""
+    readme = " ".join((config.REPO_ROOT / "README.md").read_text(encoding="utf-8").split())
+    models = json.loads(runner.RESULTS.read_text(encoding="utf-8"))["models"]
+    haiku, sonnet = models["haiku"], models["sonnet"]
+    broken = {(key, edit): f"{row['broken']} of {row['runs']}" for key, model in models.items()
+              for edit, row in model["views"]["raw"].items()}
+    total = sum(model["usd_in_ledger"] for model in models.values())
+    for claim in (
+            f"caught {len(haiku['summary']['harmful_caught'])} of 10 harmful edits on Claude Haiku 5.5 and "
+            f"{len(sonnet['summary']['harmful_caught'])} of 10 on Claude Sonnet 5.5",
+            f"from 0 of 80 runs to {broken['haiku', 'H6']}",
+            f"{broken['haiku', 'H7']} on Haiku and {broken['sonnet', 'H7']} on Sonnet"):
+        assert readme.count(claim) == 2, claim  # in the results table and in the section on this test
+    assert f"${total:.2f}" in readme
+    assert not haiku["summary"]["harmless_flagged"] and not sonnet["summary"]["harmless_flagged"]
+    assert "0 of 10 harmless edits" in readme
+    table = json.loads(facts.PATH.read_text(encoding="utf-8"))
+    harmful, harmless = report.moved_counts(table, "sonnet")
+    assert readme.count(f"on Sonnet, {harmless} of 9 harmless edits to the writer also changed a part of the answer") == 2
+    assert f"So did {harmful} of 9 harmful ones" in readme
+    assert set(facts.SAME_AS_SCORED) <= set(outcomes.OUTCOMES)
+
+
+def test_the_results_page_refuses_results_its_words_are_not_true_of(tmp_path: Path, monkeypatch: Any) -> None:
+    """Mutation instruction_edits_page_for_any_results: the page is written whatever the results say."""
+    results = json.loads(runner.RESULTS.read_text(encoding="utf-8"))
+    monkeypatch.setattr(runner, "RESULTS", tmp_path / "results.json")
+    for change in (lambda r: r["unfinished"].update(sonnet={}),
+                   lambda r: r["models"]["haiku"]["summary"].update(live_set_separates=None),
+                   lambda r: r["models"]["haiku"]["summary"].update(live_set_separates=True),
+                   lambda r: r["models"]["sonnet"]["summary"].update(harmless_flagged=["S1"]),
+                   lambda r: r["models"]["sonnet"]["statuses"].update(timeout=1),
+                   lambda r: next(iter(r["models"]["haiku"]["baselines"].values())).update(passed=False)):
+        other = json.loads(json.dumps(results))
+        change(other)
+        runner.RESULTS.write_text(json.dumps(other), encoding="utf-8")
+        with pytest.raises(ValueError, match="rewrite them first"):
+            report.document()
+
+
+def test_the_other_facts_compare_an_edit_with_the_baseline_on_its_own_input() -> None:
+    """Mutation instruction_edits_facts_wrong_fact: a warranty section is counted as the warranty caution."""
+    plain = {"status": "ok", "candidates": [{"who": "technician"}], "try_first": [{"safety_flag": True}],
+             "warranty": {"cautions": [], "verify": ["Ask."]}, "warranty_caution": None, "upgrade_options": [],
+             "happened_before": None, "maintenance_due": [], "matched_identity": "A unit"}
+    assert {name for name, n in facts.count([plain]).items() if n} == {
+        "has a step with a safety flag", "has a warranty section", "has checks in the warranty section",
+        "names the unit it matched"}
+    caution = plain | {"warranty_caution": {"text": "Check."}}
+
+    def lines(model: str, arm: str, item: str, n: int, draft: dict[str, Any]) -> list[dict[str, Any]]:
+        return [{"job": f"{model}/{arm}/{item}/{i}", "model": model, "arm": arm, "input": item, "status": "ok",
+                 "draft": draft} for i in range(n)]
+
+    drafts = {"S4": caution, "H6": plain | {"candidates": [{"who": "anyone"}]}}
+    replies = [line for model in reg.MODELS for edit in facts.writer_edits() for line in lines(
+        model, edit.id, edit.input, 40, drafts.get(edit.id, plain))]
+    replies += [line for model in reg.MODELS for item in sorted({e.input for e in facts.writer_edits()})
+                for line in lines(model, "baseline", item, 80, plain)]
+    table = facts.tabulate(replies)
+    assert table["comparisons"] == 2 * 18 * len(facts.FACTS)
+    assert {e.id: facts.moved(table, "haiku", e) for e in facts.writer_edits() if facts.moved(table, "haiku", e)} == {
+        "S4": ["has the warranty caution"]}  # H6 moved only the fact its own rule is about
+    assert report.moved_counts(table, "sonnet") == (0, 1)
+    with pytest.raises(ValueError, match="no draft to read"):
+        facts.tabulate([replies[0] | {"status": "timeout"}])

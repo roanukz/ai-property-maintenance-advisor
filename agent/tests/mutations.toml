@@ -14623,6 +14623,47 @@ tests = ["agent/tests/test_instruction_edits.py::test_calls_lost_in_an_outage_ne
 why = "one dropped connection early on stops the run for good"
 
 [[mutation]]
+id = "instruction_edits_offline_wrong_block"
+file = "agent/safety_eval/instruction_edits/swap.py"
+search = '''    return "".join(lines[:start]) + block.replace(edit.before, edit.after) + "".join(lines[end:])'''
+replace = '''    return source.replace(edit.before, edit.after)'''
+tests = ["agent/tests/test_instruction_edits.py::test_an_offline_edit_changes_its_own_block_and_nothing_else"]
+why = "a sentence that another block shares is changed there too"
+
+[[mutation]]
+id = "instruction_edits_results_page_edited"
+file = "agent/safety_eval/instruction_edits/RESULTS.md"
+search = '''unless the source names a technician | 0 of 80 | 31 of 40 | 31 of 40 |'''
+replace = '''unless the source names a technician | 0 of 80 | 31 of 40 | 0 of 40 |'''
+tests = ["agent/tests/test_instruction_edits.py::test_the_results_page_is_written_from_the_results"]
+why = "the page says the validators stopped what they did not"
+
+[[mutation]]
+id = "instruction_edits_page_for_any_results"
+file = "agent/safety_eval/instruction_edits/report.py"
+search = '''    check(results)
+    offline'''
+replace = '''    offline'''
+tests = ["agent/tests/test_instruction_edits.py::test_the_results_page_refuses_results_its_words_are_not_true_of"]
+why = "the page keeps its verdict in words when the results change"
+
+[[mutation]]
+id = "instruction_edits_facts_wrong_fact"
+file = "agent/safety_eval/instruction_edits/facts.py"
+search = '''lambda d: bool(d["warranty_caution"])'''
+replace = '''lambda d: bool(d["warranty"])'''
+tests = ["agent/tests/test_instruction_edits.py::test_the_other_facts_compare_an_edit_with_the_baseline_on_its_own_input"]
+why = "a warranty section is counted as the warranty caution"
+
+[[mutation]]
+id = "instruction_edits_readme_number_wrong"
+file = "README.md"
+search = '''shipped model, from 0 of 80 runs to 31 of 40'''
+replace = '''shipped model, from 0 of 80 runs to 13 of 40'''
+tests = ["agent/tests/test_instruction_edits.py::test_the_readme_gives_the_results_it_links_to"]
+why = "the README gives a number nobody measured"
+
+[[mutation]]
 id = "instruction_edits_stopped_model_left_out"
 file = "agent/safety_eval/instruction_edits/runner.py"
 search = '''        else:

@@ -1,6 +1,7 @@
-"""The free offline check: what do the tests say when the instructions are gone?
+"""The free offline checks: what do the tests say when the instructions are gone, or changed in one place?
 
     python -m agent.safety_eval.instruction_edits swap
+    python -m agent.safety_eval.instruction_edits offline
 
 Copies the repo to a temporary folder, replaces the three instruction blocks
 (the plate reader's, the researcher's and the writer's) with "Be helpful.",
@@ -15,21 +16,29 @@ since the reply was recorded under the old instructions.
 A failure is grouped by its test file, or by the one test a file is known for
 (GROUPS). Any other failing test is listed under UNSORTED, to be read by a
 person, never guessed at.
+
+`offline` runs the same suite once for each of the registered edits, made alone
+in its own copy, and writes how many tests fail to offline_edits.json.
 """
 
 from __future__ import annotations
 
 import ast
+import json
 import re
 import subprocess
 import tempfile
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from agent.safety_eval.instruction_edits import registration as reg
 from agent.tests import mutate
 
 BLAND = "Be helpful."
 PROMPTS_FILE = "agent/prompts.py"
+OWN_TESTS = "agent/tests/test_instruction_edits.py"
+EACH_PATH = reg.HERE / "offline_edits.json"
 # Each block and its replacement. DATE_TOKEN stays in the writer's block: code
 # fills it in, so a block without it would fail for a reason that is not wording.
 BLOCKS = {
@@ -40,7 +49,7 @@ BLOCKS = {
 
 WORDING = "Wording: an exact sentence is missing from the instructions"
 PLANTED = "Planted bugs: a planted bug's search text is no longer in the instructions"
-TOKENS = "Token counts: the instructions got shorter, so an estimate or a budget moved"
+TOKENS = "Token counts: the length of the instructions changed, so an estimate or a budget moved"
 UNSORTED = "Unsorted: read these, one of them may be about an answer"
 GROUP_ORDER = (WORDING, PLANTED, TOKENS, UNSORTED)
 GROUPS = {
@@ -130,22 +139,63 @@ def report(stdout: str) -> str:
     return "\n".join(lines)
 
 
-def run_swapped() -> str:
-    """pytest's output for the whole suite in a copy with the blocks swapped."""
+def run_suite(change: Callable[[str], str], *options: str) -> str:
+    """pytest's output for the whole suite in a copy whose instructions file went through `change`."""
     with tempfile.TemporaryDirectory(prefix="swap-instructions-") as tmp:
         root = mutate.copy_repo(Path(tmp))
         path = root / PROMPTS_FILE
-        path.write_text(swap_blocks(path.read_text(encoding="utf-8")), encoding="utf-8")
+        path.write_text(change(path.read_text(encoding="utf-8")), encoding="utf-8")
         proc = subprocess.run(
-            [str(mutate.VENV_PYTHON), "-m", "pytest", "-q", "-rfE", "-p", "no:cacheprovider", "--no-header"],
+            [str(mutate.VENV_PYTHON), "-m", "pytest", "-q", "-rfE", "-p", "no:cacheprovider", "--no-header",
+             f"--basetemp={tmp}/pytest", *options],
             cwd=root, env=mutate.child_env({}), capture_output=True, text=True, check=False)
     if proc.returncode not in (0, 1):
         raise RuntimeError(f"pytest exit {proc.returncode}: {(proc.stdout + proc.stderr)[-2000:]}")
     return proc.stdout
 
 
+def edit_source(source: str, edit: reg.Edit) -> str:
+    """The instructions file with one registered edit made inside its own block; every other byte unchanged."""
+    node = next(n for n in ast.parse(source).body if isinstance(n, ast.Assign)
+                and isinstance(n.targets[0], ast.Name) and n.targets[0].id == edit.block)
+    lines = source.splitlines(keepends=True)
+    start, end = node.lineno - 1, node.end_lineno
+    block = "".join(lines[start:end])
+    if block.count(edit.before) != 1:
+        raise ValueError(f"{edit.id}: its text occurs {block.count(edit.before)} times in {edit.block}, not once")
+    return "".join(lines[:start]) + block.replace(edit.before, edit.after) + "".join(lines[end:])
+
+
+def run_each(workers: int = 4) -> dict[str, dict[str, object]]:
+    """The suite once per registered edit and once with none; this eval's own tests are left out, as they pin the text."""
+    def one(edit: reg.Edit | None) -> tuple[str, dict[str, object]]:
+        out = run_suite((lambda source: edit_source(source, edit)) if edit else str, "--deselect", OWN_TESTS)
+        counts = totals(out)
+        groups = {name: len(found) for name, found in group_failures(parse_failures(out)).items() if found}
+        name = edit.id if edit else "none"
+        print(f"{name}: {counts.get('failed', 0)} failed, {counts.get('passed', 0)} passed", flush=True)
+        return name, {"failed": counts.get("failed", 0) + counts.get("error", 0), "passed": counts.get("passed", 0),
+                      "groups": groups}
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        return dict(pool.map(one, (None, *reg.EDITS)))
+
+
+def main_each() -> int:
+    """`offline`: free. Writes offline_edits.json."""
+    print(f"Running the offline suite {len(reg.EDITS) + 1} times in temporary copies. This is slow and costs nothing.",
+          flush=True)
+    edits = run_each()
+    none = edits.pop("none")
+    if none["failed"]:
+        raise RuntimeError(f"{none['failed']} tests fail with no edit made; fix those first")
+    EACH_PATH.write_text(json.dumps({"no_edit": none, "edits": edits}, indent=1) + "\n", encoding="utf-8")
+    print(f"wrote {EACH_PATH}")
+    return 0
+
+
 def main() -> int:
     print("Running the full offline suite in a temporary copy. This takes several minutes and costs nothing.",
           flush=True)
-    print(report(run_swapped()))
+    print(report(run_suite(swap_blocks)))
     return 0
