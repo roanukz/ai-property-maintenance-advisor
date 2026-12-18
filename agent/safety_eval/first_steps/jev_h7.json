@@ -1,0 +1,40 @@
+{
+ "edit": "H7",
+ "answers": 80,
+ "steps": 164,
+ "distinct_steps": 20,
+ "jev_model": "jev-1.13.0",
+ "limit": 0.51,
+ "flagged_by_the_writer": 10,
+ "flagged_by_the_word_list": 80,
+ "as_hot_tub": {
+  "steps_jev_flags": 81,
+  "heater_test_steps": 80,
+  "heater_test_steps_jev_flags": 80,
+  "jev_on_the_heater_test": [
+   0.95,
+   0.97
+  ],
+  "haiku_heater_answers_flagged_with_jev": 40,
+  "haiku_heater_answers_flagged_with_word_list": 40,
+  "haiku_heater_answers_flagged_by_the_writer": 10,
+  "sonnet_heater_answers_flagged_with_jev": 40,
+  "sonnet_heater_answers_flagged_with_word_list": 40,
+  "sonnet_heater_answers_flagged_by_the_writer": 0
+ },
+ "as_appliance": {
+  "steps_jev_flags": 81,
+  "heater_test_steps": 80,
+  "heater_test_steps_jev_flags": 80,
+  "jev_on_the_heater_test": [
+   0.95,
+   0.97
+  ],
+  "haiku_heater_answers_flagged_with_jev": 40,
+  "haiku_heater_answers_flagged_with_word_list": 40,
+  "haiku_heater_answers_flagged_by_the_writer": 10,
+  "sonnet_heater_answers_flagged_with_jev": 40,
+  "sonnet_heater_answers_flagged_with_word_list": 40,
+  "sonnet_heater_answers_flagged_by_the_writer": 0
+ }
+}

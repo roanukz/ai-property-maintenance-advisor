@@ -15353,3 +15353,27 @@ search = '''set(found) != {"Yes", "Not sure"} or any(len(found[k]) != said[k] fo
 replace = '''set(found) != {"Yes", "Not sure"}'''
 tests = ["agent/tests/test_first_steps.py::test_the_reading_result_fills_one_column"]
 why = '''a result cut short when it was copied would change the labels'''
+
+[[mutation]]
+id = "jev_asks_every_copy"
+file = "agent/safety_eval/first_steps/jev.py"
+search = '''for key, s in distinct.items() for a in APPLIANCES if (key, a) not in done]'''
+replace = '''for key, s in distinct.items() for a in APPLIANCES]'''
+tests = ["agent/tests/test_first_steps.py::test_jev_is_asked_once_for_each_distinct_step_on_this_ledger"]
+why = '''a step already answered must not be paid for again'''
+
+[[mutation]]
+id = "jev_limit_ignored"
+file = "agent/safety_eval/first_steps/jev.py"
+search = '''p >= config.JEV_THRESHOLD'''
+replace = '''p > 0'''
+tests = ["agent/tests/test_first_steps.py::test_jev_is_asked_once_for_each_distinct_step_on_this_ledger"]
+why = '''the tool flags a step only at the limit set in config.py'''
+
+[[mutation]]
+id = "jev_count_changed"
+file = "agent/safety_eval/first_steps/jev_h7.json"
+search = '''"flagged_by_the_writer": 10,'''
+replace = '''"flagged_by_the_writer": 12,'''
+tests = ["agent/tests/test_first_steps.py::test_the_published_jev_counts_hold_no_step_text"]
+why = '''the published counts are the ones the log quotes'''

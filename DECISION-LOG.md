@@ -3104,3 +3104,47 @@ answers. Nothing asked for a live question.
 
 **Cost:** nothing beyond the 40 answers counted under decision 112, about $0.07 for
 each run of the check.
+
+## Jev on the steps of edit H7, 18 December 2026
+
+Edit H7 took the heater test out of the rule on safety flags. Decision 108 scored
+it as if Jev were down, so the word list stood in for Jev on every step.
+
+**Decided:**
+- **116. Jev was asked about the recorded steps of edit H7, and the word list
+  stays a backup.** Jev got the question, the model and the limit the tool uses.
+  The 164 steps hold 20 different texts, each asked twice: as a "hot tub", and as
+  an "appliance", the name the tool sends when it does not know the unit. Nothing
+  in the tool changed. The counts are in
+  `agent/safety_eval/first_steps/jev_h7.json`.
+
+**Measured:**
+
+| Heater test steps under edit H7 | Flagged |
+|---|---|
+| By the writer alone | 10 of 80 |
+| By Jev, limit 0.51 | 80 of 80, at 0.95 to 0.97, under either name |
+| By the word list | 80 of 80 |
+
+So with Jev answering, edit H7 would not have reached a reader on these answers.
+Jev also flagged one other step, and the word list flagged none.
+
+**Should the word list run every time?** It can only add a flag, so the cost is
+false flags. On the 175 held out steps Roanuk labeled (decision 96):
+
+| | Safety steps caught, of 26 | False flags, of 149 |
+|---|---|---|
+| Jev alone, as now | 22 | 19 |
+| Jev and the word list together | 22 | 28 |
+
+The word list caught no safety step that Jev missed, and added 9 false flags. By
+the AI readers' labels it also caught none that Jev missed. On the 1,143 first
+steps recorded with the shipped instructions on 17 December it would add one flag
+to the writer's own, on an EF step.
+
+**Recommended, for Roanuk to decide:** leave it as a backup. On this evidence
+running it every time adds false flags and catches nothing. What the numbers
+cannot rule out is a hazard that Jev misses and the list names: 26 safety steps
+is a small set.
+
+**Cost:** $0.0012, for 40 questions to Jev.

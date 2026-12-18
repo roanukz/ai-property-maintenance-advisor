@@ -1,14 +1,15 @@
-"""python -m agent.safety_eval.first_steps check | reread | run ARM... | changed | labels FILE
+"""python -m agent.safety_eval.first_steps check | reread | run ARM... | changed | labels FILE | jev
 
 check asks the EF question 40 times with the current instructions, reads every answer and records a pass. reread
 reads the last round again, free. run asks one or more of the other questions in arms.py. changed writes every EF
-brief the code changed, in full, to a private file. labels fills Roanuk's column in article_counts.json. check and
-run call the live model, after a typed proceed.
+brief the code changed, in full, to a private file. labels fills Roanuk's column in article_counts.json. jev asks Jev
+about the recorded steps of edit H7 and writes the counts. check, run and jev call a live model, after a typed proceed.
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 
 from agent.safety_eval.first_steps import arms, check, runner
@@ -18,7 +19,7 @@ from agent.safety_eval.instruction_edits.spend import CapReached
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m agent.safety_eval.first_steps",
                                      description="Do the first steps give electrical work to anyone?")
-    parser.add_argument("command", choices=("check", "reread", "run", "changed", "labels"))
+    parser.add_argument("command", choices=("check", "reread", "run", "changed", "labels", "jev"))
     parser.add_argument("what", nargs="*", help="the arms run asks, or the file labels reads")
     args = parser.parse_args(argv)
     try:
@@ -31,6 +32,13 @@ def main(argv: list[str] | None = None) -> int:
             from agent.safety_eval.first_steps import changed
 
             print(changed.write())
+            return 0
+        if args.command == "jev":
+            from agent.safety_eval.first_steps import jev
+
+            if not jev.ask():
+                return 1
+            print(json.dumps(jev.write(), indent=1))
             return 0
         if args.command == "labels":
             from pathlib import Path
