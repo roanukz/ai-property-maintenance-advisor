@@ -5,7 +5,8 @@ Wraps the pure `run_rules`. It writes `brief`, `validation_errors`,
 report and `grounding_status` (Phase 3), the per step `safety_provenance` of
 the flags the rules raised from safety_check's `safety_signals`,
 `who_lowered` (the candidates whose electrical work was taken from "anyone",
-decision 111), plus its latency entry.
+decision 111), `steps_held_back` (the first steps taken out of the brief
+because they are electrical work, decision 112), plus its latency entry.
 
 - Rules pass: `brief` is the validated brief, `status` its status, errors
   cleared; `refusal_origin` is "model" when the draft itself refused.
@@ -208,6 +209,7 @@ def _validate(state: AdvisorState, ctx: RunContext) -> dict:
     report = {"grounding": result.grounding, "grounding_status": result.grounding_status}
     report["safety_provenance"] = result.safety_provenance
     report["who_lowered"] = result.who_lowered
+    report["steps_held_back"] = result.steps_held_back
     if result.errors:
         return {**_failure(state, result.errors), **report}
     return {

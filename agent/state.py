@@ -104,6 +104,9 @@ class AdvisorState(TypedDict, total=False):
     safety_provenance: list[dict[str, Any]]
     # validate's positions of the candidates it lowered to "technician" (`who.cap_who`); persist records them.
     who_lowered: list[int]
+    # validate's first steps held back as electrical work, word for word (`held_steps.hold_back`); persist records
+    # them, and the brief says how many there were.
+    steps_held_back: list[dict[str, Any]]
     # Mirrors of the ledger (the ledger is the truth); writers return deltas.
     cost_usd: Annotated[float, operator.add]
     tavily_credits: Annotated[int, operator.add]

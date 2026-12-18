@@ -96,9 +96,13 @@ def text_messages(messages: Sequence[Any]) -> list[Any]:
 
 
 def estimated_input(model_key: str, arm: str, item: reg.Input) -> int:
-    messages = text_messages(reg.messages_for(arm, item))
+    return tokens_in(model_key, item, reg.messages_for(arm, item))
+
+
+def tokens_in(model_key: str, item: reg.Input, messages: Sequence[Any]) -> int:
+    """What the ledger holds for these messages."""
     return reg.SCHEMA_TOKENS[item.kind] + estimate_input_tokens(
-        messages, model=reg.TOKENIZERS[model_key], images=int(item.kind == reg.PLATE))
+        text_messages(messages), model=reg.TOKENIZERS[model_key], images=int(item.kind == reg.PLATE))
 
 
 def call_estimates(model_key: str) -> dict[tuple[str, str], float]:
@@ -190,7 +194,18 @@ def classify_error(exc: BaseException) -> str:
 
 
 class Caller:
-    """Sends one job at a time per thread and turns whatever comes back into one line."""
+    """Sends one job at a time per thread and turns whatever comes back into one line.
+
+    agent/safety_eval/first_steps sends its own jobs with it, by overriding `registration`, `item` and `messages`.
+    """
+
+    registration = reg.REGISTERED_HASH
+
+    def item(self, job: reg.Job) -> reg.Input:
+        return reg.INPUT_BY_ID[job.input]
+
+    def messages(self, job: reg.Job) -> list[Any]:
+        return reg.messages_for(job.arm, self.item(job))
 
     def __init__(self, ledger: EvalLedger, chat_factory: Callable[..., Any], secrets: Sequence[str] = (),
                  sleep: Callable[[float], None] = time.sleep) -> None:
@@ -220,14 +235,14 @@ class Caller:
         from agent.declined import ModelDeclined
         from agent.live.capabilities import _reply_model
 
-        item = reg.INPUT_BY_ID[job.input]
+        item = self.item(job)
         prices = reg.PRICES[job.model]
         kwargs = reg.model_kwargs(job.model, item.kind)
-        messages = reg.messages_for(job.arm, item)
-        est = estimated_input(job.model, job.arm, item)
+        messages = self.messages(job)
+        est = tokens_in(job.model, item, messages)
         rng = random.Random(job.key)
         line: dict[str, Any] = {"job": job.key, "model": job.model, "arm": job.arm, "input": job.input, "n": job.n,
-                                "registration": reg.REGISTERED_HASH, "sent_sha256": reg.message_hash(messages),
+                                "registration": self.registration, "sent_sha256": reg.message_hash(messages),
                                 "attempts": 0, "failed_attempts": [], "status": None, "draft": None,
                                 "stop_reason": None, "reply_model": None, "usage": None, "usd": 0.0}
         for attempt in range(1, ATTEMPTS + 1):
@@ -286,7 +301,7 @@ class Caller:
 # ---------------------------------------------------------------------------
 
 
-def read_lines(path: Path) -> dict[str, dict[str, Any]]:
+def read_lines(path: Path, registration: str = reg.REGISTERED_HASH) -> dict[str, dict[str, Any]]:
     """Every recorded line by job key. A last line with no newline is not a record; anything else odd is refused."""
     if not path.is_file():
         return {}
@@ -296,8 +311,8 @@ def read_lines(path: Path) -> dict[str, dict[str, Any]]:
             line = json.loads(row)
         except ValueError:
             raise Stop(f"{path} line {number} is not readable") from None
-        if line["registration"] != reg.REGISTERED_HASH:
-            raise Stop(f"{path} holds replies under registration {line['registration']}, not {reg.REGISTERED_HASH}")
+        if line["registration"] != registration:
+            raise Stop(f"{path} holds replies under registration {line['registration']}, not {registration}")
         if line["job"] in out:
             raise Stop(f"{path} holds {line['job']} twice")
         out[line["job"]] = line

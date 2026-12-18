@@ -813,6 +813,11 @@ then the parity layer (section 6.2), then:
    board, wiring, an internal electrical part, a multimeter or a voltage) is lowered
    from "anyone" to "technician", never raised (decision 111,
    `agent/rules/who.py`).
+   6c. **First steps.** A first step that is electrical work, reading the step
+   and its detail as one text, is taken out of the brief whole, recorded in the
+   run record and named in one line as held back for a technician. A step that
+   only shuts off the power stays (decision 112, `agent/rules/held_steps.py`).
+   It runs before the safety flags, so it sees every step the writer gave.
 7. **happened_before.** `record_id` must name a record of this appliance loaded
    in this run, else `happened_before` is set to null (same treatment as v1 gives
    a bad caution index).

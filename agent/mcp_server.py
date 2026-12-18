@@ -228,6 +228,8 @@ class SafetyCheck(BaseModel):
     status: str | None = None
     reason: str | None = None
     notice: str | None = Field(None, description="The notice line the brief shows when the automatic check failed")
+    held_back: str | None = Field(None, description="The line the brief shows when code held back first steps that are "
+                                                    "electrical work; tell the reader")
 
 
 class Brief(BaseModel):
@@ -666,9 +668,10 @@ def brief_view(brief: Mapping[str, Any], safety: Mapping[str, Any] | None, signa
     `safety` is the run record's safety section (persist.safety_record), whose
     steps follow the brief's try_first order; `signals` are the run's
     safety_signals, which decide the notice line as the brief page decides it.
+    The state's `steps_held_back` gives the line about steps code held back.
     """
     from agent.nodes.safety_check import notice_needed
-    from agent.render.brief_html import SAFETY_NOTICE
+    from agent.render.brief_html import SAFETY_NOTICE, held_back_line
 
     sources = list(brief.get("sources") or [])
     provenance = list((safety or {}).get("steps") or [])
@@ -701,7 +704,8 @@ def brief_view(brief: Mapping[str, Any], safety: Mapping[str, Any] | None, signa
         try_first=steps,
         safety_flags=flags,
         safety_check=SafetyCheck(status=(safety or {}).get("status"), reason=(safety or {}).get("reason"),
-                                 notice=SAFETY_NOTICE if notice_needed(dict(signals or {})) else None),
+                                 notice=SAFETY_NOTICE if notice_needed(dict(signals or {})) else None,
+                                 held_back=held_back_line(len(state.get("steps_held_back") or [])) or None),
         candidates=candidates,
         warranty_caution=Caution(text=str(caution.get("text")), source=_source(sources, caution.get("source_index")))
         if isinstance(caution, Mapping) else None,
@@ -767,6 +771,8 @@ def brief_text(response: BriefResponse) -> str:
             lines.append(f"  {s.position}. {'SAFETY: ' if s.safety_flag else ''}{s.step}{_cite(s.source)}")
             if s.detail:
                 lines.append(f"     {s.detail}")
+    if brief.safety_check.held_back:
+        lines.append(brief.safety_check.held_back)
     if brief.candidates:
         lines.append("Documented candidates:")
         for c in brief.candidates:

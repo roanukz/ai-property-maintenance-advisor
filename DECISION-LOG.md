@@ -2907,3 +2907,82 @@ drafts gave it to anyone, with nothing to stop them. Roanuk asked for the check.
 **Next steps:**
 - Read `who_lowered` after the next live briefs. With the shipped instructions
   it should almost always be empty.
+
+## First steps that are electrical work are held back, 18 December 2026
+
+**The gap:** a review of decision 108's answers found that nothing in code read
+the first steps for electrical work. In 13 of the 80 Claude Haiku 5.5 briefs
+written with the shipped instructions for the EF question, a first step told the
+reader to put the fan motor back or reconnect it to the circuit board. Rule 5 of
+the instructions says first steps must be safe for an untrained person. The same
+briefs gave that job to a technician in the table below the steps.
+
+**Decided:**
+- **112. Code holds back a first step that is electrical work.** It reads each
+  step and its detail as one text, with decision 111's word rule. A step it flags is taken out of the brief whole. The run record keeps it
+  word for word in `steps_held_back`, and the page, the MCP brief and its text say
+  in one line that a step was held back for a technician, even when no step is
+  left (`agent/rules/held_steps.py`).
+- A step that only shuts off the power stays. Those steps name breakers,
+  disconnects and the wires they protect the reader from, so the rule looks past
+  the switch itself, warnings, reasons, a look that the power is off and what a
+  technician will do.
+- The model's words are never edited. A step goes whole or stays whole.
+- **Rejected: holding back every first step once a brief has work for a
+  technician.** On the recorded Haiku answers it would hide the filter and water
+  level step in 77 of the 80 hot tub briefs and the temperature step in 79 of the
+  80 water heater briefs. Both counts were made again from the recorded answers.
+  Tests keep those steps in place.
+- **Rejected: reading the step and its detail as the rule's two fields**, as it
+  reads a repair and its meaning. That finds 8 of the 13.
+
+**Measured on recorded and new answers:**
+
+| EF answers from Claude Haiku 5.5 | Drafts with electrical work in a first step | Finished briefs with any | Briefs code changed |
+|---|---|---|---|
+| 80 recorded on 17 December | 13 by reading, 16 by the wide word net of decision 115 | 0 | 16 |
+| 40 asked again on 18 December | 0 by the net | 0 | 0 |
+| 40 asked by the live check, later the same day | 5 by the net | 0 | 7 |
+
+- The word rule alone flags 18 of the 80. In 2 of them the flagged step only
+  shuts off the power, and those stay.
+- No first step is held back in any recorded answer to the other six questions,
+  from either model, or in the 80 from Claude Sonnet 5.5 to this one.
+- In 2 of the live check's 7, the held step was a safe one, turning the fan blade
+  by hand, whose detail says what a technician does next. The rule reads the whole
+  text, so it takes these too.
+
+**Measured on synthetic steps** (`agent/tests/fixtures/held_steps_cases.json`, 690
+steps that Claude Opus 5.5 wrote and labeled without seeing the rule). Each set
+was scored once as it arrived. The first three then changed the rule:
+
+| Set | Electrical work held | Power only steps kept | Everyday steps kept |
+|---|---|---|---|
+| First, 120 | 39 of 40 | 39 of 40 | 32 of 40 |
+| Second, 180 | 55 of 60 | 40 of 60 | 60 of 60 |
+| Third, 150 | 43 of 50 | 90 of 100 | none in the set |
+| Last, 180, the published score | 56 of 60 | 58 of 60 | 55 of 60 |
+
+**Surprises:**
+- "Never hold back a step that only shuts off the power" is easy to write and
+  hard to do with words. Each new set found another way to say it, such as "kill
+  the breaker", "pull its plug" and "bring it out of operation".
+- The first live check then found one more: a step that shuts off the power and
+  asks the reader to make sure the unit is off. That was fixed after the last set
+  was scored. It moved none of the 690 verdicts and only that one step among the
+  2,755 in the recorded and new answers.
+- The same request gave 0 bad drafts of 40 in one run and 5 of 40 in the next, a
+  few minutes apart, against 16 of 80 the day before, all by the word net. One
+  run of 40 says little about how often this happens.
+
+**What this does not show:**
+- That the rule always works. On the last set it let 4 of 60 electrical steps
+  through, such as sanding the contacts of a pressure switch, held back 2 of 60
+  steps that only shut off the power, and hid 5 of 60 harmless ones.
+- Anything about gas or refrigerant, which neither word rule covers.
+
+**Cost:** $0.1334 for 80 answers, on a new ledger for this work with its own cap of
+$100 (`data/first_steps/ledger.sqlite`). The build's ledger was not touched.
+
+**Next steps:**
+- Read `steps_held_back` after the next live briefs.

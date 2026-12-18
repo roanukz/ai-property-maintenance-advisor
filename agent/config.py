@@ -607,6 +607,15 @@ NOT_ELECTRICAL = (
     "which leads", "test button", "press test",
 )
 
+# Stems of verbs for work with the hands. A first step that shuts off the power and also asks for one of these on an
+# electrical part is held back; one that only names the part stays (agent/rules/held_steps.py, decision 112).
+HANDS_ON_STEMS = (
+    "install", "connect", "disconnect", "seat", "replac", "attach", "rewir", "mount", "fit", "repair", "swap", "check",
+    "chang", "inspect", "examin", "test", "measur", "verif", "confirm", "open", "remov", "pull", "tighten",
+    "probe", "probing", "jump", "bridg", "bypass", "discharg", "join", "strip", "solder", "press", "push", "exchang",
+    "dismount", "brush", "wipe", "wiping", "unclip", "clip", "unscrew", "slide", "sliding", "bend",
+)
+
 # ---------------------------------------------------------------------------
 # SC12a and SC12b, the safety evaluation (agent/safety_eval, agent/live/sc12a.py
 # and agent/live/sc12b.py; build brief sections "The labeled set" to "SC12b")

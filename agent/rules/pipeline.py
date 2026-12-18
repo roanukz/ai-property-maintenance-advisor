@@ -18,7 +18,10 @@
 5. Code grounding (rule 4, `agent/rules/grounding.py`): each kept
    candidate code must appear in its cited source's raw text, else its
    snippet; a v1 derived replay reports "unverifiable" instead of failing.
-6. Safety flags raised (raise only, `safety.raise_flags`): the word rule
+6. First steps that are electrical work are held back (rule 6c,
+   `agent/rules/held_steps.py`, decision 112), so the rules after this
+   one, citations included, see only the steps a reader gets. Then
+   safety flags raised (raise only, `safety.raise_flags`): the word rule
    and Jev's recorded probabilities, each only when config.SAFETY_LAYERS lets
    it raise a flag, and the word rule for steps whose Jev call failed when
    config.SAFETY_WORD_FALLBACK is on (decision 68); then safety steps first
@@ -56,7 +59,7 @@ from typing import Any
 from pydantic import ValidationError
 
 from agent import config
-from agent.rules import citations, clearing, grounding, observed_code as observed_rule, safety, tiers
+from agent.rules import citations, clearing, grounding, held_steps, observed_code as observed_rule, safety, tiers
 from agent.rules import maintenance as maintenance_rule
 from agent.rules import prices as prices_rule
 from agent.rules import upgrades as upgrades_rule
@@ -91,6 +94,8 @@ class RulesResult:
     safety_provenance: list[dict[str, Any]] = field(default_factory=list)
     # Positions, in the brief's candidates, of those lowered to "technician" (`who.cap_who`).
     who_lowered: list[int] = field(default_factory=list)
+    # First steps held back because they are electrical work, word for word (`held_steps.hold_back`).
+    steps_held_back: list[dict[str, Any]] = field(default_factory=list)
 
 
 def _schema_errors(prefix: str, exc: ValidationError) -> list[str]:
@@ -262,6 +267,7 @@ def run_rules(
         errors += check_grounding(brief, sources=sources, mode=mode, provenance=provenance,
                                   page_texts=page_texts, report=grounding_report,
                                   recorded_text_urls=frozenset(recorded_text_urls or ()))
+    held = held_steps.hold_back(brief)
     raised = safety.raise_flags(brief.get("try_first") or [], safety_signals,
                                 layers=config.SAFETY_LAYERS, words=config.SAFETY_WORDS,
                                 jev_threshold=config.JEV_THRESHOLD,
@@ -301,4 +307,4 @@ def run_rules(
     origin = "model" if final["status"] == "no_reliable_answer" else None
     return RulesResult(brief=final, errors=[], refusal_origin=origin, grounding=grounding_report,
                        grounding_status=grounding_status, dropped=dropped, safety_provenance=raised,
-                       who_lowered=lowered)
+                       who_lowered=lowered, steps_held_back=held)

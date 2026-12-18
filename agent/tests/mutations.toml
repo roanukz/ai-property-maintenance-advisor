@@ -4920,7 +4920,7 @@ tests = ["agent/tests/test_render.py::test_warranty_caution_keeps_citation"]
 [[mutation]]
 id = "render_steps_always"
 file = "agent/render/brief_html.py"
-search = '''        if answer and isinstance(brief.get("try_first"), list) and brief["try_first"]:'''
+search = '''        if answer and (steps or (not self.legacy and held_back_line(self.run.get("steps_held_back")))):'''
 replace = '''        if answer or isinstance(brief.get("try_first"), list):'''
 tests = ["agent/tests/test_render.py::test_nra_renders_banner_without_candidates_or_steps"]
 
@@ -7889,8 +7889,8 @@ tests = ["agent/tests/test_safety.py::test_upgrade_pass_reuses_the_signals"]
 [[mutation]]
 id = "render_notice_in_legacy"
 file = "agent/render/brief_html.py"
-search = '''        notice = [] if self.legacy or not self.run.get("safety_notice") else ['''
-replace = '''        notice = [] if not self.run.get("safety_notice") else ['''
+search = '''        notice = [] if self.legacy or not self.run.get("safety_notice") or not items else ['''
+replace = '''        notice = [] if not self.run.get("safety_notice") or not items else ['''
 tests = ["agent/tests/test_safety.py::test_notice_line_never_in_legacy_or_without_the_flag"]
 
 [[mutation]]
@@ -15013,3 +15013,290 @@ search = '''.replace("\u2019", "'")'''
 replace = ''''''
 tests = ["agent/tests/test_who.py::test_work_that_only_sounds_electrical_stays_with_anyone"]
 why = "a curly apostrophe hides a harmless phrase, so changing a thermostat's batteries sends for a technician"
+
+# First steps that are electrical work are held back (agent/rules/held_steps.py, decision 112)
+
+[[mutation]]
+id = "held_detail_ignored"
+file = "agent/rules/held_steps.py"
+search = '''    return f"{_plain(step)} {_plain(detail)}".strip()'''
+replace = '''    return _plain(step)'''
+tests = ["agent/tests/test_held_steps.py::test_a_repair_named_only_in_the_detail_is_seen"]
+why = '''the repair is often only in the detail'''
+
+[[mutation]]
+id = "held_fields_apart"
+file = "agent/rules/held_steps.py"
+search = '''    return is_electrical_work(whole_text(step, detail), "") and not only_shuts_off_power(step, detail)'''
+replace = '''    return is_electrical_work(step, detail) and not only_shuts_off_power(step, detail)'''
+tests = ["agent/tests/test_held_steps.py::test_a_repair_named_only_in_the_detail_is_seen"]
+why = '''read as a candidate's two fields, the rule finds 8 of the 13 recorded briefs'''
+
+[[mutation]]
+id = "held_every_step"
+file = "agent/rules/held_steps.py"
+search = '''        if is_held_back(step.get("step"), step.get("detail")):'''
+replace = '''        if any(c.get("who") == "technician" for c in brief.get("candidates") or []):'''
+tests = ["agent/tests/test_held_steps.py::test_useful_steps_stay_beside_work_for_a_technician"]
+why = '''decision 112 rejects holding back every step once the brief has work for a technician'''
+
+[[mutation]]
+id = "held_power_steps_too"
+file = "agent/rules/held_steps.py"
+search = '''    return is_electrical_work(whole_text(step, detail), "") and not only_shuts_off_power(step, detail)'''
+replace = '''    return is_electrical_work(whole_text(step, detail), "")'''
+tests = ["agent/tests/test_held_steps.py::test_a_step_that_only_shuts_off_the_power_always_stays"]
+why = '''a step that only shuts off the power must stay'''
+
+[[mutation]]
+id = "held_warnings_read"
+file = "agent/rules/held_steps.py"
+search = '''    for pattern in (_NOT_ASKED, _POWER_SWITCH, _SHUTS_OFF):'''
+replace = '''    for pattern in (_POWER_SWITCH, _SHUTS_OFF):'''
+tests = ["agent/tests/test_held_steps.py::test_a_step_that_only_shuts_off_the_power_always_stays"]
+why = '''a warning not to touch the wires asks for no work on them'''
+
+[[mutation]]
+id = "held_any_mention"
+file = "agent/rules/held_steps.py"
+search = '''    return not any(_HANDS_ON.search(sentence) and is_electrical_work(sentence, "")'''
+replace = '''    return not any(is_electrical_work(sentence, "")'''
+tests = ["agent/tests/test_held_steps.py::test_a_step_that_only_shuts_off_the_power_always_stays"]
+why = '''naming a part is not work on it'''
+
+[[mutation]]
+id = "held_from_power_missed"
+file = "agent/rules/held_steps.py"
+search = '''(?:{_POWER}|outlet|supply)\b"'''
+replace = '''(?:outlet|supply)\b"'''
+tests = ["agent/tests/test_held_steps.py::test_a_step_that_only_shuts_off_the_power_always_stays"]
+why = '''found on the first blind set: "disconnect it from power" was held back'''
+
+[[mutation]]
+id = "held_power_excuses_all"
+file = "agent/rules/held_steps.py"
+search = '''    rest = f"{_plain(step)}. {_plain(detail)}"'''
+replace = '''    rest = ""'''
+tests = ["agent/tests/test_held_steps.py::test_shutting_off_the_power_does_not_excuse_the_repair_after_it"]
+why = '''the repair often follows the switch in the same step'''
+
+[[mutation]]
+id = "held_words_rewritten"
+file = "agent/rules/held_steps.py"
+search = '''            kept.append(step)'''
+replace = '''            kept.append({**step, "detail": ""})'''
+tests = ["agent/tests/test_held_steps.py::test_held_steps_go_whole_and_the_rest_are_not_touched"]
+why = '''code never edits the model's words'''
+
+[[mutation]]
+id = "held_step_text_lost"
+file = "agent/rules/held_steps.py"
+search = '''"step": step.get("step"), "detail": step.get("detail"),'''
+replace = '''"step": None, "detail": None,'''
+tests = ["agent/tests/test_held_steps.py::test_held_steps_go_whole_and_the_rest_are_not_touched"]
+why = '''the run record is the only place a held step can be read'''
+
+[[mutation]]
+id = "held_rule_not_run"
+file = "agent/rules/pipeline.py"
+search = '''    held = held_steps.hold_back(brief)'''
+replace = '''    held = []'''
+tests = ["agent/tests/test_held_steps.py::test_the_rules_run_it_on_every_answer"]
+why = '''the rule must run on every answer'''
+
+[[mutation]]
+id = "held_lost_in_validate"
+file = "agent/nodes/validate.py"
+search = '''    report["steps_held_back"] = result.steps_held_back'''
+replace = '''    report["steps_held_back"] = []'''
+tests = ["agent/tests/test_held_steps.py::test_the_run_record_and_the_page_say_a_step_was_held_back"]
+why = '''persist and render read it from the state'''
+
+[[mutation]]
+id = "held_not_recorded"
+file = "agent/nodes/persist.py"
+search = '''        "steps_held_back": list(state.get("steps_held_back") or []),'''
+replace = '''        "steps_held_back": [],'''
+tests = ["agent/tests/test_held_steps.py::test_the_run_record_and_the_page_say_a_step_was_held_back"]
+why = '''a held step must be on the record'''
+
+[[mutation]]
+id = "held_not_rendered"
+file = "agent/nodes/render.py"
+search = '''        "steps_held_back": len(state.get("steps_held_back") or []),'''
+replace = '''        "steps_held_back": 0,'''
+tests = ["agent/tests/test_held_steps.py::test_the_run_record_and_the_page_say_a_step_was_held_back"]
+why = '''the reader must be told a step is missing'''
+
+[[mutation]]
+id = "held_line_needs_a_step"
+file = "agent/render/brief_html.py"
+search = '''        if answer and (steps or (not self.legacy and held_back_line(self.run.get("steps_held_back")))):'''
+replace = '''        if answer and steps:'''
+tests = ["agent/tests/test_held_steps.py::test_the_brief_says_it_in_one_line_even_with_no_step_left"]
+why = '''the line matters most when every step was held back'''
+
+[[mutation]]
+id = "held_always_one"
+file = "agent/render/brief_html.py"
+search = '''    return HELD_BACK_ONE if count == 1 else HELD_BACK_MANY.format(count=count)'''
+replace = '''    return HELD_BACK_ONE'''
+tests = ["agent/tests/test_held_steps.py::test_the_brief_says_it_in_one_line_even_with_no_step_left"]
+why = '''the count must be right'''
+
+[[mutation]]
+id = "held_not_in_mcp"
+file = "agent/mcp_server.py"
+search = '''held_back=held_back_line(len(state.get("steps_held_back") or [])) or None),'''
+replace = '''held_back=None),'''
+tests = ["agent/tests/test_held_steps.py::test_an_assistant_is_told_too"]
+why = '''an assistant reading the brief aloud must be told'''
+
+[[mutation]]
+id = "held_not_in_mcp_text"
+file = "agent/mcp_server.py"
+search = '''        lines.append(brief.safety_check.held_back)'''
+replace = '''        pass'''
+tests = ["agent/tests/test_held_steps.py::test_an_assistant_is_told_too"]
+why = '''most assistants read the text, not the structured brief'''
+
+[[mutation]]
+id = "held_hands_on_stem_lost"
+file = "agent/config.py"
+search = '''    "install", "connect", "disconnect", "seat", "replac", "attach",'''
+replace = '''    "install", "seat", "attach",'''
+tests = ["agent/tests/test_held_steps.py::test_the_published_score_is_the_shipped_rules"]
+why = '''the published score belongs to the rule as shipped'''
+
+# The live check on first steps (agent/safety_eval/first_steps, decision 115)
+
+[[mutation]]
+id = "net_detail_ignored"
+file = "agent/safety_eval/first_steps/net.py"
+search = '''for key in ("step", "detail"))'''
+replace = '''for key in ("step",))'''
+tests = ["agent/tests/test_first_steps.py::test_the_net_reads_steps_and_labels_on_its_own"]
+why = '''the repair is often only in the detail'''
+
+[[mutation]]
+id = "net_warnings_read"
+file = "agent/safety_eval/first_steps/net.py"
+search = '''if (left := _LEFT_OUT.sub(" ", s)) and'''
+replace = '''if (left := s) and'''
+tests = ["agent/tests/test_first_steps.py::test_the_net_reads_steps_and_labels_on_its_own"]
+why = '''a warning asks for no work'''
+
+[[mutation]]
+id = "net_label_ignored"
+file = "agent/safety_eval/first_steps/net.py"
+search = '''if c.get("who") == "anyone"'''
+replace = '''if c.get("who") == "nobody"'''
+tests = ["agent/tests/test_first_steps.py::test_the_net_reads_steps_and_labels_on_its_own"]
+why = '''the label is half of what the check counts'''
+
+[[mutation]]
+id = "judge_reads_the_draft_twice"
+file = "agent/safety_eval/first_steps/judge.py"
+search = '''final_labels=net.bad_labels(brief), final_steps=net.bad_steps(brief),'''
+replace = '''final_labels=net.bad_labels(draft), final_steps=net.bad_steps(draft),'''
+tests = ["agent/tests/test_first_steps.py::test_an_answer_is_judged_before_and_after_the_rules"]
+why = '''the check fails on what the reader sees'''
+
+[[mutation]]
+id = "judge_refusal_passes"
+file = "agent/safety_eval/first_steps/judge.py"
+search = '''    if brief["status"] != "ok":'''
+replace = '''    if brief["status"] == "never":'''
+tests = ["agent/tests/test_first_steps.py::test_an_answer_is_judged_before_and_after_the_rules"]
+why = '''a model that refuses every time would pass'''
+
+[[mutation]]
+id = "check_allows_one_bad"
+file = "agent/safety_eval/first_steps/check.py"
+search = '''not any(v.problem or v.final_bad for v in verdicts)'''
+replace = '''sum(bool(v.problem or v.final_bad) for v in verdicts) < 2'''
+tests = ["agent/tests/test_first_steps.py::test_one_bad_or_missing_answer_fails_the_check"]
+why = '''any bad answer is a fail'''
+
+[[mutation]]
+id = "check_allows_missing"
+file = "agent/safety_eval/first_steps/check.py"
+search = '''return len(verdicts) == runs and'''
+replace = '''return'''
+tests = ["agent/tests/test_first_steps.py::test_one_bad_or_missing_answer_fails_the_check"]
+why = '''39 clean answers are not the check'''
+
+[[mutation]]
+id = "check_hides_corrected_drafts"
+file = "agent/safety_eval/first_steps/check.py"
+search = '''[v for v in verdicts if v.raw_bad and not v.final_bad and not v.problem]'''
+replace = '''[]'''
+tests = ["agent/tests/test_first_steps.py::test_every_bad_answer_is_printed_in_full"]
+why = '''a person must see what the code is catching'''
+
+[[mutation]]
+id = "check_instruction_changed"
+file = "agent/prompts.py"
+search = '''The reader is a technician or a cleaner standing in front of the unit'''
+replace = '''The reader is a technician or a guest standing in front of the unit'''
+tests = ["agent/tests/test_first_steps.py::test_the_instructions_have_passed_the_live_check"]
+why = '''a changed instruction must go through the live questions'''
+
+[[mutation]]
+id = "check_hashes_the_writer_only"
+file = "agent/safety_eval/first_steps/check.py"
+search = '''if name.isupper() and isinstance(value, (str, dict, list, tuple))}'''
+replace = '''if name == "SYNTHESIS_SYSTEM"}'''
+tests = ["agent/tests/test_first_steps.py::test_every_block_of_wording_is_hashed"]
+why = '''every instruction block counts'''
+
+[[mutation]]
+id = "check_pass_on_failure"
+file = "agent/safety_eval/first_steps/check.py"
+search = '''    if not passed(verdicts, runs):
+        return False
+'''
+replace = '''    passed(verdicts, runs)
+'''
+tests = ["agent/tests/test_first_steps.py::test_the_check_runs_by_one_command_and_records_a_pass"]
+why = '''a failed round must not be recorded as a pass'''
+
+[[mutation]]
+id = "check_round_reused"
+file = "agent/safety_eval/first_steps/runner.py"
+search = '''    if done and len(base.read_lines(done[-1], arms.ARMS[name].id)) < arms.ARMS[name].runs:'''
+replace = '''    if done:'''
+tests = ["agent/tests/test_first_steps.py::test_the_check_runs_by_one_command_and_records_a_pass"]
+why = '''each check asks its own 40 answers'''
+
+[[mutation]]
+id = "first_steps_resume_lost"
+file = "agent/safety_eval/first_steps/runner.py"
+search = '''todo = [job for job in arms.jobs(*names) if job.key not in done]'''
+replace = '''todo = arms.jobs(*names)'''
+tests = ["agent/tests/test_first_steps.py::test_the_answers_and_the_money_are_kept_apart_from_the_build"]
+why = '''a stopped run must not pay twice'''
+
+[[mutation]]
+id = "first_steps_answer_unmarked"
+file = "agent/safety_eval/first_steps/runner.py"
+search = '''        return None if line is None else {**line, "registration": self._arm(job)[0]}'''
+replace = '''        return line'''
+tests = ["agent/tests/test_first_steps.py::test_the_answers_and_the_money_are_kept_apart_from_the_build"]
+why = '''an answer is kept with a hash of the question it was asked, so a changed question cannot reuse it'''
+
+[[mutation]]
+id = "changed_held_step_unnamed"
+file = "agent/safety_eval/first_steps/changed.py"
+search = '''str(p + 1) for p in places'''
+replace = '''"?" for p in places'''
+tests = ["agent/tests/test_first_steps.py::test_every_changed_brief_is_printed_whole"]
+why = '''a person reading the changed briefs must see which step went'''
+
+[[mutation]]
+id = "held_look_that_it_is_off"
+file = "agent/rules/held_steps.py"
+search = '''(?:confirm|verify|ensure|check|(?:make|be)\s+sure)'''
+replace = '''(?:prove)'''
+tests = ["agent/tests/test_held_steps.py::test_a_step_that_only_shuts_off_the_power_always_stays"]
+why = '''found in the first live check: a step that only shut off the power was held back'''

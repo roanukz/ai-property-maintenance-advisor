@@ -46,6 +46,9 @@ agent/tests/fixtures/goldens/README.md lists each one, says whether decision
 - CSS rules for the new pieces are appended after v1's CSS;
 - one notice line above the steps (SAFETY_NOTICE) when the run says the
   automatic safety check was attempted and failed (`run["safety_notice"]`);
+- one line after the steps when code held back first steps that are
+  electrical work (`run["steps_held_back"]`, their count, decision 112),
+  shown even when no step is left;
 - the warranty coverage line code wrote in validate
   (`warranty.coverage_statement`, SC13), after the age statement and terms:
   active coverage with end dates and record ids, each synthetic row labeled
@@ -108,6 +111,8 @@ SAFETY_NOTICE = (
     "An automatic safety check did not run on this brief. Treat any step at a breaker, "
     "a panel, a heater or a gas valve as a safety step."
 )
+HELD_BACK_ONE = "One step was held back from this list because it is electrical work. Leave it to a technician."
+HELD_BACK_MANY = "{count} steps were held back from this list because they are electrical work. Leave them to a technician."
 CODE_NOTE = "was reported on the unit's display, so matching was narrowed to that code."
 REASON_LABELS = {"discontinued": "model discontinued", "parts_unavailable": "parts no longer available"}
 
@@ -214,6 +219,13 @@ def _host(source: Mapping[str, Any]) -> str | None:
 def _day(value: Any) -> Any:
     """An ISO timestamp shown as its date; anything else as given."""
     return value[:10] if isinstance(value, str) and _ISO_DATE.match(value) else value
+
+
+def held_back_line(count: Any) -> str:
+    """The one line that says first steps were held back, or "" when none were."""
+    if not isinstance(count, int) or isinstance(count, bool) or count < 1:
+        return ""
+    return HELD_BACK_ONE if count == 1 else HELD_BACK_MANY.format(count=count)
 
 
 # ---------------------------------------------------------------------------
@@ -377,15 +389,16 @@ class _Brief:
                 f"      <p>{self.e(s.get('detail'))}{self.ref(s.get('source_index'))}</p>",
                 "    </li>",
             ]))
-        notice = [] if self.legacy or not self.run.get("safety_notice") else [
+        notice = [] if self.legacy or not self.run.get("safety_notice") or not items else [
             f'  <p class="note">{SAFETY_NOTICE}</p>']
+        held = "" if self.legacy else held_back_line(self.run.get("steps_held_back"))
+        listed = ['  <ol class="steps">', *items, "  </ol>"] if items or self.legacy else []
         return "\n".join([
             "<section>",
             "  <h2>Try this first</h2>",
             *notice,
-            '  <ol class="steps">',
-            *items,
-            "  </ol>",
+            *listed,
+            *([f'  <p class="note">{held}</p>'] if held else []),
             "</section>",
         ])
 
@@ -559,8 +572,9 @@ class _Brief:
         # or budget stop (decision 9), and v2 never draws them for any status
         # but ok, even when handed an unvalidated brief. Legacy draws what v1 drew.
         answer = self.legacy or status == "ok"
-        if answer and isinstance(brief.get("try_first"), list) and brief["try_first"]:
-            parts.append(self.steps(brief["try_first"]))
+        steps = brief["try_first"] if isinstance(brief.get("try_first"), list) else []
+        if answer and (steps or (not self.legacy and held_back_line(self.run.get("steps_held_back")))):
+            parts.append(self.steps(steps))
         if answer and isinstance(brief.get("candidates"), list) and brief["candidates"]:
             parts.append(self.candidates(brief["candidates"]))
         if answer and not self.legacy and isinstance(brief.get("upgrade_options"), list) and brief["upgrade_options"]:
@@ -622,8 +636,9 @@ def render_brief(
     `records`, the run's history_hits (the service record happened_before cites
     is shown with its date); `search_trail`
     and `stop_reason` for the budget stop box; `safety_notice`, True when the
-    automatic safety check failed, for the notice line above the steps. `legacy=True` renders exactly as
-    v1 did and ignores `run`.
+    automatic safety check failed, for the notice line above the steps;
+    `steps_held_back`, how many first steps code held back as electrical work,
+    for the line after them. `legacy=True` renders exactly as v1 did and ignores `run`.
     """
     if legacy and isinstance(brief, Mapping) and brief.get("status") == "budget_stopped":
         raise ValueError("legacy mode renders v1 briefs; v1 has no budget_stopped status")

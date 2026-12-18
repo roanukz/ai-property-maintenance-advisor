@@ -60,6 +60,7 @@ def representative_state() -> dict:
         "safety_provenance": [{"step_sha256": "ef" * 32, "writer_flag": False, "word_rule": True,
                                "jev_noul": 0.93, "final_flag": True, "raised_by": "word"}],
         "who_lowered": [0],
+        "steps_held_back": [{"place": 1, "step": "Reconnect the motor plug", "detail": "", "step_sha256": "0" * 64}],
         "cost_usd": 0.0123,
         "tavily_credits": 1,
         "latency": {"intake": 0.01},

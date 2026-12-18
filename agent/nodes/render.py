@@ -64,6 +64,7 @@ def render(state: AdvisorState, runtime: Runtime[RunContext]) -> dict[str, Any]:
         "search_trail": state.get("search_trail") or [],
         "stop_reason": state.get("stop_reason"),
         "safety_notice": notice_needed(state.get("safety_signals")),
+        "steps_held_back": len(state.get("steps_held_back") or []),
     }
     page = render_brief(
         brief,
