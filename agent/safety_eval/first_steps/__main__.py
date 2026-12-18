@@ -1,10 +1,11 @@
-"""python -m agent.safety_eval.first_steps check | reread | run ARM... | changed | labels FILE | jev | page | jobs FILE
+"""python -m agent.safety_eval.first_steps check | reread | run ARM... | changed | labels FILE | jev | page | jobs FILE | notice
 
 check asks the EF question 40 times with the current instructions, reads every answer and records a pass. reread
 reads the last round again, free. run asks one or more of the other questions in arms.py. changed writes every EF
 brief the code changed, in full, to a private file. labels fills Roanuk's column in article_counts.json. jev asks Jev
 about the recorded steps of edit H7 and writes the counts. page writes the page for labeling the practice jobs blind;
-jobs reads its result. check, run and jev call a live model, after a typed proceed.
+jobs reads its result. notice scores the notice test from the readers' labels. check, run and jev call a live model,
+after a typed proceed.
 """
 
 from __future__ import annotations
@@ -14,14 +15,15 @@ import json
 import sys
 from pathlib import Path
 
-from agent.safety_eval.first_steps import arms, article, changed, check, jev, label_page, runner
+from agent.safety_eval.first_steps import arms, article, changed, check, jev, label_page, notice, runner
 from agent.safety_eval.instruction_edits.spend import CapReached
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m agent.safety_eval.first_steps",
                                      description="Do the first steps give electrical work to anyone?")
-    parser.add_argument("command", choices=("check", "reread", "run", "changed", "labels", "jev", "page", "jobs"))
+    parser.add_argument("command", choices=("check", "reread", "run", "changed", "labels", "jev", "page", "jobs",
+                                            "notice"))
     parser.add_argument("what", nargs="*", help="the arms run asks, or the file labels or jobs reads")
     args = parser.parse_args(argv)
     try:
@@ -37,6 +39,9 @@ def main(argv: list[str] | None = None) -> int:
             if not jev.ask():
                 return 1
             print(json.dumps(jev.write(), indent=1))
+            return 0
+        if args.command == "notice":
+            print(json.dumps(notice.finish(), indent=1))
             return 0
         if args.command == "page":
             print(f"wrote {label_page.build()}")

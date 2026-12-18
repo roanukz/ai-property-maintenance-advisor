@@ -15439,3 +15439,35 @@ search = '''or len(ids) != int(line.group(1)) or'''
 replace = '''or'''
 tests = ["agent/tests/test_first_steps.py::test_the_labeling_result_is_scored_by_the_persons_labels"]
 why = '''a result cut short when it was copied would change the labels'''
+
+[[mutation]]
+id = "reading_shows_group"
+file = "agent/safety_eval/first_steps/notice.py"
+search = '''{"id": i, "first_step": t}'''
+replace = '''{"id": i, "first_step": t, "group": NOTICE}'''
+tests = ["agent/tests/test_first_steps.py::test_the_reading_hides_the_group_and_reads_each_wording_once"]
+why = '''a reader who knows the group is not blind'''
+
+[[mutation]]
+id = "notice_verdict_one_way"
+file = "agent/safety_eval/first_steps/notice.py"
+search = '''return "the notice helped" if fewer else "the notice made it worse"'''
+replace = '''return "the notice helped"'''
+tests = ["agent/tests/test_first_steps.py::test_the_verdict_is_the_one_registered"]
+why = '''the rules name both directions'''
+
+[[mutation]]
+id = "notice_rare_ignored"
+file = "agent/safety_eval/first_steps/notice.py"
+search = '''<= 5:'''
+replace = '''< 0:'''
+tests = ["agent/tests/test_first_steps.py::test_the_verdict_is_the_one_registered"]
+why = '''the rules say 5 or fewer is too rare to judge'''
+
+[[mutation]]
+id = "third_reader_ignored"
+file = "agent/safety_eval/first_steps/notice.py"
+search = '''(settled[i] if i in differ else first[i])'''
+replace = '''first[i]'''
+tests = ["agent/tests/test_first_steps.py::test_the_third_reader_settles_only_what_differs"]
+why = '''the rules give the third reader the last word'''
