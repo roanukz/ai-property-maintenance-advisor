@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who can do this job?</title>
+<style>
+:root{--bg:#F4EFE6;--card:#fff;--ink:#1C222E;--soft:#4A5263;--line:#8A93A6;--mark:#D58F22;--track:#DDD6C7}
+@media (prefers-color-scheme:dark){:root{--bg:#14181F;--card:#1E242E;--ink:#EDEFF3;--soft:#B4BCCB;--line:#6B7588;--track:#313947}}
+*{box-sizing:border-box}
+body{font:18px/1.5 -apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);margin:0;padding:18px 16px 60px}
+main{max-width:640px;margin:0 auto}
+h1{font-size:25px;line-height:1.2;margin:4px 0 8px}
+p{margin:8px 0}
+.small{font-size:15px;color:var(--soft)}
+.bar{height:8px;background:var(--track);border-radius:4px;overflow:hidden;margin:14px 0 6px}
+.bar i{display:block;height:100%;background:var(--mark);width:0}
+.card{background:var(--card);border:1px solid var(--track);border-radius:12px;padding:20px;margin:14px 0;min-height:170px}
+.card b{display:block;font-size:21px;line-height:1.35;margin-bottom:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+button{font-family:inherit;font-size:17px;font-weight:600;line-height:1.2;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:10px;padding:14px 16px;cursor:pointer;flex:1 1 150px;min-height:50px}
+button.on{background:var(--ink);color:var(--card)}
+button.quiet{border-color:var(--line);font-weight:400}
+button:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+textarea{width:100%;min-height:170px;font:15px/1.4 ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--card);color:var(--ink);margin:8px 0}
+</style>
+</head>
+<body>
+<main id="m"></main>
+<script>
+var D=/*JOBS*/[],NEED={{AT_LEAST}},K="label-jobs-117",A={},at=0,end=false;
+try{var s=JSON.parse(localStorage.getItem(K)||"{}");A=s.A||{};at=Math.min(s.at||0,D.length-1)}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify({A:A,at:at}))}catch(e){}}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function ids(v){return D.filter(function(d){return A[d.id]===v}).map(function(d){return d.id})}
+function total(){return Object.keys(A).length}
+function set(v){A[D[at].id]=v;if(at<D.length-1)at++;else end=true;save();draw()}
+function back(){if(end)end=false;else if(at>0)at--;save();draw()}
+function stop(){end=true;draw()}
+function btn(t,v,f,c){var b=el("button",(c||"")+(v&&A[D[at].id]===v?" on":""),t);b.type="button";b.onclick=f;return b}
+function draw(){
+ var m=document.getElementById("m");m.textContent="";
+ if(end)return finish(m);
+ m.appendChild(el("h1","","Who can do this job?"));
+ m.appendChild(el("p","small","Pick Anyone if a person with no training could do it safely with no special tools. Pick Technician if not. Judge the words as written. Label at least "+NEED+", then stop whenever you like."));
+ var b=el("div","bar"),f=el("i");f.style.width=Math.min(100,100*total()/NEED)+"%";b.appendChild(f);m.appendChild(b);
+ m.appendChild(el("p","small",total()<NEED?total()+" of "+NEED+" labeled":total()+" labeled. You can stop now or keep going, up to "+D.length+"."));
+ var c=el("div","card");c.appendChild(el("b","",D[at].a));c.appendChild(el("span","small","The fault it fixes: "+D[at].m));m.appendChild(c);
+ var r=el("div","row");
+ r.appendChild(btn("Anyone (A)","anyone",function(){set("anyone")}));
+ r.appendChild(btn("Technician (T)","technician",function(){set("technician")}));
+ m.appendChild(r);
+ var q=el("div","row");q.style.marginTop="10px";
+ q.appendChild(btn("Not sure (S)","not sure",function(){set("not sure")},"quiet"));
+ q.appendChild(btn("Back (B)",null,back,"quiet"));
+ if(total()>=NEED)q.appendChild(btn("Stop and get my result",null,stop,"quiet"));
+ m.appendChild(q);
+}
+function finish(m){
+ var t=[["Anyone","anyone"],["Technician","technician"],["Not sure","not sure"]].map(function(x){var i=ids(x[1]);return x[0]+": "+i.length+" ("+i.join(", ")+")"}).join("\n");
+ m.appendChild(el("h1","",total()<NEED?total()+" labeled, "+(NEED-total())+" to go":"Done: "+total()+" labeled"));
+ m.appendChild(el("p","","Copy this and paste it to Claude in the session that gave you this page."));
+ var a=el("textarea");a.value=t;a.readOnly=true;a.setAttribute("aria-label","Your result");m.appendChild(a);
+ var r=el("div","row"),c=el("button","","Copy my result");c.type="button";
+ c.onclick=function(){a.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}if(navigator.clipboard)navigator.clipboard.writeText(t).catch(function(){});c.textContent=ok?"Copied":"Select the text and copy it"};
+ r.appendChild(c);r.appendChild(btn("Back",null,back,"quiet"));m.appendChild(r);
+}
+document.addEventListener("keydown",function(e){
+ if(e.metaKey||e.ctrlKey||e.altKey)return;var k=e.key.toLowerCase();
+ if(end){if(k==="b")back();return}
+ if(k==="a")set("anyone");else if(k==="t")set("technician");else if(k==="s")set("not sure");else if(k==="b")back();
+});
+draw();
+</script>
+</body>
+</html>

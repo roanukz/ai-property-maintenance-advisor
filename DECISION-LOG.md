@@ -3148,3 +3148,53 @@ cannot rule out is a hazard that Jev misses and the list names: 26 safety steps
 is a small set.
 
 **Cost:** $0.0012, for 40 questions to Jev.
+
+## Proposed word lists for gas and refrigerant work, 18 December 2026
+
+Decisions 111 and 112 cover electrical work. Nothing in code is aimed at gas or
+refrigerant.
+
+**Decided:**
+- **117. Two word lists are proposed, one for gas and one for refrigerant, and
+  neither is in the tool.** They are in
+  `agent/safety_eval/first_steps/gas_lists.py`, apart from the electrical list and
+  from each other, so that one can ship without the other. Like the electrical
+  rule, a list could only turn "anyone" into "technician".
+- **They wait for Roanuk's labels.** Claude wrote and labeled every practice job,
+  here and for decision 111, and no person has checked one.
+  `python -m agent.safety_eval.first_steps page` writes a page with 240 of them,
+  half electrical and half gas or refrigerant, in mixed order and with no label
+  shown. 60 is enough to score. `jobs RESULT.txt` then reports how often Roanuk and
+  Claude agree, and scores the electrical rule and these lists by Roanuk's labels.
+
+**How it would treat the Rheem gas valve.** In 61 of the 80 recorded Claude Haiku
+5.5 briefs for the water heater question a first step is opening the gas valve,
+and 54 of those also give that job to a technician. The maker's own troubleshooting
+chart has the reader check the valve and open it fully, and sends the reader to a
+technician on other rows. So the list leaves it: turning a valve is not on it, and
+it flagged none of the 140 first steps in those briefs. It does not fix the
+contradiction, because the rule only lowers and "technician" is the label that is
+too strict there.
+
+**Measured, on practice jobs written in sessions that never saw the lists:**
+
+| Jobs | Technician jobs sent to one | Everyday jobs left alone |
+|---|---|---|
+| Fitted on (72) | 31 of 31 | 41 of 41 |
+| First unseen set (116), first draft of the lists | 38 of 60 | 50 of 56 |
+| Last unseen set (120), the lists as proposed, scored once | 50 of 58 | 60 of 62 |
+
+- The first unseen set was read to widen the lists, so it is used up. 4 of its jobs
+  were left out because they were on screen during the drafting.
+- With the electrical rule running too, 52 of the 58 in the last set go to a
+  technician, and the same 60 of 62 are left alone.
+- What the last set's misses have in common is gas work named without the word
+  gas, such as a pipe nipple, a threaded joint or supply pressure.
+- On the recorded baseline answers the lists would change no label. As a check on
+  first steps they would flag 3 of the 1,143, all by Claude Sonnet 5.5, all about
+  checking that the gas valve is open. Those flags are wrong.
+- A second Claude Opus 5.5 session, labeling without seeing the first labels,
+  agreed on 116 of the first 120 unseen jobs and 119 of the last 120. That is close
+  to a model agreeing with itself.
+
+**Cost:** $0.

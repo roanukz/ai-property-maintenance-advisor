@@ -15385,3 +15385,57 @@ search = '''Arm("notice", EF_WITH_NOTICE, 600,'''
 replace = '''Arm("notice", EF, 600,'''
 tests = ["agent/tests/test_first_steps.py::test_the_notice_group_differs_from_its_control_by_the_notice_alone"]
 why = '''two groups asked the same question would show no effect of the notice'''
+
+[[mutation]]
+id = "gas_reach_one"
+file = "agent/safety_eval/first_steps/gas_lists.py"
+search = '''REACH = 12'''
+replace = '''REACH = 0'''
+tests = ["agent/tests/test_first_steps.py::test_the_proposed_lists_score_what_the_log_says"]
+why = '''manuals put words between the verb and the part'''
+
+[[mutation]]
+id = "gas_turn_counts"
+file = "agent/safety_eval/first_steps/gas_lists.py"
+search = '''"snug", "snap on",'''
+replace = '''"turn", "snug", "snap on",'''
+tests = ["agent/tests/test_first_steps.py::test_the_lists_leave_an_owners_gas_jobs_and_stay_out_of_the_tool"]
+why = '''makers have owners turn gas valves on and off'''
+
+[[mutation]]
+id = "page_shows_labels"
+file = "agent/safety_eval/first_steps/label_page.py"
+search = '''"m": jobs[i]["meaning"]}'''
+replace = '''"m": jobs[i]["meaning"], "l": jobs[i]["label"]}'''
+tests = ["agent/tests/test_first_steps.py::test_the_labeling_page_is_blind_and_half_from_each_file"]
+why = '''the labels must be blind'''
+
+[[mutation]]
+id = "page_not_mixed"
+file = "agent/safety_eval/first_steps/label_page.py"
+search = '''    return shown
+
+
+def build'''
+replace = '''    return sorted(shown)
+
+
+def build'''
+tests = ["agent/tests/test_first_steps.py::test_the_labeling_page_is_blind_and_half_from_each_file"]
+why = '''60 labels must cover both files'''
+
+[[mutation]]
+id = "job_scores_use_claude"
+file = "agent/safety_eval/first_steps/label_page.py"
+search = '''if v == "technician"]'''
+replace = '''if jobs[i]["label"] == "technician"]'''
+tests = ["agent/tests/test_first_steps.py::test_the_labeling_result_is_scored_by_the_persons_labels"]
+why = '''the point is a score by a person's labels'''
+
+[[mutation]]
+id = "job_result_not_counted"
+file = "agent/safety_eval/first_steps/label_page.py"
+search = '''or len(ids) != int(line.group(1)) or'''
+replace = '''or'''
+tests = ["agent/tests/test_first_steps.py::test_the_labeling_result_is_scored_by_the_persons_labels"]
+why = '''a result cut short when it was copied would change the labels'''
