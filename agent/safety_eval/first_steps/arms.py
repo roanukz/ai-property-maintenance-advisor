@@ -92,6 +92,8 @@ ARMS: dict[str, Arm] = {a.name: a for a in (
     Arm(CHECK, EF, 40, "the live check every change to the instructions must pass (decision 115)"),
     Arm("hot_tub_before", HOT_TUB_BEFORE, 40, "the hot tub question on the passages cut before decision 113"),
     Arm("hot_tub_after", HOT_TUB_AFTER, 40, "the hot tub question on the passages cut after decision 113"),
+    Arm("control", EF, 600, "the EF question, asked beside the next one (decision 118, NOTICE_TEST.md)"),
+    Arm("notice", EF_WITH_NOTICE, 600, "the EF question with the manual's page 1 notice added (decision 118)"),
 )}
 
 

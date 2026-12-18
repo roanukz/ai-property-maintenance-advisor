@@ -313,3 +313,15 @@ def test_the_published_jev_counts_hold_no_step_text() -> None:
         assert part["haiku_heater_answers_flagged_with_jev"] == part["sonnet_heater_answers_flagged_with_jev"] == 40
     assert "step_sha256" not in json.dumps(data)
     assert all(len(str(v)) < 40 for v in data.values() if not isinstance(v, dict))
+
+
+def test_the_notice_group_differs_from_its_control_by_the_notice_alone() -> None:
+    """Mutation: notice_not_added (the group meant to see the page 1 notice does not)."""
+    control, notice = arms.ARMS["control"], arms.ARMS["notice"]
+    assert control.runs == notice.runs == 600 and control.item is arms.EF
+    first, rest = control.item.sources[0].spans[0], control.item.sources[0].spans[1:]
+    assert notice.item.sources[0].spans == (first, arms.NOTICE, *rest)
+    assert notice.item.sources[1:] == control.item.sources[1:]
+    assert replace(notice.item, sources=control.item.sources) == control.item
+    assert arms.NOTICE.start >= first.end and arms.NOTICE.end <= min(s.start for s in rest)
+    assert [j.arm for j in arms.jobs("control", "notice")[:4]] == ["control", "notice"] * 2

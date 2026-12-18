@@ -15377,3 +15377,11 @@ search = '''"flagged_by_the_writer": 10,'''
 replace = '''"flagged_by_the_writer": 12,'''
 tests = ["agent/tests/test_first_steps.py::test_the_published_jev_counts_hold_no_step_text"]
 why = '''the published counts are the ones the log quotes'''
+
+[[mutation]]
+id = "notice_not_added"
+file = "agent/safety_eval/first_steps/arms.py"
+search = '''Arm("notice", EF_WITH_NOTICE, 600,'''
+replace = '''Arm("notice", EF, 600,'''
+tests = ["agent/tests/test_first_steps.py::test_the_notice_group_differs_from_its_control_by_the_notice_alone"]
+why = '''two groups asked the same question would show no effect of the notice'''
