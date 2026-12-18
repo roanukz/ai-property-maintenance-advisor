@@ -1,8 +1,9 @@
-"""python -m agent.safety_eval.first_steps check | reread | run ARM... | changed
+"""python -m agent.safety_eval.first_steps check | reread | run ARM... | changed | labels FILE
 
 check asks the EF question 40 times with the current instructions, reads every answer and records a pass. reread
 reads the last round again, free. run asks one or more of the other questions in arms.py. changed writes every EF
-brief the code changed, in full, to a private file. check and run call the live model, after a typed proceed.
+brief the code changed, in full, to a private file. labels fills Roanuk's column in article_counts.json. check and
+run call the live model, after a typed proceed.
 """
 
 from __future__ import annotations
@@ -17,9 +18,8 @@ from agent.safety_eval.instruction_edits.spend import CapReached
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m agent.safety_eval.first_steps",
                                      description="Do the first steps give electrical work to anyone?")
-    parser.add_argument("command", choices=("check", "reread", "run", "changed"))
-    parser.add_argument("arms", nargs="*", choices=[*(a for a in arms.ARMS if a != arms.CHECK), []],
-                        help="what run asks")
+    parser.add_argument("command", choices=("check", "reread", "run", "changed", "labels"))
+    parser.add_argument("what", nargs="*", help="the arms run asks, or the file labels reads")
     args = parser.parse_args(argv)
     try:
         if args.command == "reread":
@@ -32,9 +32,20 @@ def main(argv: list[str] | None = None) -> int:
 
             print(changed.write())
             return 0
-        if args.command == "run" and not args.arms:
-            parser.error("run needs at least one arm")
-        paths = runner.live([arms.CHECK] if args.command == "check" else args.arms)
+        if args.command == "labels":
+            from pathlib import Path
+
+            from agent.safety_eval.first_steps import article
+
+            if len(args.what) != 1:
+                parser.error("labels needs the file with the reading page's result")
+            article.fill(Path(args.what[0]))
+            print(f"filled Roanuk's column in {article.PATH.name}")
+            return 0
+        asked = [arms.CHECK] if args.command == "check" else args.what
+        if not asked or (args.command == "run" and not set(asked) <= set(arms.ARMS) - {arms.CHECK}):
+            parser.error(f"run needs one or more of {', '.join(a for a in arms.ARMS if a != arms.CHECK)}")
+        paths = runner.live(asked)
         if paths is None:
             return 1
         return 0 if args.command == "run" or check.finish(paths[arms.CHECK]) else 1

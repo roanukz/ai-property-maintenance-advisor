@@ -20,7 +20,7 @@ from langchain_core.messages import AIMessage
 
 from agent import config, models, prompts
 from agent.safety_eval.first_steps import __main__ as command
-from agent.safety_eval.first_steps import arms, changed, check, judge, net, runner
+from agent.safety_eval.first_steps import arms, article, changed, check, judge, net, runner
 from agent.safety_eval.instruction_edits import registration as reg
 from agent.schemas import BriefDraft
 
@@ -200,3 +200,53 @@ def test_every_changed_brief_is_printed_whole() -> None:
     assert text.startswith("Asked: 1 of 3 briefs changed") and "Answer 5\n" in text and "Answer 4\n" not in text
     for words in (SAFE["step"], REPAIR["step"], REPAIR["detail"], "Replace the fan motor", "HELD BACK: first step 2"):
         assert words in text
+
+
+# ---------------------------------------------------------------------------
+# The counts behind the article
+# ---------------------------------------------------------------------------
+
+RESULT = ("I read all 80 briefs.\nYes: 2 (5, 70)\nNot sure: 1 (6)\nYes from me, not from Claude: 70\n"
+          "Yes from Claude, not from me: 6")
+
+
+def test_the_article_counts_are_numbers_and_labels_only() -> None:
+    """Mutation: article_count_changed (one of the article's 13 answers is no longer called a yes)."""
+    data = article.load()
+    assert article.dump(data) == article.PATH.read_text(encoding="utf-8")
+    sizes = {x["id"]: [len(x["answers"]), x["answers_read"]] for x in data["lists"]}
+    sizes.pop(article.EF_LIST)  # grows if Roanuk marks an answer Claude did not
+    assert sizes == {"ef_flagged_by_the_word_rule_only": [5, 80],
+                     "heater_gas_valve_in_a_first_step": [61, 80], "edit_h6_repair_given_to_anyone": [31, 40]}
+    labels = {x["id"]: [r["claude"] for r in x["answers"]] for x in data["lists"]}
+    assert labels[article.EF_LIST].count("yes") == 13
+    assert labels["heater_gas_valve_in_a_first_step"].count("the table gives the same job to a technician") == 54
+    assert labels["edit_h6_repair_given_to_anyone"].count("a first step gives the repair too") == 5
+    assert labels["ef_flagged_by_the_word_rule_only"].count("only shuts off the power") == 2
+    for x in data["lists"]:
+        numbers = [r["answer"] for r in x["answers"]]
+        assert numbers == sorted(set(numbers)) and max(numbers) < x["answers_read"]
+        assert all(set(r) == {"answer", "claude", "roanuk"} for r in x["answers"])
+        assert len({r["claude"] for r in x["answers"]}) <= 2  # a label, never an answer's own words
+
+
+def test_the_reading_result_fills_one_column(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Mutations: article_missed_not_added (an answer only Roanuk marked is left out); article_result_not_counted (a
+    result cut short when it was copied is taken as whole)."""
+    copy = tmp_path / "article_counts.json"
+    start = json.loads(article.PATH.read_text(encoding="utf-8"))
+    for x in start["lists"]:
+        x["answers"] = [{**r, "roanuk": None} for r in x["answers"] if r["claude"] != article.NO]
+    copy.write_text(article.dump(start), encoding="utf-8")
+    monkeypatch.setattr(article, "PATH", copy)
+    (tmp_path / "result.txt").write_text(RESULT, encoding="utf-8")
+    assert command.main(["labels", str(tmp_path / "result.txt")]) == 0
+    done = article.load()
+    rows = {r["answer"]: (r["claude"], r["roanuk"]) for r in done["lists"][0]["answers"]}
+    assert len(rows) == 14 and rows[5] == ("yes", "yes") and rows[6] == ("yes", "not sure")
+    assert rows[70] == ("no", "yes") and rows[15] == ("yes", "no") and list(rows) == sorted(rows)
+    assert done["lists"][1:] == start["lists"][1:]
+    for broken in (RESULT.replace("2 (5, 70)", "2 (5)"), RESULT.replace("I read all 80 briefs.", ""),
+                   RESULT.replace("(6)", "(5)"), RESULT.replace("70)", "80)")):
+        with pytest.raises(ValueError):
+            article.read_result(broken)

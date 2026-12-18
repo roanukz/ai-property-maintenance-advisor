@@ -15321,3 +15321,27 @@ search = '''(r"(?![A-Za-z0-9])" if whole else "")'''
 replace = '''r"(?![A-Za-z0-9])"'''
 tests = ["agent/tests/test_excerpts.py::test_every_other_term_still_matches_the_start_of_a_word"]
 why = '''only codes are matched whole; a symptom word must still find its plural'''
+
+[[mutation]]
+id = "article_count_changed"
+file = "agent/safety_eval/first_steps/article_counts.json"
+search = '''{"answer": 5, "claude": "yes",'''
+replace = '''{"answer": 5, "claude": "no",'''
+tests = ["agent/tests/test_first_steps.py::test_the_article_counts_are_numbers_and_labels_only"]
+why = '''the article's count of 13 must be the number of answers listed'''
+
+[[mutation]]
+id = "article_missed_not_added"
+file = "agent/safety_eval/first_steps/article.py"
+search = '''for n, label in mine.items()]'''
+replace = '''for n, label in ()]'''
+tests = ["agent/tests/test_first_steps.py::test_the_reading_result_fills_one_column"]
+why = '''an answer Claude missed must show'''
+
+[[mutation]]
+id = "article_result_not_counted"
+file = "agent/safety_eval/first_steps/article.py"
+search = '''set(found) != {"Yes", "Not sure"} or any(len(found[k]) != said[k] for k in said)'''
+replace = '''set(found) != {"Yes", "Not sure"}'''
+tests = ["agent/tests/test_first_steps.py::test_the_reading_result_fills_one_column"]
+why = '''a result cut short when it was copied would change the labels'''

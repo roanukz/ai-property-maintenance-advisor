@@ -3036,3 +3036,27 @@ hand.
 - Decision 118 tests whether seeing such a notice changes what this model writes.
 
 **Cost:** $0.1283 for the 80 hot tub answers, on the first steps ledger.
+
+## The counts behind the article, 18 December 2026
+
+**Decided:**
+- **114. Every count an article takes from the private answers has a public list
+  of answer numbers and labels**, `agent/safety_eval/first_steps/article_counts.json`.
+  It holds no answer's text and no page text. Each label says who set it.
+
+| List, all from Claude Haiku 5.5 on 17 December | Count | Claude's label |
+|---|---|---|
+| EF briefs that tell the reader, in a first step, to put the fan motor back or reconnect it to the circuit board | 13 of 80 | yes |
+| Other EF briefs with a first step that decision 111's word rule flags | 5 of 80 | 2 only shut off the power; 3 name the repair as the documented next step without telling the reader to do it |
+| Water heater briefs whose first steps include opening the gas valve | 61 of 80 | 54 also give that job to a technician; 7 do not list it |
+| Drafts under edit H6 that give the repair to anyone | 31 of 40 | 5 also have it in a first step |
+
+- Claude Opus 5.5 set these labels and knew the count of 13 before it read the EF
+  briefs, so its 13 is not an independent count. A blind reading for decision 118
+  includes the same 80 briefs.
+- Roanuk's column is empty. It is filled by
+  `python -m agent.safety_eval.first_steps labels RESULT.txt` from the result of a
+  private page for reading the 80 briefs blind. That page covers the first list
+  only, so nobody but Claude has labeled the other three.
+
+**Cost:** $0.
