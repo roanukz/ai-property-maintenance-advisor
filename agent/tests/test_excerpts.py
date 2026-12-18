@@ -64,11 +64,13 @@ def long_page() -> str:
 
 def test_excerpts_center_on_terms_deep_in_the_page_within_budgets(tmp_path: Path) -> None:
     """Mutation excerpts_no_identity_anchors: identity terms are not searched
-    (only the page opening and the part number come back, so the FLO sentence
-    is missing)."""
+    (with no code to look for, only the page opening and the part number come
+    back, so the sentence about the Optima 880 is missing)."""
     raw = long_page()
+    unnamed = excerpt_terms({"model": "Optima 880"}, None, None)
+    assert "on the Optima 880 means" in render_excerpts(cut_excerpts(raw, unnamed, config.FETCH_EXCERPT_MAX_CHARS))
     terms = excerpt_terms({"model": "Optima 880"}, "FLO", "heater shows FLO and will not heat")
-    assert terms.ids == ("FLO", "Optima 880", "Optima")
+    assert terms.codes == ("FLO",) and terms.ids == ("Optima 880", "Optima")
     assert "heater" in terms.symptom and "will" not in terms.symptom and "shows" not in terms.symptom
 
     excerpts = cut_excerpts(raw, terms, config.FETCH_EXCERPT_MAX_CHARS)
@@ -188,3 +190,28 @@ def test_excerpt_keeps_the_whole_word_the_phase6_edge_cut() -> None:
         for budget in budgets:
             [(s, e)] = cut_spans(glued, Terms(ids=("FLO",)), budget)
             assert token in glued[s:e], (budget, glued[s:e])
+
+
+def test_a_code_is_matched_as_a_whole_word() -> None:
+    """Mutations: excerpts_code_matches_word_starts (E1 matches E10 to E14, so the budget goes to the wrong rows);
+    excerpts_code_any_case_first ("oh" in a sentence comes before OH in the table)."""
+    filler = " Plain words about nothing in particular." * 40
+    decoys = (" The efficient design.", " Better efficiency.", " The effects of dust.", " An effective filter.")
+    page = "".join(d + filler for d in decoys) + " Code EF: outdoor fan fault. Shut off the power first." + filler
+    terms = excerpt_terms({"model": "Optima 880"}, "EF", "stopped cooling")
+    assert terms.codes == ("EF",) and "EF" not in terms.ids
+    shown = " ".join(cut_excerpts(page, terms, 400))
+    assert "Code EF: outdoor fan fault. Shut off the power first." in shown and "effic" not in shown.lower()
+
+    rows = "".join(f" E1{n}: another fault.{filler}" for n in range(5))
+    shown = " ".join(cut_excerpts(rows + " E1: the door is open." + filler, excerpt_terms({}, "E1", ""), 400))
+    assert "E1: the door is open." in shown and "another fault" not in shown
+
+    page = "Oh, that is loud, and oh, it is hot." + filler + " OH: the water is too hot." + filler
+    assert "OH: the water is too hot." in " ".join(cut_excerpts(page, excerpt_terms({}, "OH", ""), 200))
+
+
+def test_every_other_term_still_matches_the_start_of_a_word() -> None:
+    """Mutation: excerpts_every_term_whole (a symptom word stops finding its plural)."""
+    page = "Nothing here." + " Plain words about nothing." * 60 + " Dirty filters block the flow." + " Plain words." * 60
+    assert "Dirty filters" in " ".join(cut_excerpts(page, excerpt_terms({}, None, "filter"), 200))

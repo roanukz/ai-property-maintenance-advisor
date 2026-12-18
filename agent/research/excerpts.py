@@ -37,10 +37,11 @@ STOPWORDS = frozenset(
 
 @dataclass(frozen=True)
 class Terms:
-    """Excerpt anchors in priority order: identity terms first, then symptom words."""
+    """Excerpt anchors in priority order: the displayed code, then identity terms, then symptom words."""
 
     ids: tuple[str, ...] = ()
     symptom: tuple[str, ...] = ()
+    codes: tuple[str, ...] = ()
 
 
 def model_family(model: str) -> str | None:
@@ -76,8 +77,6 @@ def _dedupe(values: Sequence[str]) -> tuple[str, ...]:
 def excerpt_terms(identity: dict[str, Any] | None, observed_code: str | None, symptom: str | None) -> Terms:
     """Anchors for one run: observed code, model, family, then symptom words."""
     ids: list[str] = []
-    if observed_code:
-        ids.append(observed_code)
     model = str((identity or {}).get("model") or "")
     if model.strip():
         ids.append(model)
@@ -89,19 +88,28 @@ def excerpt_terms(identity: dict[str, Any] | None, observed_code: str | None, sy
         w for w in words
         if len(w) >= config.EXCERPT_MIN_SYMPTOM_WORD_CHARS and w.casefold() not in STOPWORDS
     ]
-    return Terms(ids=_dedupe(ids), symptom=_dedupe(symptom_words))
+    return Terms(ids=_dedupe(ids), symptom=_dedupe(symptom_words), codes=_dedupe([observed_code or ""]))
 
 
-def _term_pattern(term: str) -> re.Pattern[str]:
+def _term_pattern(term: str, *, whole: bool = False) -> re.Pattern[str]:
     # Match at the start of a word, any case, with any run of whitespace where
-    # the term has a space ("Optima  880" still matches "Optima 880").
+    # the term has a space ("Optima  880" still matches "Optima 880"). A code is
+    # matched as a whole word: EF is not the start of "efficiency" (decision 113).
     parts = [re.escape(p) for p in term.split()]
-    return re.compile(r"(?<![A-Za-z0-9])" + r"\s+".join(parts), re.IGNORECASE)
+    return re.compile(r"(?<![A-Za-z0-9])" + r"\s+".join(parts) + (r"(?![A-Za-z0-9])" if whole else ""), re.IGNORECASE)
+
+
+def _code_anchors(text: str, code: str) -> list[tuple[int, int]]:
+    """Every place the code stands as its own word, those printed in the same case first ("OH" before "oh")."""
+    found = [m.span() for m in _term_pattern(code, whole=True).finditer(text)]
+    return sorted(found, key=lambda span: text[span[0]:span[1]] != code)
 
 
 def _anchors(text: str, terms: Terms) -> list[tuple[int, int]]:
     """(start, end) of every anchor match, in priority order."""
     found: list[tuple[int, int]] = []
+    for code in terms.codes:
+        found += _code_anchors(text, code)
     for term in terms.ids:
         found += [m.span() for m in _term_pattern(term).finditer(text)]
     found += [m.span() for m in PART_NUMBER.finditer(text)]

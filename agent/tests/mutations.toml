@@ -2732,10 +2732,7 @@ id = "excerpts_no_identity_anchors"
 file = "agent/research/excerpts.py"
 search = '''    for term in terms.ids:'''
 replace = '''    for term in ():'''
-tests = [
-    "agent/tests/test_excerpts.py::test_excerpts_center_on_terms_deep_in_the_page_within_budgets",
-    "agent/tests/test_excerpts.py::test_fetch_tool_shows_the_model_excerpts_not_the_page",
-]
+tests = ["agent/tests/test_excerpts.py::test_excerpts_center_on_terms_deep_in_the_page_within_budgets"]
 
 [[mutation]]
 id = "excerpts_family_is_model"
@@ -15300,3 +15297,27 @@ search = '''(?:confirm|verify|ensure|check|(?:make|be)\s+sure)'''
 replace = '''(?:prove)'''
 tests = ["agent/tests/test_held_steps.py::test_a_step_that_only_shuts_off_the_power_always_stays"]
 why = '''found in the first live check: a step that only shut off the power was held back'''
+
+[[mutation]]
+id = "excerpts_code_matches_word_starts"
+file = "agent/research/excerpts.py"
+search = '''_term_pattern(code, whole=True)'''
+replace = '''_term_pattern(code)'''
+tests = ["agent/tests/test_excerpts.py::test_a_code_is_matched_as_a_whole_word"]
+why = '''on one saved manual EF matched "efficiency" and "effects", and the repair steps for EF were never shown'''
+
+[[mutation]]
+id = "excerpts_code_any_case_first"
+file = "agent/research/excerpts.py"
+search = '''    return sorted(found, key=lambda span: text[span[0]:span[1]] != code)'''
+replace = '''    return found'''
+tests = ["agent/tests/test_excerpts.py::test_a_code_is_matched_as_a_whole_word"]
+why = '''a code such as OH or ICE is also an ordinary word'''
+
+[[mutation]]
+id = "excerpts_every_term_whole"
+file = "agent/research/excerpts.py"
+search = '''(r"(?![A-Za-z0-9])" if whole else "")'''
+replace = '''r"(?![A-Za-z0-9])"'''
+tests = ["agent/tests/test_excerpts.py::test_every_other_term_still_matches_the_start_of_a_word"]
+why = '''only codes are matched whole; a symptom word must still find its plural'''

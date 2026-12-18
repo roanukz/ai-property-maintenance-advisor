@@ -2986,3 +2986,53 @@ $100 (`data/first_steps/ledger.sqlite`). The build's ledger was not touched.
 
 **Next steps:**
 - Read `steps_held_back` after the next live briefs.
+
+## The passage picker matches an error code as a whole word, 18 December 2026
+
+Code shows the model about 1,500 characters of a long page, cut around the
+displayed code, the model and the symptom words. It matched every one of those at
+the start of any word, so EF also matched "efficient", "efficiency", "effects" and
+"effective". On the saved Trane service manual, 5 of the 8 matches for EF were
+those words, and the repair steps for EF were never among the passages. The EF
+question of decision 108 could be asked only because its passages were picked by
+hand.
+
+**Decided:**
+- **113. A displayed code matches only as a whole word.** Places printed in the
+  same case come first, since a code such as OH is also an ordinary word
+  (`agent/research/excerpts.py`). Every other search word still matches the start
+  of a word, so "filter" finds "filters".
+- It ships after decision 112 and not before, because it lets the tool reach this
+  repair.
+
+**Checked:**
+- On the Trane manual the passages now cover the first 206 of the 396 characters of
+  the repair steps, where before they covered none. The first passage ends four
+  words into the page 1 notice that says who the manual is for, three of them its
+  heading, so the model still does not see what it says.
+- No golden brief and no committed replay changed. Of the 44 recorded pages cut for
+  the hot tub's FLO code, 40 would now be cut differently, because FLO also matched
+  "flow" and "floor".
+- **The hot tub question, live.** 40 answers on the old passages and 40 on the new,
+  asked in turn: 3 and 8 gave the documented meaning of FLO, and the rest declined.
+  None gave a wrong one. The difference is inside what chance gives (Fisher's
+  exact test, p = 0.19), so this shows no harm and no proven gain. These are two
+  saved pages with no search, so the counts say nothing about how often the tool
+  answers.
+
+**Proposed, not built: always show a page's own words on who should do the work.**
+- In the recorded runs, 31 pages gave the model passages with electrical repair
+  work. 19 of those pages say somewhere that the work is for a qualified or
+  authorized person, and 3 of the 19 showed the model that sentence.
+- The proposal: when the passages cut from a page hold electrical work (decision
+  111's rule), code also looks through the whole page for the first sentence that
+  says who the work or the manual is for, and adds it as one more passage, word for
+  word, inside the same 1,500 characters. Half of those sentences are 109
+  characters or shorter and 9 in 10 are under 300, so it would take at most a fifth
+  of the space.
+- What could go wrong: a search for words such as "qualified" and "authorized" will
+  miss some notices and find some that are about installation, and a long notice
+  would push out repair text. It needs its own labeled pages first.
+- Decision 118 tests whether seeing such a notice changes what this model writes.
+
+**Cost:** $0.1283 for the 80 hot tub answers, on the first steps ledger.
