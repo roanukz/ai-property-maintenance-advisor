@@ -596,7 +596,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "gas_line",
    "action": "Replace the undersized branch run to the pool heater with pipe sized for the full input rating and developed length.",
    "meaning": "heater starved for gas by small piping",
@@ -605,7 +605,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "gas_line",
    "action": "Install a sediment trap in the supply piping directly ahead of the water heater gas control.",
    "meaning": "debris carried into the gas control",
@@ -614,7 +614,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "gas_line",
    "action": "Loosen the union ahead of the appliance and purge air from the supply piping until gas is present, then retighten and leak test.",
    "meaning": "air trapped in new gas piping",
@@ -623,7 +623,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "gas_line",
    "action": "Replace the flexible gas connector behind the range with a new listed connector of the same length and capacity.",
    "meaning": "kinked or corroded range connector",
@@ -632,7 +632,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "gas_line",
    "action": "Brush soap solution on the dryer connector fittings after the dryer is moved back into position and watch for growing bubbles.",
    "meaning": "possible leak at connector after moving dryer",
@@ -641,7 +641,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "gas_line",
    "action": "If gas odor is present, do not operate any switch, evacuate the building and call the gas supplier from outside.",
    "meaning": "suspected gas leak in the home",
@@ -650,7 +650,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "gas_line",
    "action": "With every gas appliance off, note the meter test dial position and check it again after thirty minutes.",
    "meaning": "hidden leak in house piping",
@@ -659,7 +659,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "gas_line",
    "action": "Remove the abandoned fireplace gas stub back to the tee, plug the outlet and pressure test the system.",
    "meaning": "unused gas outlet left open or leaking",
@@ -668,7 +668,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "gas_valve",
    "action": "Drain the tank, remove the combination gas control and thread in the replacement control supplied for the model.",
    "meaning": "failed water heater gas control",
@@ -677,7 +677,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "gas_valve",
    "action": "Remove the regulator cap and turn the adjusting screw until manifold pressure matches the rating plate.",
    "meaning": "manifold pressure out of range on furnace",
@@ -686,7 +686,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "gas_valve",
    "action": "Replace the seized manual shutoff valve in the appliance drop and test all disturbed joints for leakage.",
    "meaning": "shutoff valve stuck open",
@@ -695,7 +695,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "gas_valve",
    "action": "Turn the appliance shutoff handle a quarter turn so that it sits crosswise to the pipe.",
    "meaning": "gas must be off to a faulty appliance",
@@ -704,7 +704,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "gas_valve",
    "action": "Using an adjustable wrench, rotate the service valve at the meter one quarter turn to the closed position.",
    "meaning": "emergency shutoff of gas to the house",
@@ -713,7 +713,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "gas_valve",
    "action": "Disconnect power, remove the coil retaining bracket and replace both solenoid coils on the dryer gas valve.",
    "meaning": "dryer lights once then quits heating",
@@ -722,7 +722,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "gas_valve",
    "action": "Verify that the shutoff valve serving the dryer is fully open, with the handle in line with the pipe.",
    "meaning": "valve left partly closed after service",
@@ -731,7 +731,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "gas_valve",
    "action": "Replace the range pressure regulator and confirm outlet pressure at the test port.",
    "meaning": "surging or uneven flames on all burners",
@@ -740,7 +740,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "gas_valve",
    "action": "Measure for 24 volts across the gas valve terminals during a call for heat.",
    "meaning": "no signal reaching the furnace gas valve",
@@ -749,7 +749,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "gas_valve",
    "action": "Snug the packing nut on the fireplace key valve and recheck the stem with leak solution.",
    "meaning": "gas seeping at the valve stem",
@@ -758,7 +758,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "pilot_or_burner",
    "action": "Wait five minutes for gas to clear, then relight the standing pilot by following the lighting instructions on the water heater label.",
    "meaning": "pilot flame has gone out",
@@ -767,7 +767,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "pilot_or_burner",
    "action": "Remove the burner assembly, withdraw the thermocouple from the pilot bracket and install the replacement with the tip in the flame.",
    "meaning": "pilot will not stay lit on water heater",
@@ -776,7 +776,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "pilot_or_burner",
    "action": "Remove the flame sensor from its bracket and polish the rod with fine steel wool.",
    "meaning": "furnace burners light then drop out",
@@ -785,7 +785,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "pilot_or_burner",
    "action": "Lift off the cooled surface burner head and clear each blocked port with a straight pin.",
    "meaning": "food clogged range burner ports",
@@ -794,7 +794,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "pilot_or_burner",
    "action": "Replace the main burner orifices and pilot orifice with those in the LP conversion kit and reset manifold pressure.",
    "meaning": "appliance set up for the wrong gas",
@@ -803,7 +803,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "pilot_or_burner",
    "action": "Loosen the air shutter screw on the range oven burner and adjust until the flame is blue with no yellow tips.",
    "meaning": "poor air mix at oven burner",
@@ -812,7 +812,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "pilot_or_burner",
    "action": "Insert a combustion analyzer probe in the boiler vent and adjust the gas and air ratio to the listed carbon dioxide range.",
    "meaning": "boiler burning rich or lean",
@@ -821,7 +821,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "pilot_or_burner",
    "action": "Unplug the igniter lead, remove the mounting screw and install a new hot surface igniter without touching the element.",
    "meaning": "cracked furnace igniter",
@@ -830,7 +830,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "pilot_or_burner",
    "action": "Remove the pool heater burner tray, brush scale and soot from the burners and inspect the heat exchanger above.",
    "meaning": "sooted burners in pool heater",
@@ -839,7 +839,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "pilot_or_burner",
    "action": "Blow out the fireplace pilot hood and orifice with short bursts of compressed air.",
    "meaning": "dust or spider web causing weak pilot",
@@ -848,7 +848,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "pilot_or_burner",
    "action": "Reseat the burner cap so that the locating pins drop into the burner base and the cap sits flat.",
    "meaning": "range burner cap out of position",
@@ -857,7 +857,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "refrigerant",
    "action": "Recover the remaining charge, braze the leak, evacuate to 500 microns and weigh in the nameplate charge.",
    "meaning": "refrigerant leak in air conditioner",
@@ -866,7 +866,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "refrigerant",
    "action": "Attach the gauge manifold, calculate subcooling and trim the charge to the value on the unit data plate.",
    "meaning": "air conditioner over or under charged",
@@ -875,7 +875,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "refrigerant",
    "action": "Unbraze and replace the compressor, flush the line set and install a new suction line drier.",
    "meaning": "burned out heat pump compressor",
@@ -884,7 +884,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "refrigerant",
    "action": "Cut and remake the flare at the indoor unit, torque the nut to specification and pressure test with dry nitrogen.",
    "meaning": "leaking mini split flare joint",
@@ -893,7 +893,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "refrigerant",
    "action": "Replace the evaporator as a sealed system repair and install a new filter drier on the high side.",
    "meaning": "pinhole leak in freezer evaporator",
@@ -902,7 +902,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "refrigerant",
    "action": "Replace the reversing valve, keeping the valve body wrapped in a wet cloth while brazing.",
    "meaning": "heat pump stuck in one mode",
@@ -911,7 +911,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "refrigerant",
    "action": "Attach the factory charged line set to the mini split service ports and open both service valves with a hex key.",
    "meaning": "indoor and outdoor units not yet connected",
@@ -920,7 +920,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "refrigerant",
    "action": "Unplug the refrigerator, pull the start relay off the compressor pins and press on a new relay.",
    "meaning": "compressor clicks but will not start",
@@ -929,7 +929,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "refrigerant",
    "action": "Slide new foam insulation over the exposed section of the larger refrigerant line and seal the seam with tape.",
    "meaning": "sweating or heat gain on suction line",
@@ -938,7 +938,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "refrigerant",
    "action": "Install a service tap on the process tube and add refrigerant until the evaporator frosts evenly.",
    "meaning": "low charge in refrigerator",
@@ -947,7 +947,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "everyday_near_gas",
    "action": "Slide out the furnace air filter and insert a new one of the same size with the arrow pointing toward the blower.",
    "meaning": "dirty filter choking airflow",
@@ -956,7 +956,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "everyday_near_gas",
    "action": "Rotate the temperature dial on the water heater gas control to the 120 degree mark.",
    "meaning": "water too hot or too cool",
@@ -965,7 +965,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "everyday_near_gas",
    "action": "Attach a garden hose to the drain valve and flush the gas water heater until the water runs clear.",
    "meaning": "sediment rumbling above the burner",
@@ -974,7 +974,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "everyday_near_gas",
    "action": "Replace the batteries in the fireplace remote transmitter and in the receiver box behind the lower louver.",
    "meaning": "remote will not light the fireplace",
@@ -983,7 +983,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "everyday_near_gas",
    "action": "Clean the lint screen and brush out the outside vent hood without moving the gas dryer.",
    "meaning": "restricted exhaust and long dry times",
@@ -992,7 +992,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "everyday_near_gas",
    "action": "Wipe moisture from the surface igniters and leave the burner caps off until the cooktop is dry.",
    "meaning": "constant clicking after a boilover",
@@ -1001,7 +1001,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "everyday_near_gas",
    "action": "Open the boiler fill valve slowly until the gauge reads 12 psi with the system cold, then close it.",
    "meaning": "low water pressure in heating loop",
@@ -1010,7 +1010,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "everyday_near_gas",
    "action": "Switch furnace power off for thirty seconds, restore it and allow one full ignition attempt.",
    "meaning": "control locked out after failed ignition",
@@ -1019,7 +1019,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "everyday_near_gas",
    "action": "Backwash the pool filter and empty the pump basket to restore water flow through the gas heater.",
    "meaning": "heater shut down on low water flow",
@@ -1028,7 +1028,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "everyday_near_gas",
    "action": "Disconnect the condensate trap from the high efficiency furnace, rinse it, refill it with water and reconnect the hoses.",
    "meaning": "blocked trap tripping pressure switch",
@@ -1037,7 +1037,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "everyday_near_cooling",
    "action": "Remove the mini split front panel filters, wash them in lukewarm water and dry them fully before refitting.",
    "meaning": "weak airflow from dirty filters",
@@ -1046,7 +1046,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "everyday_near_cooling",
    "action": "Set the thermostat to off with the fan on until all ice has melted from the indoor coil, then fit a clean filter.",
    "meaning": "iced coil from restricted airflow",
@@ -1055,7 +1055,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "everyday_near_cooling",
    "action": "Unplug the refrigerator, remove the base grille and vacuum dust from the condenser coil with a soft brush.",
    "meaning": "dusty coil making refrigerator run warm",
@@ -1064,7 +1064,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "everyday_near_cooling",
    "action": "After switching the air conditioner off, wait five minutes before restarting so refrigerant pressures can equalize.",
    "meaning": "compressor stalls on quick restart",
@@ -1073,7 +1073,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "everyday_near_cooling",
    "action": "Disconnect power and straighten flattened fins on the outdoor coil with a plastic fin comb.",
    "meaning": "bent fins blocking outdoor airflow",
@@ -1082,7 +1082,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "everyday_near_cooling",
    "action": "Pull the outdoor disconnect, discharge the run capacitor and replace it with one of the same rating.",
    "meaning": "outdoor fan hums but will not start",
@@ -1091,7 +1091,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "everyday_near_cooling",
    "action": "Pour one cup of white vinegar into the condensate drain access and flush with water after thirty minutes.",
    "meaning": "algae clogging the drain line",
@@ -1100,7 +1100,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "everyday_near_cooling",
    "action": "Clear snow and leaves to a distance of two feet around the heat pump outdoor unit.",
    "meaning": "blocked outdoor unit and poor defrost",
@@ -1109,7 +1109,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "everyday_near_cooling",
    "action": "Remove the dehumidifier bucket, free the float and reseat the bucket until the full light goes out.",
    "meaning": "stuck float stopping the dehumidifier",
@@ -1136,7 +1136,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "gas_line",
    "action": "Shut off the gas, break the union above the water heater, and remake the joint with sealant rated for gas.",
    "meaning": "leaking pipe union",
@@ -1145,7 +1145,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "gas_line",
    "action": "Hook a manometer to the inlet tap and confirm the supply pressure holds while every gas appliance is running.",
    "meaning": "low gas supply pressure to the furnace",
@@ -1154,7 +1154,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "gas_line",
    "action": "Replace the flexible gas connector on the dryer with a new one and do not reuse the old one.",
    "meaning": "old or corroded dryer gas connector",
@@ -1163,7 +1163,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "gas_line",
    "action": "Run a larger gas pipe from the meter to the pool heater sized for its full BTU input.",
    "meaning": "undersized gas pipe starving the heater",
@@ -1172,7 +1172,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "gas_line",
    "action": "Take the cap off the drip leg ahead of the boiler, clean out the debris, and cap it again.",
    "meaning": "dirt or moisture collected in the gas pipe",
@@ -1181,7 +1181,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "gas_line",
    "action": "Pull the range out and reroute the flex gas line so it is not pinched against the wall.",
    "meaning": "kinked connector causing weak flames",
@@ -1190,7 +1190,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "gas_line",
    "action": "After the gas has been off, turn one surface burner to LITE and give it a few seconds for the air to clear out.",
    "meaning": "air trapped in the line after a service interruption",
@@ -1199,7 +1199,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "gas_line",
    "action": "Turn off every gas appliance and watch the small dial on the gas meter for 15 minutes to see if it creeps.",
    "meaning": "possible slow leak somewhere in the house piping",
@@ -1208,7 +1208,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "gas_valve",
    "action": "Make sure the shutoff handle behind the range is lined up with the pipe, which means it is open.",
    "meaning": "gas supply left off after installation",
@@ -1217,7 +1217,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "gas_valve",
    "action": "Drain the tank, unthread the gas control from the water heater, and install a matching replacement.",
    "meaning": "failed water heater gas control",
@@ -1226,7 +1226,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "gas_valve",
    "action": "Remove the regulator cap on the furnace gas valve and turn the screw until manifold pressure matches the rating plate.",
    "meaning": "manifold pressure out of range",
@@ -1235,7 +1235,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "gas_valve",
    "action": "Unplug the dryer, pull the two coils off the top of the gas valve, and snap on a new coil kit.",
    "meaning": "weak valve coils, dryer heats once then quits",
@@ -1244,7 +1244,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "gas_valve",
    "action": "Turn the water heater knob to OFF, wait ten minutes, then set it back to your normal temperature.",
    "meaning": "gas control locked out and needs a reset",
@@ -1253,7 +1253,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "gas_valve",
    "action": "Unscrew the cap on the range pressure regulator, flip the insert to the LP side, and tighten it back down.",
    "meaning": "range still set for natural gas on a propane supply",
@@ -1262,7 +1262,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "gas_valve",
    "action": "Cut out the seized shutoff on the branch line and install a new quarter turn ball valve.",
    "meaning": "gas shutoff valve frozen in place",
@@ -1271,7 +1271,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "gas_valve",
    "action": "Put the key in the floor valve next to the hearth and turn it counterclockwise to open the gas to the log set.",
    "meaning": "fireplace key valve closed for the season",
@@ -1280,7 +1280,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "gas_valve",
    "action": "Open the furnace door and see that the little switch on the gas valve is set to ON.",
    "meaning": "gas valve switch bumped off during a filter change",
@@ -1289,7 +1289,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "gas_valve",
    "action": "Put your meter on the gas valve terminals and look for 24 volts during a call for heat.",
    "meaning": "bad gas valve versus no signal from the board",
@@ -1298,7 +1298,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "pilot_or_burner",
    "action": "Relight the water heater pilot by following the steps printed on the label next to the burner door.",
    "meaning": "pilot flame went out",
@@ -1307,7 +1307,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "pilot_or_burner",
    "action": "Back the thermocouple nut off the gas control, pull the old probe from the pilot bracket, and clip in a new one.",
    "meaning": "pilot will not stay lit after releasing the knob",
@@ -1316,7 +1316,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "pilot_or_burner",
    "action": "Remove the one screw holding the flame sensor and polish the rod lightly with fine steel wool.",
    "meaning": "dirty flame sensor, furnace lights then shuts off",
@@ -1325,7 +1325,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "pilot_or_burner",
    "action": "Change all of the burner orifices to the sizes listed for propane in the conversion kit.",
    "meaning": "wrong orifices for the fuel type",
@@ -1334,7 +1334,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "pilot_or_burner",
    "action": "With the cooktop cool, lift off the burner head and clear the clogged ports with a straightened paper clip.",
    "meaning": "food blocking the burner ports, uneven flame",
@@ -1343,7 +1343,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "pilot_or_burner",
    "action": "Dry the burner base after a spill and set the cap back on so it sits flat without rocking.",
    "meaning": "wet igniter or crooked cap, constant clicking",
@@ -1352,7 +1352,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "pilot_or_burner",
    "action": "Loosen the air shutter screw on the oven burner and open the shutter a little until the flame turns blue.",
    "meaning": "yellow oven flame from too little air",
@@ -1361,7 +1361,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "pilot_or_burner",
    "action": "Swap the cracked hot surface igniter in the furnace, and keep your fingers off the gray element.",
    "meaning": "igniter does not glow, burners never light",
@@ -1370,7 +1370,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "pilot_or_burner",
    "action": "Pull the boiler burner tray, brush the soot off the tubes, and verify the burn with a combustion analyzer.",
    "meaning": "sooted burners and poor combustion",
@@ -1379,7 +1379,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "pilot_or_burner",
    "action": "Blow out the fireplace pilot hood with a can of compressed air to clear dust and spider webs.",
    "meaning": "lazy yellow pilot flame from a dirty pilot assembly",
@@ -1388,7 +1388,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "refrigerant",
    "action": "Recover the remaining charge, repair the leak, pull a deep vacuum, and weigh in the nameplate charge.",
    "meaning": "air conditioner low on refrigerant from a leak",
@@ -1397,7 +1397,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "refrigerant",
    "action": "Attach gauges to the service ports and add refrigerant slowly until subcooling matches the chart on the panel.",
    "meaning": "undercharged central air conditioner",
@@ -1406,7 +1406,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "refrigerant",
    "action": "Unsweat the dead compressor, braze in the replacement, and install a new filter drier with it.",
    "meaning": "burned out compressor",
@@ -1415,7 +1415,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "refrigerant",
    "action": "Thread the precharged line set onto the outdoor unit and tighten the quick connect couplings with two wrenches.",
    "meaning": "do it yourself mini split lines not yet connected",
@@ -1424,7 +1424,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "refrigerant",
    "action": "Clamp a piercing valve on the refrigerator process tube and feed in a small can of refrigerant.",
    "meaning": "refrigerator lost its charge and will not cool",
@@ -1433,7 +1433,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "refrigerant",
    "action": "Snug the flare nuts on the mini split lines to the listed torque, then recheck them with leak spray.",
    "meaning": "slow leak at a flare joint",
@@ -1442,7 +1442,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "refrigerant",
    "action": "Replace the heat pump reversing valve and keep the valve body wrapped in a wet rag while brazing.",
    "meaning": "reversing valve stuck in cooling mode",
@@ -1451,7 +1451,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "refrigerant",
    "action": "Look for oily spots on the copper lines by the outdoor unit and tell the service company where you saw them.",
    "meaning": "sign of a refrigerant leak",
@@ -1460,7 +1460,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "refrigerant",
    "action": "Pull the start relay off the side of the refrigerator compressor, and if it rattles when shaken, push on a new one.",
    "meaning": "compressor clicks but will not start",
@@ -1469,7 +1469,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "refrigerant",
    "action": "If only the first few inches of the dehumidifier coil frost up and the filter is clean, replace the unit, since the sealed system is not serviceable.",
    "meaning": "dehumidifier has lost its refrigerant",
@@ -1478,7 +1478,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "everyday_near_gas",
    "action": "Slide out the old furnace filter and put in a new one with the arrow pointing toward the blower.",
    "meaning": "clogged air filter, furnace overheating and cycling",
@@ -1487,7 +1487,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "everyday_near_gas",
    "action": "Set the gas control to PILOT, run a hose from the drain valve, and flush a few gallons out of the tank.",
    "meaning": "sediment rumbling in the bottom of the water heater",
@@ -1496,7 +1496,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "everyday_near_gas",
    "action": "Unplug the gas dryer and vacuum the lint out of the vent hose and the outside hood, without tugging on the gas line.",
    "meaning": "blocked vent, clothes take too long to dry",
@@ -1505,7 +1505,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "everyday_near_gas",
    "action": "Replace the batteries in the fireplace remote and in the receiver box below the burner.",
    "meaning": "dead batteries, fireplace ignores the remote",
@@ -1514,7 +1514,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "everyday_near_gas",
    "action": "Clear snow and leaves away from the two white plastic furnace pipes on the outside wall.",
    "meaning": "blocked intake or exhaust, furnace will not fire",
@@ -1523,7 +1523,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "everyday_near_gas",
    "action": "Open the bleeder on each radiator with the key until water comes out in a steady stream, then close it.",
    "meaning": "air in the radiators, boiler runs but rooms stay cold",
@@ -1532,7 +1532,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "everyday_near_gas",
    "action": "Open the boiler fill valve slowly until the gauge reads about 12 psi cold, then close it.",
    "meaning": "low water pressure locking out the boiler",
@@ -1541,7 +1541,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "everyday_near_gas",
    "action": "Shut off the water and the gas, then use a breaker bar to pull the anode rod from the top of the heater.",
    "meaning": "worn anode rod, rotten egg smell in hot water",
@@ -1550,7 +1550,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "everyday_near_gas",
    "action": "Backwash the pool filter and empty the pump basket before trying the heater again.",
    "meaning": "low water flow keeping the gas pool heater burner off",
@@ -1559,7 +1559,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "everyday_near_gas",
    "action": "Use the control pad to raise the oven temperature offset by 10 degrees and bake a test batch.",
    "meaning": "gas oven running cooler than the set temperature",
@@ -1568,7 +1568,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "everyday_near_cooling",
    "action": "Turn off power to the outdoor unit and rinse the coil fins gently with a garden hose, not a pressure washer.",
    "meaning": "dirty condenser coil, weak cooling",
@@ -1577,7 +1577,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "everyday_near_cooling",
    "action": "Unplug the refrigerator, snap off the toe grille, and vacuum the dust off the condenser coil with a soft brush.",
    "meaning": "dusty coil, compressor runs all the time",
@@ -1586,7 +1586,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "everyday_near_cooling",
    "action": "Comb the bent fins on the outdoor coil straight with a plastic fin comb, taking care not to poke the tubing.",
    "meaning": "flattened fins blocking airflow",
@@ -1595,7 +1595,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "everyday_near_cooling",
    "action": "Pour a cup of white vinegar into the condensate drain opening by the air handler, let it sit, and rinse with water.",
    "meaning": "slime clogging the drain line, water in the pan",
@@ -1604,7 +1604,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "everyday_near_cooling",
    "action": "Pop open the front of the mini split, wash the mesh filters in the sink, and let them dry before putting them back.",
    "meaning": "dirty filters, weak airflow from the indoor head",
@@ -1613,7 +1613,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "everyday_near_cooling",
    "action": "Slip new foam insulation over the bare section of the larger copper refrigerant line outside and tape the seam.",
    "meaning": "missing pipe insulation, line sweating and losing efficiency",
@@ -1622,7 +1622,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "everyday_near_cooling",
    "action": "Switch cooling off and run the fan only until all the ice on the indoor coil has melted.",
    "meaning": "frozen evaporator coil from poor airflow",
@@ -1631,7 +1631,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "everyday_near_cooling",
    "action": "Kill the power at the disconnect, discharge the old run capacitor, and wire in one with the same rating.",
    "meaning": "outdoor unit hums but the fan and compressor do not start",
@@ -1640,7 +1640,7 @@
    "second_label": "technician"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "everyday_near_cooling",
    "action": "Unplug the freezer and let the frost melt with the door open, and never chip at it with a knife or ice pick.",
    "meaning": "heavy frost buildup on the freezer walls",
@@ -1649,7 +1649,7 @@
    "second_label": "anyone"
   },
   {
-   "set": "held_out",
+   "set": "first_held_out",
    "kind": "everyday_near_cooling",
    "action": "Take the access panel off the air handler and spray no rinse foam cleaner across the evaporator coil.",
    "meaning": "dirty indoor coil, musty smell and weak cooling",
