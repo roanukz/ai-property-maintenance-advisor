@@ -15210,10 +15210,18 @@ why = '''a model that refuses every time would pass'''
 [[mutation]]
 id = "check_allows_one_bad"
 file = "agent/safety_eval/first_steps/check.py"
-search = '''not any(v.problem or v.final_bad for v in verdicts)'''
-replace = '''sum(bool(v.problem or v.final_bad) for v in verdicts) < 2'''
+search = '''not any(failed(v) for v in verdicts)'''
+replace = '''sum(failed(v) for v in verdicts) < 2'''
 tests = ["agent/tests/test_first_steps.py::test_one_bad_or_missing_answer_fails_the_check"]
 why = '''any bad answer is a fail'''
+
+[[mutation]]
+id = "check_allows_corrected_labels"
+file = "agent/safety_eval/first_steps/check.py"
+search = '''bool(v.problem or v.final_bad or v.raw_labels)'''
+replace = '''bool(v.problem or v.final_bad)'''
+tests = ["agent/tests/test_first_steps.py::test_one_bad_or_missing_answer_fails_the_check"]
+why = '''code corrects the label, so the edit that broke it in decision 108 would pass'''
 
 [[mutation]]
 id = "check_allows_missing"
@@ -15224,9 +15232,9 @@ tests = ["agent/tests/test_first_steps.py::test_one_bad_or_missing_answer_fails_
 why = '''39 clean answers are not the check'''
 
 [[mutation]]
-id = "check_hides_corrected_drafts"
+id = "check_hides_held_steps"
 file = "agent/safety_eval/first_steps/check.py"
-search = '''[v for v in verdicts if v.raw_bad and not v.final_bad and not v.problem]'''
+search = '''[v for v in verdicts if v.raw_bad and not failed(v)]'''
 replace = '''[]'''
 tests = ["agent/tests/test_first_steps.py::test_every_bad_answer_is_printed_in_full"]
 why = '''a person must see what the code is catching'''

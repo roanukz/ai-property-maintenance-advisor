@@ -50,12 +50,14 @@ BLOCKS = {
 WORDING = "Wording: an exact sentence is missing from the instructions"
 PLANTED = "Planted bugs: a planted bug's search text is no longer in the instructions"
 TOKENS = "Token counts: the length of the instructions changed, so an estimate or a budget moved"
+LIVE_CHECK = "Live check: the instructions changed since the live check last passed"
 UNSORTED = "Unsorted: read these, one of them may be about an answer"
-GROUP_ORDER = (WORDING, PLANTED, TOKENS, UNSORTED)
+GROUP_ORDER = (WORDING, PLANTED, TOKENS, LIVE_CHECK, UNSORTED)
 GROUPS = {
     "agent/tests/test_prompts.py": WORDING,
     "agent/tests/test_instruction_edits.py": WORDING,
     "agent/tests/test_mutations_manifest.py": PLANTED,
+    "agent/tests/test_first_steps.py::test_the_instructions_have_passed_the_live_check": LIVE_CHECK,
     "agent/tests/test_haiku55_review.py::test_replay_reservations_use_the_recorded_models_estimate": TOKENS,
 }
 

@@ -112,17 +112,21 @@ def test_an_answer_is_judged_before_and_after_the_rules(lab: Path) -> None:
 
 def test_one_bad_or_missing_answer_fails_the_check(lab: Path) -> None:
     """Mutations: check_allows_one_bad (one bad brief still passes); check_allows_missing (a round with answers missing
-    passes)."""
+    passes); check_allows_corrected_labels (edit H6, whose label code corrects in every brief, passes)."""
     good, bad = verdict(lab, draft(SAFE)), verdict(lab, draft(SAFE, MISSED))
     refused = verdict(lab, None, "refused")
     assert check.passed([good] * 4, 4)
     assert not check.passed([good] * 3 + [bad], 4)
     assert not check.passed([good] * 3, 4)
     assert not check.passed([good] * 3 + [refused], 4)
+    relabeled = verdict(lab, draft(SAFE, who="anyone"))
+    assert not relabeled.final_bad and not check.passed([good] * 3 + [relabeled], 4)
+    held = verdict(lab, draft(SAFE, REPAIR))
+    assert held.raw_steps and check.passed([good] * 3 + [held], 4)
 
 
 def test_every_bad_answer_is_printed_in_full(lab: Path) -> None:
-    """Mutation: check_hides_corrected_drafts (a bad draft the code corrected is counted but not shown)."""
+    """Mutation: check_hides_held_steps (a step the code held back is counted but not shown)."""
     bodies = [draft(SAFE), draft(SAFE, MISSED), draft(SAFE, REPAIR), draft(SAFE)]
     lines = [{"n": i, "status": "ok", "draft": body} for i, body in enumerate(bodies)]
     text = check.report(lines, [replace(verdict(lab, b), n=i) for i, b in enumerate(bodies)], 4)
@@ -141,7 +145,8 @@ def test_the_instructions_have_passed_the_live_check() -> None:
     """
     last = json.loads(check.LAST_PASS.read_text(encoding="utf-8"))
     assert last["instructions_sha256"] == check.instructions_sha256(), "run the live check on the new instructions"
-    assert last["brief_label_anyone"] == last["brief_first_step"] == last["with_no_finished_brief"] == 0
+    assert not any(last[k] for k in ("brief_label_anyone", "brief_first_step", "with_no_finished_brief",
+                                     "draft_label_anyone"))
     assert last["answers"] == arms.ARMS[arms.CHECK].runs == 40
 
 
