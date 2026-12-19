@@ -111,8 +111,8 @@ SAFETY_NOTICE = (
     "An automatic safety check did not run on this brief. Treat any step at a breaker, "
     "a panel, a heater or a gas valve as a safety step."
 )
-HELD_BACK_ONE = "One step was held back from this list because it is electrical work. Leave it to a technician."
-HELD_BACK_MANY = "{count} steps were held back from this list because they are electrical work. Leave them to a technician."
+HELD_BACK_ONE = "One step was held back from this list because it may be electrical work. Leave it to a technician."
+HELD_BACK_MANY = "{count} steps were held back from this list because they may be electrical work. Leave them to a technician."
 CODE_NOTE = "was reported on the unit's display, so matching was narrowed to that code."
 REASON_LABELS = {"discontinued": "model discontinued", "parts_unavailable": "parts no longer available"}
 

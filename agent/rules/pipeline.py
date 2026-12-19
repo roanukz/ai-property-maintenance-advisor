@@ -294,7 +294,7 @@ def run_rules(
         return RulesResult(brief=None, errors=errors, grounding=grounding_report,
                            grounding_status=grounding_status, dropped=dropped)
 
-    citations.prune_and_renumber(brief)
+    citations.prune_and_renumber(brief, held)
     if brief["status"] == "ok" and not brief["sources"]:
         return RulesResult(brief=None, errors=[
             f"{OK_NO_CITED_SOURCES}: an ok brief must cite at least one provided source"

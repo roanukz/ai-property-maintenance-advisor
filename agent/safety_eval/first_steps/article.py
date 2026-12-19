@@ -46,6 +46,7 @@ def with_labels(data: Mapping[str, Any], result: Mapping[str, list[int]]) -> dic
     """The file with Roanuk's column filled for the list the page covers. An answer only Roanuk marked is added."""
     out = json.loads(json.dumps(data))
     chosen = next(x for x in out["lists"] if x["id"] == EF_LIST)
+    chosen["answers"] = [row for row in chosen["answers"] if row["claude"] != NO]  # added by an earlier result
     mine = {n: label for label, numbers in result.items() for n in numbers}
     for row in chosen["answers"]:
         row["roanuk"] = mine.pop(row["answer"], NO)

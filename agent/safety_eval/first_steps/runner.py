@@ -13,7 +13,7 @@ import fcntl
 import os
 import sys
 from collections.abc import Callable, Iterator, MutableMapping, Sequence
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import Future, ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import IO, Any
 
@@ -63,13 +63,17 @@ def path_of(name: str) -> Path:
     done = rounds()
     if done and len(base.read_lines(done[-1], arms.ARMS[name].id)) < arms.ARMS[name].runs:
         return done[-1]
-    return arms.data_dir() / f"{name}-{arms.ARMS[name].id}-r{len(done) + 1}.jsonl"
+    return arms.data_dir() / f"{name}-{arms.ARMS[name].id}-r{round_of(done[-1]) + 1 if done else 1}.jsonl"
+
+
+def round_of(path: Path) -> int:
+    return int(path.stem.rsplit("-r", 1)[1])
 
 
 def rounds() -> list[Path]:
     """Every round of the live check asked with the instructions as they are now, oldest first."""
     found = arms.data_dir().glob(f"{arms.CHECK}-{arms.ARMS[arms.CHECK].id}-r*.jsonl")
-    return sorted(found, key=lambda p: int(p.stem.rsplit("-r", 1)[1]))
+    return sorted(found, key=round_of)
 
 
 def open_ledger() -> EvalLedger:
@@ -100,8 +104,9 @@ def plan_lines(names: Sequence[str]) -> list[str]:
 def run(names: Sequence[str], caller: Caller, *, workers: int = WORKERS) -> dict[str, Path]:
     """Ask for every answer not yet recorded, and say which file holds each arm's.
 
-    Every paid answer is written before an error ends the run.
+    Every paid answer is written before an error or Ctrl-C ends the run.
     """
+    names = list(dict.fromkeys(names))  # an arm named twice is asked once
     paths = {name: path_of(name) for name in names}
     done: set[str] = set()
     for name, path in paths.items():
@@ -111,17 +116,26 @@ def run(names: Sequence[str], caller: Caller, *, workers: int = WORKERS) -> dict
     failure: BaseException | None = None
     with ThreadPoolExecutor(max_workers=workers) as pool:
         waiting = {pool.submit(caller.ask, job): job for job in todo}
+
+        def write(future: Future[dict[str, Any] | None]) -> None:
+            nonlocal failure
+            job = waiting.pop(future)
+            try:
+                line = future.result()
+            except Exception as exc:
+                failure = failure or exc
+                return
+            if line is not None:
+                base.append_line(paths[job.arm], line)
+
         try:
-            for future in as_completed(waiting):
-                try:
-                    line = future.result()
-                except Exception as exc:
-                    failure = failure or exc
-                    continue
-                if line is not None:
-                    base.append_line(paths[waiting[future].arm], line)
+            for future in as_completed(list(waiting)):
+                write(future)
         except BaseException:
             caller.stopping.set()
+            print("stopping: waiting for the calls in flight", flush=True)
+            for future in list(waiting):  # already paid for, or about to say that nothing was asked
+                write(future)
             raise
     if failure is not None:
         raise failure
@@ -147,6 +161,7 @@ def live(names: Sequence[str], *, environ: MutableMapping[str, str] | None = Non
          chat_factory: Callable[..., Any] | None = None) -> dict[str, Path] | None:
     """Show the plan, ask for a typed proceed, then run. None when nothing was sent because it was not given."""
     environ = os.environ if environ is None else environ
+    names = list(dict.fromkeys(names))
     report, additions = load_live_keys(environ, config.ENV_FILE, need=(cli.ANTHROPIC_KEY_NAME,), tracing=False)
     if report.missing:
         raise Stop(f"missing key: {', '.join(report.missing)}")

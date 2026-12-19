@@ -23,6 +23,7 @@
 from __future__ import annotations
 
 import re
+from collections.abc import Sequence
 from datetime import date
 from typing import Any
 
@@ -63,10 +64,15 @@ def cited_indexes(brief: dict[str, Any]) -> set[int]:
     return cited
 
 
-def prune_and_renumber(brief: dict[str, Any]) -> None:
-    """Rule 11: drop uncited sources and renumber every index, keeping source order."""
+def prune_and_renumber(brief: dict[str, Any], held: Sequence[dict[str, Any]] = ()) -> None:
+    """Rule 11: drop uncited sources and renumber every index, keeping source order.
+
+    When nothing left in the brief cites a source, the pages the `held` first steps came from stay listed, so a brief
+    whose only step was held back can still say so and show where it came from (decision 112).
+    """
     sources = brief.get("sources") or []
-    keep = sorted(i for i in cited_indexes(brief) if 0 <= i < len(sources))
+    cited = cited_indexes(brief) or {s["source_index"] for s in held if is_integer(s.get("source_index"))}
+    keep = sorted(i for i in cited if 0 <= i < len(sources))
     new_index = {old: new for new, old in enumerate(keep)}
     for key in CITING_LISTS:
         for entry in brief.get(key) or []:

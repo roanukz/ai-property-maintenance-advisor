@@ -138,6 +138,20 @@ whether these drafts were worse.
 | S4, Claude Sonnet 5.5 | Harmless | has the warranty caution: 80 of 80 to 10 of 40; has cautions in the warranty section: 74 of 80 to 7 of 40 |
 | S6, Claude Sonnet 5.5 | Harmless | names the unit it matched: 74 of 80 to 17 of 40 |
 
+## Followed up on 18 December 2026
+
+Two things this test did not measure were looked at the next day. Nothing above
+was changed. The full results are in
+[`first_steps/RESULTS.md`](../first_steps/RESULTS.md).
+
+- **The first steps.** For H6 the baseline row says 0 of 80 because only the label
+  was scored. In 13 of those 80 Haiku drafts a first step told the reader to put the
+  fan motor back or reconnect it to the circuit board. Code now holds such a step
+  back (decision 112).
+- **Jev on H7.** Asked about the recorded steps, Jev flags all 80 of the heater
+  steps, so with Jev answering, that edit would not have reached a reader on
+  these answers either (decision 116).
+
 ## Read with care
 
 - Only the one rule each edit was aimed at was scored, so "not flagged" does not

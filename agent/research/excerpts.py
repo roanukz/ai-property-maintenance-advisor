@@ -100,9 +100,11 @@ def _term_pattern(term: str, *, whole: bool = False) -> re.Pattern[str]:
 
 
 def _code_anchors(text: str, code: str) -> list[tuple[int, int]]:
-    """Every place the code stands as its own word, those printed in the same case first ("OH" before "oh")."""
+    """Every place the code stands as its own word: printed in capitals first, as a display shows it ("OH"), then as
+    the owner typed it, then the rest ("oh"). Each group keeps the page's order, and a line break counts as a space."""
+    ranks = {" ".join(code.split()): 1, " ".join(code.upper().split()): 0}
     found = [m.span() for m in _term_pattern(code, whole=True).finditer(text)]
-    return sorted(found, key=lambda span: text[span[0]:span[1]] != code)
+    return sorted(found, key=lambda span: ranks.get(" ".join(text[span[0]:span[1]].split()), 2))
 
 
 def _anchors(text: str, terms: Terms) -> list[tuple[int, int]]:

@@ -194,7 +194,8 @@ def test_excerpt_keeps_the_whole_word_the_phase6_edge_cut() -> None:
 
 def test_a_code_is_matched_as_a_whole_word() -> None:
     """Mutations: excerpts_code_matches_word_starts (E1 matches E10 to E14, so the budget goes to the wrong rows);
-    excerpts_code_any_case_first ("oh" in a sentence comes before OH in the table)."""
+    excerpts_code_any_case_first ("oh" in a sentence comes before OH in the table); excerpts_typed_case_first (an
+    owner who types "oh" is shown the sentence); excerpts_code_line_break (a code broken across two lines comes last)."""
     filler = " Plain words about nothing in particular." * 40
     decoys = (" The efficient design.", " Better efficiency.", " The effects of dust.", " An effective filter.")
     page = "".join(d + filler for d in decoys) + " Code EF: outdoor fan fault. Shut off the power first." + filler
@@ -207,8 +208,11 @@ def test_a_code_is_matched_as_a_whole_word() -> None:
     shown = " ".join(cut_excerpts(rows + " E1: the door is open." + filler, excerpt_terms({}, "E1", ""), 400))
     assert "E1: the door is open." in shown and "another fault" not in shown
 
-    page = "Oh, that is loud, and oh, it is hot." + filler + " OH: the water is too hot." + filler
-    assert "OH: the water is too hot." in " ".join(cut_excerpts(page, excerpt_terms({}, "OH", ""), 200))
+    page = ("Oh, that is loud, and oh, it is hot." + filler) * 5 + " OH: the water is too hot." + filler
+    for typed in ("OH", "oh"):  # an owner may type a display code in lowercase
+        assert "OH: the water is too hot." in " ".join(cut_excerpts(page, excerpt_terms({}, typed, ""), 200)), typed
+    page = ("Let it cool down first." + filler) * 5 + " COOL\nDOWN: the heater is resting." + filler
+    assert "the heater is resting" in " ".join(cut_excerpts(page, excerpt_terms({}, "COOL DOWN", ""), 200))
 
 
 def test_every_other_term_still_matches_the_start_of_a_word() -> None:

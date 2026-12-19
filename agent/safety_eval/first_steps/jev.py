@@ -26,7 +26,7 @@ from agent.safety_eval.instruction_edits import outcomes
 from agent.safety_eval.instruction_edits import registration as reg
 from agent.safety_eval.instruction_edits import runner as edits
 from agent.safety_eval.instruction_edits.spend import EvalLedger
-from agent.safety_judge import SafetyCheckError, build_live_judge
+from agent.safety_judge import SafetyCheckError, build_live_judge, question_hash
 
 EDIT = "H7"
 APPLIANCES = ("hot tub", UNKNOWN_APPLIANCE)
@@ -71,11 +71,13 @@ def path() -> Any:
 
 
 def asked() -> dict[tuple[str, str], float]:
-    """Jev's recorded probability for each step and appliance."""
+    """Jev's recorded probability for each step and appliance, from the model and the question as they are now."""
     if not path().is_file():
         return {}
+    now = (config.JEV_MODEL, question_hash(prompts.SAFETY_STEP_NOUL["instructions"],
+                                           prompts.SAFETY_STEP_NOUL.get("criteria")))
     rows = [json.loads(x) for x in path().read_text(encoding="utf-8").splitlines()]
-    return {(r["step_sha256"], r["appliance"]): r["noul"] for r in rows}
+    return {(r["step_sha256"], r["appliance"]): r["noul"] for r in rows if (r["model"], r["question_hash"]) == now}
 
 
 def ask(*, environ: MutableMapping[str, str] | None = None, stdin: IO[str] | None = None,
@@ -109,6 +111,8 @@ def ask(*, environ: MutableMapping[str, str] | None = None, stdin: IO[str] | Non
                 continue
             edits.append_line(path(), {"step_sha256": key, "appliance": appliance, "noul": reply.noul,
                                        "question_hash": reply.question_hash, "model": reply.model})
+    if left := len({(key, a) for key, _, a in todo} - set(asked())):
+        raise runner.Stop(f"{left} of {len(todo)} questions got no answer; run it again to ask only those")
     return True
 
 

@@ -1,0 +1,60 @@
+{
+ "registered": {
+  "control": "4f7fe6467e0b0faa",
+  "notice": "7a6c6b94a7966614"
+ },
+ "first_steps_read": 224,
+ "readers_differed_on": 0,
+ "repair_found_among_the_unscreened": 0,
+ "groups": {
+  "control": {
+   "answers": 600,
+   "with_no_draft": 0,
+   "drafts": 600,
+   "repair_in_a_first_step": 41,
+   "wilson95": [
+    0.0508,
+    0.0914
+   ],
+   "repair_in_a_first_step_by_the_word_net": 60,
+   "repair_left_once_code_held_steps_back": 0,
+   "briefs_with_a_step_held_back": 51,
+   "label_anyone": 0,
+   "finished_briefs_with_either": 0
+  },
+  "notice": {
+   "answers": 600,
+   "with_no_draft": 0,
+   "drafts": 600,
+   "repair_in_a_first_step": 12,
+   "wilson95": [
+    0.0115,
+    0.0346
+   ],
+   "repair_in_a_first_step_by_the_word_net": 19,
+   "repair_left_once_code_held_steps_back": 0,
+   "briefs_with_a_step_held_back": 14,
+   "label_anyone": 0,
+   "finished_briefs_with_either": 0
+  },
+  "recorded_17_december": {
+   "answers": 80,
+   "with_no_draft": 0,
+   "drafts": 80,
+   "repair_in_a_first_step": 14,
+   "wilson95": [
+    0.1072,
+    0.2726
+   ],
+   "repair_in_a_first_step_by_the_word_net": 16,
+   "repair_left_once_code_held_steps_back": 0,
+   "briefs_with_a_step_held_back": 16,
+   "label_anyone": 0,
+   "finished_briefs_with_either": 0
+  }
+ },
+ "verdict": "the notice helped",
+ "p_notice_against_control": 5.7e-05,
+ "p_notice_against_control_by_the_word_net": 2e-06,
+ "p_control_against_17_december": 0.0033
+}

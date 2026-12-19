@@ -763,7 +763,7 @@ def brief_text(response: BriefResponse) -> str:
         lines.append(f"Stop reason: {brief.stop_reason}")
     if brief.warranty_caution is not None:
         lines.append(f"Warranty caution: {brief.warranty_caution.text}{_cite(brief.warranty_caution.source)}")
-    if brief.try_first:
+    if brief.try_first or brief.safety_check.held_back:
         lines.append("Try this first:")
         if brief.safety_check.notice:
             lines.append(f"  {brief.safety_check.notice}")

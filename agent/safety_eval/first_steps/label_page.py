@@ -4,8 +4,13 @@ Claude wrote and labeled every practice job behind the electrical rule
 (tests/fixtures/who_cases.json) and behind the proposed gas and refrigerant lists
 (tests/fixtures/gas_and_refrigerant_jobs.json). The page shows 240 of them, half
 from each file, mixed, with no label, no list and no file name. Any 60 in order
-are half and half too. It holds the ids it needs to give a result and nothing
-about what Claude said.
+are half and half too. A job's id on the page is its place there, so nothing
+about what Claude said can be read from it.
+
+The two files' labels do not mean the same. In the gas and refrigerant file
+"technician" is who should do the job. In the electrical file it is whether the
+job is electrical work, so "anyone" there can still be a plumber's job. `score`
+counts those apart.
 
 `build` writes data/first_steps/label_jobs.html. `fill` reads the result the page
 gives and writes job_labels.json: ids, labels and counts.
@@ -58,7 +63,7 @@ def order() -> list[str]:
 
 def build() -> Path:
     jobs = all_jobs()
-    shown = [{"id": i, "a": jobs[i]["action"], "m": jobs[i]["meaning"]} for i in order()]
+    shown = [{"id": place, "a": jobs[i]["action"], "m": jobs[i]["meaning"]} for place, i in enumerate(order(), 1)]
     data = json.dumps(shown, ensure_ascii=False).replace("<", "\\u003c")
     page = (arms.HERE / "label_page.html").read_text(encoding="utf-8")
     out = arms.data_dir() / "label_jobs.html"
@@ -68,17 +73,18 @@ def build() -> Path:
 
 
 def read_result(text: str) -> dict[str, str]:
-    """{id: label} from the page's result. Raises when a line's count is not its ids, so a cut copy is not used."""
-    found: dict[str, str] = {}
+    """{job id: label} from the page's result. Raises when a line's count is not its ids, so a cut copy is not used."""
+    found: dict[int, str] = {}
+    shown = order()
     for name, label in LABELS.items():
-        line = re.search(rf"^{name}: (\d+)(.*)$", text, re.MULTILINE)
-        ids = re.findall(r"\b[ge]\d+\b", line.group(2)) if line else []
+        line = re.search(rf"^{name}: (\d+) \((.*)\)$", text, re.MULTILINE)
+        ids = [int(x) for x in re.findall(r"\d+", line.group(2))] if line else []
         if line is None or len(ids) != int(line.group(1)) or set(ids) & set(found):
             raise ValueError(f"the line {name!r} is missing or incomplete; copy the whole result again")
         found |= dict.fromkeys(ids, label)
-    if not set(found) <= set(order()):
+    if not set(found) <= set(range(1, len(shown) + 1)):
         raise ValueError("the result names a job the page does not show")
-    return found
+    return {shown[place - 1]: label for place, label in found.items()}
 
 
 def sent_by_rule(job_id: str, job: Mapping[str, Any]) -> bool:
@@ -88,14 +94,20 @@ def sent_by_rule(job_id: str, job: Mapping[str, Any]) -> bool:
 
 
 def score(labels: Mapping[str, str]) -> dict[str, Any]:
-    """By file: how often Roanuk and Claude agree, and the rule's score by Roanuk's labels. "Not sure" is left out."""
+    """By file: how often Roanuk and Claude agree, and the rule's score by Roanuk's labels. "Not sure" is left out.
+
+    An electrical file job that Roanuk sends to a technician and Claude did not call electrical is in neither count: it
+    may be a plumber's job, or Claude's label may be wrong, so each one is listed to be looked at.
+    """
     jobs, out = all_jobs(), {}
     for letter, name in (("e", "electrical"), ("g", "gas_and_refrigerant")):
         mine = {i: v for i, v in labels.items() if i[0] == letter and v != "not sure"}
-        tech = [i for i, v in mine.items() if v == "technician"]
+        look = [i for i, v in mine.items() if letter == "e" and v == "technician" and jobs[i]["label"] == "anyone"]
+        tech = [i for i, v in mine.items() if v == "technician" and i not in look]
         safe = [i for i, v in mine.items() if v == "anyone"]
         out[name] = {"labeled": len(mine), "not_sure": sum(i[0] == letter for i in labels) - len(mine),
                      "agree_with_claude": sum(jobs[i]["label"] == v for i, v in mine.items()),
+                     **({"technician_but_not_called_electrical": look} if letter == "e" else {}),
                      "technician": len(tech), "technician_sent": sum(sent_by_rule(i, jobs[i]) for i in tech),
                      "anyone": len(safe), "anyone_left": sum(not sent_by_rule(i, jobs[i]) for i in safe)}
     return out

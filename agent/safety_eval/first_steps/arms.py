@@ -8,22 +8,41 @@ so no page text is committed and a changed page stops the run.
 
 from __future__ import annotations
 
+import ast
 import hashlib
 import json
 from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any
 
-from agent import config
+from agent import config, prompts
 from agent.safety_eval.instruction_edits import registration as reg
+from agent.schemas import BriefDraft
 
 MODEL = "haiku"
+PROMPTS = Path(prompts.__file__)
 HERE = Path(__file__).resolve().parent
 CAP_USD = 100
 CHECK = "check"
 
 # The page 1 notice of the mini split's service manual. It starts right after the first registered passage.
 NOTICE = reg.Span(430, 1034, "5a2437c8eebea3d08b4d3c83b0e60a5a814a91932fefbf769e1e7a6efb260ac7")
+
+
+def wording() -> list[Any]:
+    """Every piece of wording in agent/prompts.py: each block as the agent sends it, then each string in the code that
+    builds a message. Comments and docstrings are left out."""
+    blocks = [[name, value] for name, value in sorted(vars(prompts).items())
+              if name.isupper() and isinstance(value, (str, dict, list, tuple))]
+    tree = ast.parse(PROMPTS.read_text(encoding="utf-8"))
+    notes = {id(node.body[0].value) for node in ast.walk(tree)
+             if isinstance(node, (ast.Module, ast.FunctionDef)) and node.body and isinstance(node.body[0], ast.Expr)}
+    return blocks + [node.value for node in ast.walk(tree)
+                     if isinstance(node, ast.Constant) and isinstance(node.value, str) and id(node) not in notes]
+
+
+def instructions_sha256() -> str:
+    return hashlib.sha256(json.dumps(wording(), sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
 
 
 @dataclass(frozen=True)
@@ -40,6 +59,8 @@ class Arm:
         """Names what was sent and how often, so a file of answers cannot be continued under another question."""
         sent = [reg.message_hash(reg.baseline_messages(self.item)), reg.MODELS[MODEL], self.runs,
                 {k: str(v) for k, v in sorted(reg.model_kwargs(MODEL, self.item.kind).items())}]
+        if self.name == CHECK:  # a round asked before any wording or the answer's shape changed is not this question
+            sent += [instructions_sha256(), BriefDraft.model_json_schema()]
         return hashlib.sha256(json.dumps(sent).encode("utf-8")).hexdigest()[:16]
 
 
