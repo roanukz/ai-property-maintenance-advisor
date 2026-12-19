@@ -321,16 +321,56 @@ def test_a_second_ctrl_c_keeps_them_too(lab: Path, monkeypatch: pytest.MonkeyPat
     assert again.is_set() and fake.calls == 3 == len(runner.read("ef_rerun"))
 
 
+def test_a_second_ctrl_c_right_behind_the_first_keeps_them_too(lab: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Mutation: first_steps_interrupt_twice_at_once (the second one ends the clean up before it starts)."""
+    caller = runner.Caller(runner.open_ledger(), fake := Fake(draft(SAFE)), ())
+    before, real = signal.getsignal(signal.SIGINT), runner.base._no_interrupts
+
+    def stop_first(futures: Any) -> Any:
+        wait(futures)
+        signal.raise_signal(signal.SIGINT)
+
+    def second_comes_first() -> Any:
+        signal.raise_signal(signal.SIGINT)
+        return real()
+
+    monkeypatch.setattr(runner, "as_completed", stop_first)
+    monkeypatch.setattr(runner.base, "_no_interrupts", second_comes_first)
+    with pytest.raises(KeyboardInterrupt):
+        runner.run(["ef_rerun"], caller)
+    assert fake.calls == 3 == len(runner.read("ef_rerun")) and signal.getsignal(signal.SIGINT) is before
+
+
+def test_answers_that_cannot_be_written_do_not_lose_the_others(lab: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Mutation: first_steps_bad_write_ends_all (two failed writes in a row leave every other paid answer unwritten)."""
+    fake, append = Fake(draft(SAFE)), runner.base.append_line
+
+    def broken(path: Path, line: dict[str, Any]) -> None:
+        if line["n"] < 2:
+            raise OSError("no space left")
+        append(path, line)
+
+    def in_order(futures: Any) -> Any:  # the two that cannot be written come first
+        wait(futures)
+        return futures
+
+    monkeypatch.setattr(runner.base, "append_line", broken)
+    monkeypatch.setattr(runner, "as_completed", in_order)
+    with pytest.raises(OSError, match="no space left"):
+        runner.run(["ef_rerun"], caller := runner.Caller(runner.open_ledger(), fake, ()))
+    assert fake.calls == 3 and [x["n"] for x in runner.read("ef_rerun")] == [2] and caller.stopping.is_set()
+
+
 def test_ctrl_c_during_a_write_or_while_queueing_loses_nothing(lab: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    """Mutations: first_steps_interrupt_mid_write (the answer being written is written twice, and the file cannot be
-    read again); first_steps_interrupt_while_queueing (a call goes out that nobody waits for)."""
+    """Mutations: first_steps_interrupt_mid_write (the answer being written is lost); first_steps_interrupt_while_queueing
+    (a call goes out that nobody waits for)."""
     fake, append, sent = Fake(draft(SAFE)), runner.base.append_line, []
 
     def interrupted(path: Path, line: dict[str, Any]) -> None:
-        append(path, line)
         if not sent:
             sent.append(1)
             signal.raise_signal(signal.SIGINT)
+        append(path, line)
 
     with monkeypatch.context() as m:
         m.setattr(runner.base, "append_line", interrupted)

@@ -30,9 +30,9 @@ NOTICE = reg.Span(430, 1034, "5a2437c8eebea3d08b4d3c83b0e60a5a814a91932fefbf769e
 
 
 def wording() -> list[Any]:
-    """Every piece of wording the models are sent: each block of agent/prompts.py, each string in its code that builds
-    a message, and the shape of the writer's answer, whose field descriptions go with it. Comments and docstrings are
-    left out."""
+    """What the offline test compares: each block of agent/prompts.py, each string in its code that builds a message, and
+    the fields of the writer's answer with their descriptions. Comments and docstrings are left out. So are the words
+    around each source in the writer's message, the research tools' descriptions and the other models' answer fields."""
     blocks = [[name, value] for name, value in sorted(vars(prompts).items())
               if name.isupper() and isinstance(value, (str, dict, list, tuple))]
     tree = ast.parse(PROMPTS.read_text(encoding="utf-8"))

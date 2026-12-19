@@ -11,7 +11,9 @@ from __future__ import annotations
 import contextlib
 import fcntl
 import os
+import signal
 import sys
+import threading
 from collections.abc import Callable, Iterator, MutableMapping, Sequence
 from concurrent.futures import Future, ThreadPoolExecutor, as_completed
 from pathlib import Path
@@ -101,10 +103,29 @@ def plan_lines(names: Sequence[str]) -> list[str]:
             "ledger"]
 
 
+@contextlib.contextmanager
+def _first_interrupt_only() -> Iterator[None]:
+    """The first Ctrl-C ends the run. Later ones are ignored until it has written what was paid for."""
+    if threading.current_thread() is not threading.main_thread():
+        yield
+        return
+
+    def stop(*_: Any) -> None:
+        signal.signal(signal.SIGINT, signal.SIG_IGN)
+        raise KeyboardInterrupt
+
+    before = signal.signal(signal.SIGINT, stop)
+    try:
+        yield
+    finally:
+        signal.signal(signal.SIGINT, before)
+
+
 def run(names: Sequence[str], caller: Caller, *, workers: int = WORKERS) -> dict[str, Path]:
     """Ask for every answer not yet recorded, and say which file holds each arm's.
 
-    Every paid answer is written before an error or Ctrl-C ends the run.
+    Every paid answer is written before an error or Ctrl-C ends the run. One that cannot be written is lost, and the
+    run stops asking and writes the others.
     """
     names = list(dict.fromkeys(names))  # an arm named twice is asked once
     paths = {name: path_of(name) for name in names}
@@ -121,30 +142,35 @@ def run(names: Sequence[str], caller: Caller, *, workers: int = WORKERS) -> dict
         """Record one finished call. A Ctrl-C waits until it is on disk, so it is never lost and never written twice."""
         nonlocal failure
         with base._late_interrupts():
+            job = unwritten.pop(future)
             try:
                 line = future.result()
             except Exception as exc:
                 failure = failure or exc
-                line = None
+                return
             if line is not None:
-                base.append_line(paths[unwritten[future].arm], line)
-            del unwritten[future]
+                try:
+                    base.append_line(paths[job.arm], line)
+                except Exception as exc:  # a full disk, say: ask for no more, and still try to keep the rest
+                    failure = failure or exc
+                    caller.stopping.set()
 
-    try:
-        with base._late_interrupts():  # queue every job first, so no call goes out that nobody waits for
-            for job in todo:
-                unwritten[pool.submit(caller.ask, job)] = job
-        for future in as_completed(list(unwritten)):
-            write(future)
-    except BaseException:
-        with base._no_interrupts():  # a second Ctrl-C does not drop the calls in flight
-            caller.stopping.set()
-            print("stopping: waiting up to 2 minutes for the calls in flight", flush=True)
-            for future in list(unwritten):  # already paid for, or about to say that nothing was asked
+    with _first_interrupt_only():
+        try:
+            with base._late_interrupts():  # queue every job first, so no call goes out that nobody waits for
+                for job in todo:
+                    unwritten[pool.submit(caller.ask, job)] = job
+            for future in as_completed(list(unwritten)):
                 write(future)
-        raise
-    finally:
-        pool.shutdown(wait=True)
+        except BaseException:
+            with base._no_interrupts():
+                caller.stopping.set()
+                print("stopping: waiting up to 2 minutes for the calls in flight", flush=True)
+                for future in list(unwritten):  # already paid for, or about to say that nothing was asked
+                    write(future)
+            raise
+        finally:
+            pool.shutdown(wait=True, cancel_futures=True)
     if failure is not None:
         raise failure
     return paths

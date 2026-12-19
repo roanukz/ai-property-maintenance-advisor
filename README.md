@@ -90,7 +90,7 @@ v1 answered each question from scratch: every brief paid for seven or eight
 live searches, even for a model it had researched the week before, and it knew
 nothing about the property. v2 rebuilds it in Python as a LangGraph agent that
 remembers. Its source is in `agent/`. In cheap mode, the lower cost model
-setting every live number below was measured on, each Claude step calls Claude
+setting every live brief below was measured on, each Claude step calls Claude
 Haiku 5.5. It moved from Claude Haiku 4.5, which the code stops using on 15
 October 2026.
 
@@ -206,7 +206,7 @@ the share of its flags that were real safety steps.
 
 | Criterion | Result | How it was measured | Build |
 | --- | --- | --- | --- |
-| The offline suite passes with no key and no network | Pass | 4,026 tests, run with the network blocked on the build machine on 18 December 2026: all 4,026 pass, in normal mode and in gate mode at phases 5, 6 and 7 (`ADVISOR_GATE`; a gate run fails if any test its phase requires is missing or skipped, and phase 7 adds all 22 of the MCP server's test functions and the 1 test that checks phase 7's list, for 393 required node ids). A fresh clone runs fewer: the v1 comparison below needs v1's private source, and the tests that replay v2's live recordings need the build machine's untracked `data/` folder. 14 of v1's 17 guardrail behaviors are ported; the other 3 tested parsing a JSON block that structured output removed and are marked obsolete. | The code of `c14b252cb59b57b8` |
+| The offline suite passes with no key and no network | Pass | 4,030 tests, run with the network blocked on the build machine on 18 December 2026: all 4,030 pass, in normal mode and in gate mode at phases 5, 6 and 7 (`ADVISOR_GATE`; a gate run fails if any test its phase requires is missing or skipped, and phase 7 adds all 22 of the MCP server's test functions and the 1 test that checks phase 7's list, for 393 required node ids). A fresh clone runs fewer: the v1 comparison below needs v1's private source, and the tests that replay v2's live recordings need the build machine's untracked `data/` folder. 14 of v1's 17 guardrail behaviors are ported; the other 3 tested parsing a JSON block that structured output removed and are marked obsolete. | The code of `c14b252cb59b57b8` |
 | v1's and v2's validators agree | Pass | 180 payloads through v1's own TypeScript validator and v2's Python port; every accept and reject decision matches. Last run against v1's private source on 14 October 2026. | The code of `d24ed7c475dcd813` |
 | The five v1 cases give v1's outcome | Pass, replay | One confirmed candidate for a panel code, several for a vague symptom, no invented codes, NO RELIABLE ANSWER for an invented model, a halt on a blurry plate. | The code of `d24ed7c475dcd813` |
 | A refusal never carries candidates | Pass | Unit and property tests. | The code of `d24ed7c475dcd813` |
@@ -264,7 +264,7 @@ the backup never ran live; it is shown working only by the offline tests.
 
 Every test is paired with a planted bug in `agent/tests/mutations.toml` that it
 must catch. A full run on 18 December 2026, on the code of build
-`c14b252cb59b57b8`, caught all 1,852. Those planted bugs test the code, and do not show whether
+`c14b252cb59b57b8`, caught all 1,854. Those planted bugs test the code, and do not show whether
 a change to the instructions makes answers worse. What was decided, what it cost, and what went wrong on the way is
 in `DECISION-LOG.md`.
 

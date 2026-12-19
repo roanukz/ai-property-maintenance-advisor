@@ -295,7 +295,7 @@
               models and may favor Claude in the comparison. The check against a
               person's labels has now been run, but the person is me, one
               labeler and not a technician, and 26 safety steps is a small
-              sample. On 18 December 2026, all 4,026 offline tests passed on
+              sample. On 18 December 2026, all 4,030 offline tests passed on
               the code of build c14b252cb59b57b8, with the network blocked, no
               key and no cost (<a href="#method">Appendix A</a>).
             </li>
@@ -785,7 +785,9 @@
             credits, a total that counts every live run on every build, the
             safety step work of 29 and 30 September, the Claude comparison of
             15 October (<a href="#safety">Part 9</a>) and the two MCP briefs of
-            16 October (<a href="#mcp">Part 7</a>) included. On
+            16 October (<a href="#mcp">Part 7</a>) included. It leaves out two later tests with their own ledgers, the
+            instruction edit test of 17 December ($25.35) and the first steps
+            work of 18 December ($2.40). On
             credits, a first pass uses at
             most 8 (5 searches and 3 fetches) and the one smaller retry up to 2
             more, so a brief uses at most 10, and 1,000 free credits cover about
@@ -1407,13 +1409,13 @@
             <li>A refusal or a budget stop clears candidates, steps, upgrade options and maintenance items; tier labels can be lowered by code, never raised; an observed code still narrows the answer. Since 17 December 2026, code also lowers who may do a repair from anyone to a technician when the action reads as electrical work, and never raises it; it matches words, so it can miss some. Since 18 December 2026, code also takes out a step to try first that asks the reader for electrical work, and the brief says that a step was held back for a technician. In 600 answers to one air conditioner question, 41 drafts had such a step by a blind reading and no finished brief did, and 10 other briefs lost a harmless step; on made up steps the rule let 7 of 60 electrical ones through and held back 12 of 60 harmless ones. Those answers used passages picked by hand from one manual and no search, so they do not say how often the tool does this in use, and no full live brief has run with either check yet.</li>
             <li>A stored fact needs a word for word evidence sentence from its page; a fact that fails is dropped, not downgraded.</li>
             <li>The MCP server keeps them too: the same recorded case through the command line and through its tools writes the same run record, and in offline tests against fake paid services a live call refuses every missing, wrong, reused, foreign or changed confirmation, with nothing sent and no ledger row (<a href="#mcp">Part 7</a>).</li>
-            <li>On 18 December 2026, on the code of build c14b252cb59b57b8, all 4,026 offline tests passed with the network blocked. A full run the same day caught all 1,852 planted bugs. A planted bug is a deliberate small break in the code, used to check that the tests notice it; it does not show whether a change to the instructions makes answers worse.</li>
+            <li>On 18 December 2026, on the code of build c14b252cb59b57b8, all 4,030 offline tests passed with the network blocked. A full run the same day caught all 1,854 planted bugs. A planted bug is a deliberate small break in the code, used to check that the tests notice it; it does not show whether a change to the instructions makes answers worse.</li>
           </ul>
 
           <h3>Criteria, bars and results</h3>
-          <div class="table-scroll" tabindex="0" role="region" aria-label="Offline results are replay, except the person's label check, scored from recorded answers on 15 October 2026; live results are from the runs of 13 and 14 October 2026 on build d24ed7c475dcd813, except the product recall check (build ad11e6e15a55d30a), the Claude comparison (15 October 2026, build 179b4295c98a3143) and the whole build spend, which counts every live run on every build">
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Offline results are replay, except the person's label check, scored from recorded answers on 15 October 2026; live results are from the runs of 13 and 14 October 2026 on build d24ed7c475dcd813, except the product recall check (build ad11e6e15a55d30a), the Claude comparison (15 October 2026, build 179b4295c98a3143) and the whole build spend, which counts every live run on every build except two tests with their own ledgers">
             <table>
-              <caption>Offline results are replay, except the person's label check, scored from recorded answers on 15 October 2026; live results are from the runs of 13 and 14 October 2026 on build d24ed7c475dcd813, except the product recall check (build ad11e6e15a55d30a), the Claude comparison (15 October 2026, build 179b4295c98a3143) and the whole build spend, which counts every live run on every build</caption>
+              <caption>Offline results are replay, except the person's label check, scored from recorded answers on 15 October 2026; live results are from the runs of 13 and 14 October 2026 on build d24ed7c475dcd813, except the product recall check (build ad11e6e15a55d30a), the Claude comparison (15 October 2026, build 179b4295c98a3143) and the whole build spend, which counts every live run on every build except two tests with their own ledgers</caption>
               <thead>
                 <tr><th>Criterion</th><th>Bar</th><th>Result</th><th>How measured</th></tr>
               </thead>
@@ -1972,7 +1974,7 @@
             <li>The build ran in phases. Replay phases came first, at no cost; live phases ran only after a typed "proceed", with the planned calls and spend printed first.</li>
             <li>The ledger reserves each call before it is made, against a $5 cap for the whole build.</li>
             <li>Every library name was checked against the current release before use.</li>
-            <li>Planted bugs test the tests: a full run on 18 December 2026, on the code of build c14b252cb59b57b8, caught all 1,852.</li>
+            <li>Planted bugs test the tests: a full run on 18 December 2026, on the code of build c14b252cb59b57b8, caught all 1,854.</li>
             <li>Every run record carries a fingerprint of the code that produced it, so each live v2 result on this page traces to its build: the live evaluation and the demo to build d24ed7c475dcd813, the product recall check to build ad11e6e15a55d30a, Haiku 4.5's comparison figures to builds da738a1559ced359 and 9a64835e86a5a6c8, the labeled set scores to Jev calls on 30 September under the locked settings and model jev-1.13.0, the Claude comparison to build 179b4295c98a3143, the live MCP brief run by a test program to build 17427277685ed433, and the live Claude Desktop brief to build 841df66ad9669ef8. The 600 air conditioner answers of 18 December 2026 are single calls to the writing model and not full runs, so they carry a fingerprint of the question asked (4f7fe6467e0b0faa) and no build; the code checks run on them are those of build c14b252cb59b57b8. The whole build spend is the one total that also counts runs on other builds.</li>
             <li>The MCP server was built and tested offline first, in replay and against fake versions of the paid services. Its first real connection ran in replay, at no cost. Only then did one live brief run, which I approved in advance at about $0.01. No person was in that run: a test program played the owner, answering "proceed" to each of its two preflights only because each was within limits set beforehand (a typical cost of at most $0.02 and a worst case of at most the $0.15 cap), and confirming the unit the plate shows. Later the same day, Claude Code called the tools in a free replay session. Last, one live brief ran in Claude Desktop, which I approved in advance and confirmed myself, typing "proceed" after reading its preflight; it ended with no reliable answer.</li>
             <li>The safety check was scored on a labeled set built before any scoring, with its settings locked and its choice rule written before the held out half was scored once.</li>

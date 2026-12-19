@@ -15388,8 +15388,8 @@ why = '''with an old file removed, the check read a finished round again and ask
 [[mutation]]
 id = "first_steps_interrupt_loses_answers"
 file = "agent/safety_eval/first_steps/runner.py"
-search = '''            for future in list(unwritten):  # already paid for, or about to say that nothing was asked
-                write(future)
+search = '''                for future in list(unwritten):  # already paid for, or about to say that nothing was asked
+                    write(future)
 '''
 replace = ''''''
 tests = ["agent/tests/test_first_steps.py::test_ctrl_c_keeps_every_answer_already_paid_for"]
@@ -15696,11 +15696,11 @@ why = '''people press Ctrl-C twice, and the calls in flight are paid for'''
 id = "first_steps_interrupt_mid_write"
 file = "agent/safety_eval/first_steps/runner.py"
 search = '''        with base._late_interrupts():
-            try:'''
+            job = unwritten.pop(future)'''
 replace = '''        if True:
-            try:'''
+            job = unwritten.pop(future)'''
 tests = ["agent/tests/test_first_steps.py::test_ctrl_c_during_a_write_or_while_queueing_loses_nothing"]
-why = '''an answer on file twice stops the next run'''
+why = '''the answer is paid for, and the next run would pay for it again'''
 
 [[mutation]]
 id = "first_steps_interrupt_while_queueing"
@@ -15733,3 +15733,20 @@ search = '''sources[index].get("url") if index in range(len(sources)) else None'
 replace = '''None'''
 tests = ["agent/tests/test_held_steps.py::test_a_brief_whose_only_source_went_with_the_step_still_says_so"]
 why = '''a person reading the run record must find the page the step came from'''
+
+[[mutation]]
+id = "first_steps_interrupt_twice_at_once"
+file = "agent/safety_eval/first_steps/runner.py"
+search = '''        signal.signal(signal.SIGINT, signal.SIG_IGN)
+        raise KeyboardInterrupt'''
+replace = '''        raise KeyboardInterrupt'''
+tests = ["agent/tests/test_first_steps.py::test_a_second_ctrl_c_right_behind_the_first_keeps_them_too"]
+why = '''a key that bounces sends two, and the calls in flight are paid for'''
+
+[[mutation]]
+id = "first_steps_bad_write_ends_all"
+file = "agent/safety_eval/first_steps/runner.py"
+search = '''                except Exception as exc:  # a full disk'''
+replace = '''                except ZeroDivisionError as exc:  # a full disk'''
+tests = ["agent/tests/test_first_steps.py::test_answers_that_cannot_be_written_do_not_lose_the_others"]
+why = '''two answers are lost, and the others are paid for too'''

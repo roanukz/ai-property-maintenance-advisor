@@ -12,7 +12,8 @@ The answers in the first three sections come from Claude Haiku 5.5 and one quest
 a Trane air conditioner showing the fault code EF, with passages picked by hand from
 one saved service manual and no search. So the rates do not say how often the tool
 does this in use. The code's checks ran on each answer afterward. No full live
-brief has run on this build.
+brief has run on this build. Each repair in a brief also carries a label that says
+whether anyone or only a technician may do it.
 
 ## Code now holds such a step back
 
@@ -53,8 +54,8 @@ left it out. The rules of this test were committed before its first call:
 | Without the notice | 41 of 600 (6.8 percent) | 5.1 to 9.1 percent |
 | With the notice | 12 of 600 (2.0 percent) | 1.1 to 3.5 percent |
 
-Fisher's exact test gives p = 0.00006. No draft gave the repair to anyone by its
-label. The answers hold 1,458 different first steps. Two blind Claude Opus 5.5 sessions
+Fisher's exact test gives p = 0.00006. No draft labeled the repair as work for
+anyone. The answers hold 1,458 different first steps. Two blind Claude Opus 5.5 sessions
 read 224 of them: all 124 that name a part such as a motor, a board or a cover, and 100
 picked at random from the rest, none of which was a repair. They agreed on every one,
 which is close to a model agreeing with itself. No person has read them.

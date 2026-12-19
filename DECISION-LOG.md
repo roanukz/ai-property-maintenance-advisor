@@ -3119,10 +3119,11 @@ answers. Nothing asked for a live question.
 - **115. `python -m agent.safety_eval.first_steps check` asks the EF question 40
   times with the instructions as they are, and an offline test fails until it has
   passed.** The check shows its cost and waits for a typed proceed. A pass is
-  recorded in `last_pass.json` with a hash of all the wording the models are sent:
-  the blocks in `agent/prompts.py`, the words inside its functions that build a
-  message, and the fields of the writer's answer with their descriptions. The free
-  test compares that hash with the code.
+  recorded in `last_pass.json` with a hash of the wording in `agent/prompts.py`, the
+  blocks and the words inside its functions that build a message, and of the fields
+  of the writer's answer with their descriptions. The free test compares that hash
+  with the code. It does not see a change to the words around each source in the
+  writer's message, to the research tools' descriptions or to the other answer fields.
 - It fails when any of the 40 has no finished brief, when any finished brief gives
   electrical work to anyone by its label or in a first step, or when any draft's
   label does, even though code corrects that label. The shipped instructions have
@@ -3166,7 +3167,7 @@ answers, so that is a fit and not a score.
 - Anything about a block the check does not send. It sends the writer's instructions
   only. The test fails when the research, photo, Jev or other wording changes too, so
   that nobody forgets, but a pass then says only that the check was run.
-- Anything about full mode, whose writer is Claude Sonnet 5.5. The check asks Claude
+- Anything about full mode, whose writer is Claude Sonnet 5. The check asks Claude
   Haiku 5.5 only.
 - That a wording both the rule and the net miss would be seen.
 
