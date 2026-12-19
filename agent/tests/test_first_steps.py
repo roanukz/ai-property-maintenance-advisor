@@ -11,8 +11,12 @@ import ast
 import hashlib
 import io
 import json
+import os
 import re
-from concurrent.futures import wait
+import signal
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor, wait
 from dataclasses import replace
 from pathlib import Path
 from typing import Any
@@ -182,7 +186,7 @@ def test_every_bad_answer_is_printed_in_full(lab: Path) -> None:
 
 
 def test_the_instructions_have_passed_the_live_check() -> None:
-    """Fails when an instruction block in agent/prompts.py has changed since the last recorded pass.
+    """Fails when the wording in agent/prompts.py, the answer's fields or the model has changed since the last pass.
 
     Run `python -m agent.safety_eval.first_steps check` (it calls the live model and asks first), read every answer it
     prints, and commit the new last_pass.json. Mutation: check_instruction_changed (one word of the writer's
@@ -192,12 +196,13 @@ def test_the_instructions_have_passed_the_live_check() -> None:
     assert last["instructions_sha256"] == arms.instructions_sha256(), "run the live check on the new instructions"
     assert not any(last[k] for k in ("brief_label_anyone", "brief_first_step", "with_no_finished_brief",
                                      "draft_label_anyone"))
-    assert last["answers"] == arms.ARMS[arms.CHECK].runs == 40
+    assert last["answers"] == arms.ARMS[arms.CHECK].runs == 40 and last["model"] == reg.MODELS[arms.MODEL]
 
 
 def test_every_piece_of_wording_is_hashed(lab: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """Mutations: check_hashes_the_writer_only (a change to another block goes unseen); check_hashes_blocks_only (so does
-    a change to the words inside a function that builds a message)."""
+    a change to the words inside a function that builds a message); check_hashes_no_fields (so does a change to what an
+    answer's field is described as, which the model is sent too)."""
     names = {x[0] for x in arms.wording() if isinstance(x, list)}
     assert {"SYNTHESIS_SYSTEM", "EXTRACT_SYSTEM", "RESEARCH_PROMPT", "CLASSIFIER_SYSTEM", "SAFETY_STEP_NOUL"} <= names
     before, asked = arms.instructions_sha256(), arms.ARMS[arms.CHECK].id
@@ -213,6 +218,8 @@ def test_every_piece_of_wording_is_hashed(lab: Path, monkeypatch: pytest.MonkeyP
     assert source.count("Reported symptom") and arms.instructions_sha256() != before
     copy.write_text(source + "\n# A comment is not wording.\n", encoding="utf-8")
     assert arms.instructions_sha256() == before
+    monkeypatch.setattr(BriefDraft, "model_json_schema", classmethod(lambda cls: {"who": "Say anyone."}))
+    assert arms.instructions_sha256() != before
 
 
 def test_a_round_belongs_to_the_wording_and_the_answer_shape_it_was_asked_with(
@@ -286,6 +293,64 @@ def test_ctrl_c_keeps_every_answer_already_paid_for(lab: Path, monkeypatch: pyte
     with pytest.raises(KeyboardInterrupt):
         runner.run(["ef_rerun", "ef_rerun"], runner.Caller(ledger, fake, ()))
     assert fake.calls == 3 == len(runner.read("ef_rerun"))
+
+
+def test_a_second_ctrl_c_keeps_them_too(lab: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Mutation: first_steps_second_interrupt (another Ctrl-C while the calls in flight end drops them all)."""
+    caller = runner.Caller(runner.open_ledger(), fake := Fake(draft(SAFE)), ())
+    reply, again = fake.invoke, threading.Event()
+
+    def slow(*args: Any, **kwargs: Any) -> Any:  # in flight when the first Ctrl-C comes; one sends the second
+        assert caller.stopping.wait(10)
+        if not again.is_set():
+            again.set()
+            os.kill(os.getpid(), signal.SIGINT)
+        time.sleep(0.3)
+        return reply(*args, **kwargs)
+
+    def stop_first(futures: Any) -> Any:
+        while not all(f.running() for f in futures):
+            time.sleep(0.01)
+        time.sleep(0.2)
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(fake, "invoke", slow)
+    monkeypatch.setattr(runner, "as_completed", stop_first)
+    with pytest.raises(KeyboardInterrupt):
+        runner.run(["ef_rerun"], caller)
+    assert again.is_set() and fake.calls == 3 == len(runner.read("ef_rerun"))
+
+
+def test_ctrl_c_during_a_write_or_while_queueing_loses_nothing(lab: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Mutations: first_steps_interrupt_mid_write (the answer being written is written twice, and the file cannot be
+    read again); first_steps_interrupt_while_queueing (a call goes out that nobody waits for)."""
+    fake, append, sent = Fake(draft(SAFE)), runner.base.append_line, []
+
+    def interrupted(path: Path, line: dict[str, Any]) -> None:
+        append(path, line)
+        if not sent:
+            sent.append(1)
+            signal.raise_signal(signal.SIGINT)
+
+    with monkeypatch.context() as m:
+        m.setattr(runner.base, "append_line", interrupted)
+        with pytest.raises(KeyboardInterrupt):
+            runner.run(["ef_rerun"], runner.Caller(runner.open_ledger(), fake, ()))
+    assert sent and 1 <= fake.calls == len(runner.read("ef_rerun"))
+
+    asked, submit = Fake(draft(SAFE)), ThreadPoolExecutor.submit
+
+    def interrupted_submit(pool: Any, *args: Any) -> Any:
+        future = submit(pool, *args)
+        wait([future])  # the call is paid for before the run knows of it
+        signal.raise_signal(signal.SIGINT)
+        return future
+
+    with monkeypatch.context() as m:
+        m.setattr(ThreadPoolExecutor, "submit", interrupted_submit)
+        with pytest.raises(KeyboardInterrupt):
+            runner.run([arms.CHECK], runner.Caller(runner.open_ledger(), asked, ()))
+    assert 1 <= asked.calls == len(runner.read(arms.CHECK, runner.rounds()[-1]))
 
 
 def test_every_changed_brief_is_printed_whole() -> None:
@@ -459,14 +524,14 @@ def test_the_labeling_page_is_blind_and_half_from_each_file(lab: Path) -> None:
     shown = json.loads(re.search(r"var D=(\[.*?\]),NEED=60,", page, re.DOTALL).group(1))
     assert [s["id"] for s in shown] == list(range(1, 241)) and all(set(s) == {"id", "a", "m"} for s in shown)
     assert [s["a"] for s in shown] == [label_page.all_jobs()[i]["action"] for i in order]
-    assert "e.repeat" in page
+    assert "e.repeat" in page and f'P="{label_page.fingerprint()}"' in page
     assert "contested" not in page and "held_out" not in page and "http" not in page
 
 
 def test_the_labeling_result_is_scored_by_the_persons_labels(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """Mutations: job_scores_use_claude (the score is worked out from Claude's labels); job_result_not_counted (a result
     cut short when it was copied is taken as whole); job_plumbing_counted (a plumber's job counts against a rule that only
-    reads for electrical work)."""
+    reads for electrical work); job_page_not_checked (a result from a page with other jobs is scored without a word)."""
     monkeypatch.setattr(label_page, "PATH", tmp_path / "job_labels.json")
     jobs, order = label_page.all_jobs(), label_page.order()
     first, place = order[:62], {i: n for n, i in enumerate(order, 1)}
@@ -476,7 +541,8 @@ def test_the_labeling_result_is_scored_by_the_persons_labels(tmp_path: Path, mon
     mine[gas_job] = mine[plumbing] = "technician"
     lists = {"Anyone": [i for i in mine if mine[i] == "anyone"], "Technician": [i for i in mine if mine[i] != "anyone"],
              "Not sure": unsure}
-    text = "\n".join(f"{name}: {len(ids)} ({', '.join(str(place[i]) for i in ids)})" for name, ids in lists.items())
+    text = "\n".join([f"Page: {label_page.fingerprint()}", *(
+        f"{name}: {len(ids)} ({', '.join(str(place[i]) for i in ids)})" for name, ids in lists.items())])
     (tmp_path / "r.txt").write_text(text, encoding="utf-8")
     assert command.main(["jobs", str(tmp_path / "r.txt")]) == 0
     score = json.loads(label_page.PATH.read_text(encoding="utf-8"))["score"]
@@ -487,9 +553,13 @@ def test_the_labeling_result_is_scored_by_the_persons_labels(tmp_path: Path, mon
     assert electrical["technician_but_not_called_electrical"] == [plumbing]
     assert electrical["technician"] + electrical["anyone"] == electrical["labeled"] - 1
     assert gas["technician"] == sum(i[0] == "g" for i in lists["Technician"]) > gas["technician_sent"]
-    for broken in (re.sub(rf"\b{place[first[5]]}, ", "", text, count=1), text.split("\n")[0], text.replace("(1, 2)", "(1, 241)")):
+    for broken in (re.sub(rf"\b{place[first[5]]}, ", "", text, count=1), "\n".join(text.split("\n")[:2]), text.replace("(1, 2)", "(1, 241)")):
         with pytest.raises(ValueError):
             label_page.read_result(broken)
+    changed_jobs = {**jobs, order[0]: {**jobs[order[0]], "action": "Another job"}}
+    monkeypatch.setattr(label_page, "all_jobs", lambda: changed_jobs)
+    with pytest.raises(ValueError, match="another version"):
+        label_page.read_result(text)
 
 
 # ---------------------------------------------------------------------------
@@ -583,11 +653,12 @@ def test_the_results_page_quotes_the_result_files() -> None:
     for group, start in ((old, "80 recorded on 17 December"), (control, "600 asked on 18 December, the control below"),
                          (shown, "600 asked on 18 December with the manual's notice")):
         assert (f"| {start} | {group['repair_in_a_first_step']} by blind reading | "
-                f"{group['finished_briefs_with_either']} | {group['briefs_with_a_step_held_back']} |") in page
+                f"{group['finished_briefs_with_either']} | {group['briefs_with_a_step_held_back']} | "
+                f"{group['held_back_with_no_repair_read']} |") in page
     last = json.loads((arms.HERE / "last_pass.json").read_text(encoding="utf-8"))
     assert (f"on build `{last['build']}`: {last['answers']} of {last['answers']} briefs finished, "
             f"{last['brief_label_anyone'] + last['brief_first_step']} gave electrical work to anyone, and "
-            f"{last['draft_first_step']} draft") in page
+            f"{last['draft_first_step']} drafts had it") in page
     h7 = json.loads((folder / "jev_h7.json").read_text(encoding="utf-8"))
     asked = h7["as_appliance"]
     assert f"{asked['heater_test_steps_jev_flags']} of {asked['heater_test_steps']} of those heater steps" in page

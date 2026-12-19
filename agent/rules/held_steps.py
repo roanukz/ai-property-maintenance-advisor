@@ -5,7 +5,7 @@ safely do, and until this rule nothing but that instruction held it: the safety
 layers (`agent/rules/safety.py`) add a flag and never drop a step, and
 `who.cap_who` reads only the candidates. In 80 recorded briefs for one mini
 split, 13 told the reader to put the fan motor back or reconnect it to the
-circuit board, under a table that gave the same job to a technician.
+circuit board, 11 of them above a table that gave the same job to a technician.
 
 `hold_back` takes a step out of the brief when `who.is_electrical_work` sees
 electrical work in the step and its detail, read as one text: the repair is
@@ -23,7 +23,8 @@ disconnect or the parts it protects the reader from, which are words the rule
 reads as electrical work, so `only_shuts_off_power` looks past them: the step
 line must shut off the power, and what is left without the switch it names and
 its reasons ("the check involves the motor wiring", "the board will be tested")
-must not ask for electrical work. DECISION-LOG.md has how often it still gets one wrong.
+must not ask for electrical work. DECISION-LOG.md has how often it still gets
+one wrong.
 
 It reads words, as `who.py` does, and shares its limits: it misses work worded
 another way, it can hold back a step that only mentions a part (so the brief says
@@ -97,7 +98,8 @@ _WARNING = re.compile(
 # check involves the wiring", "which can be live"), a look that the power is off ("make sure the unit is off"), a loose
 # connection named as a cause, and a check or a repair named as a thing.
 _REASON = re.compile(
-    rf"\b(?:without|before|prior\s+to|because|since|protects?|prevents?|so\s+(?:nobody|no\s+one)|no\s+need\s+to)\b{_REST}"
+    rf"\b(?:without|before|prior\s+to|because|since|protects?|prevents?|so\s+(?:nobody|no\s+one)|no\s+need\s+to)\b"
+    rf"{_REST}"
     rf"|\buntil\b{_REST}?\b(?:is|are|has|have|gets?|can|comes?)\b{_REST}"
     r"|\b(?:for|so|lets?|letting|allows?|gives?|until)\s+(?:that\s+)?(?:\w+\s+){0,4}?capacitors?\s+(?:\w+\s+){0,3}?"
     r"(?:discharg|drain|bleed|los|empt)\w*"
@@ -122,7 +124,8 @@ _NOT_THE_READER = re.compile(
     r"|\b(?:a|an|the|this|that)\s+(?:\w+\s+){0,2}?(?:test|check|repair|fix)\b", re.IGNORECASE)
 # The last part leaves out "tests" and "connects": no instruction to a reader ends that way.
 _HANDS_ON = re.compile(
-    r"\b(?:re-?\s?)?(?:" + "|".join(config.HANDS_ON_STEMS) + r")\w*\b(?<![^s]s)|\b(?:" + "|".join(config.HANDS_ON_VERBS) + r")\b"
+    r"\b(?:re-?\s?)?(?:" + "|".join(config.HANDS_ON_STEMS) + r")\w*\b(?<![^s]s)"
+    r"|\b(?:" + "|".join(config.HANDS_ON_VERBS) + r")\b"
     r"|\bmake\s+sure\b|\blook\s+(?:at|for|in|inside|into|behind|over)\b|\breach(?:ing)?\s+(?:in|into|inside|behind)\b"
     r"|\btouch(?:ing)?\s+(?:the|two|both|a|one|each|it)\b|\btake\s+(?:\w+\s+){0,4}(?:off|out|apart)\b"
     r"|\buse\s+(?:a|an|your|the)\s+\w*meter\b|\bunplug\b"
@@ -176,13 +179,17 @@ def hold_back(brief: dict[str, Any]) -> list[dict[str, Any]]:
     """Take every electrical first step out of the brief (in place).
 
     Returns the held steps word for word, each with its hash, its place in the
-    writer's list and the source it cited, as the writer numbered it. The steps that stay keep their words and their order.
+    writer's list and the source it cited. `source_index` counts in the brief's
+    list as it stands here, before unused sources are dropped, so the page's
+    address is kept beside it. The steps that stay keep their words and order.
     """
+    sources = brief.get("sources") or []
     kept, held = [], []
     for place, step in enumerate(brief.get("try_first") or []):
         if is_held_back(step.get("step"), step.get("detail")):
             held.append({"place": place, "step": step.get("step"), "detail": step.get("detail"),
-                         "source_index": step.get("source_index"),
+                         "source_index": (index := step.get("source_index")),
+                         "source_url": sources[index].get("url") if index in range(len(sources)) else None,
                          "step_sha256": step_key(step.get("step"), step.get("detail"))})
         else:
             kept.append(step)

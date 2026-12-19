@@ -228,7 +228,7 @@ class SafetyCheck(BaseModel):
     status: str | None = None
     reason: str | None = None
     notice: str | None = Field(None, description="The notice line the brief shows when the automatic check failed")
-    held_back: str | None = Field(None, description="The line the brief shows when code held back first steps that are "
+    held_back: str | None = Field(None, description="The line the brief shows when code held back first steps that may be "
                                                     "electrical work; tell the reader")
 
 
@@ -1645,9 +1645,10 @@ def build_server(*, live: bool = False, cassette: str | None = None,
         otherwise the result has status "paused" with a thread_id, finished with resume_brief. In live mode every
         paid call first returns status "confirmation_required" with the preflight (planned calls and cost); show
         it, and only if the person types proceed, call again with confirm="proceed" and the confirmation_id.
-        The result lists every step to try first with its source, every safety flag, the documented candidates,
-        the warranty coverage line, the cost and the run id, with a link to the HTML brief. A no_reliable_answer
-        brief is a success state: the documentation found did not support an answer.
+        The result lists each step to try first with its source, a line when code held a step back for a
+        technician, every safety flag, the documented candidates, the warranty coverage line, the cost and the
+        run id, with a link to the HTML brief. A no_reliable_answer brief is a success state: the documentation
+        found did not support an answer.
         """
         req = BriefArgs(symptom=symptom, photo_path=photo_path, appliance_id=appliance_id,
                         identity=identity.model_dump() if identity is not None else None,

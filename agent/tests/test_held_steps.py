@@ -167,7 +167,7 @@ def test_held_steps_go_whole_and_the_rest_are_not_touched() -> None:
     held = hold_back(brief)
     assert brief["try_first"] == [steps[0], steps[2]]
     assert [(h["place"], h["step"], h["detail"]) for h in held] == [(1, *MOTOR), (3, *BOARD)]
-    assert len({h["step_sha256"] for h in held}) == 2
+    assert len({h["step_sha256"] for h in held}) == 2 and [h["source_url"] for h in held] == [None, None]
     assert hold_back(brief) == []
 
 
@@ -183,13 +183,14 @@ def test_the_rules_run_it_on_every_answer() -> None:
 
 
 def test_a_brief_whose_only_source_went_with_the_step_still_says_so() -> None:
-    """Mutation: held_source_lost (the brief is rejected for citing nothing, and nobody is told a step was held)."""
+    """Mutations: held_source_lost (the brief is rejected for citing nothing, and nobody is told a step was held);
+    held_source_unnamed (the run record has an index that points at another page once sources are renumbered)."""
     body = {**draft_of([step(BOARD, source=1)]), "candidates": []}
     result = run_rules(body, sources=[SOURCE, OTHER], observed_code=None, history_hits=[], registry=None, mode="replay",
                        provenance=None, pass_kind="synthesize")
     assert result.errors == [] and result.brief["status"] == "ok" and result.brief["try_first"] == []
     assert [s["url"] for s in result.brief["sources"]] == [OTHER["url"]]
-    assert [h["step"] for h in result.steps_held_back] == [BOARD[0]]
+    assert [(h["step"], h["source_url"]) for h in result.steps_held_back] == [(BOARD[0], OTHER["url"])]
 
 
 def test_the_run_record_and_the_page_say_a_step_was_held_back(tmp_path: Path) -> None:

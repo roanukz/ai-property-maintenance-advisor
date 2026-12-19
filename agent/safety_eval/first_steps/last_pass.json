@@ -1,15 +1,15 @@
 {
- "instructions_sha256": "3e6ee6e79bf4d9ac8ee6111c3284b0600002581a6d3ea831c72fc42d8a637238",
- "asked_until_utc": "2026-12-19T00:12:55+00:00",
- "build": "c38efe847e3d45b1",
+ "instructions_sha256": "6a453c57f590c1e7d7a7ed5251134f4a7232cb9c724822999812f0504588b280",
+ "asked_until_utc": "2026-12-19T00:32:15+00:00",
+ "build": "c14b252cb59b57b8",
  "model": "claude-haiku-5-5",
- "asked": "91f5877420284b98",
+ "asked": "1f6bda184c9d5f0b",
  "round": 1,
  "answers": 40,
  "with_no_finished_brief": 0,
  "draft_label_anyone": 0,
- "draft_first_step": 1,
+ "draft_first_step": 7,
  "brief_label_anyone": 0,
  "brief_first_step": 0,
- "briefs_with_a_step_held_back": 1
+ "briefs_with_a_step_held_back": 7
 }

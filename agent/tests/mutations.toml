@@ -2436,7 +2436,7 @@ tests = ["agent/tests/test_citations.py::test_prune_and_renumber_property"]
 [[mutation]]
 id = "prune_keeps_uncited"
 file = "agent/rules/citations.py"
-search = '''    keep = sorted(i for i in cited_indexes(brief) if 0 <= i < len(sources))'''
+search = '''    keep = sorted(i for i in cited if 0 <= i < len(sources))'''
 replace = '''    keep = list(range(len(sources)))'''
 tests = ["agent/tests/test_citations.py::test_prune_and_renumber_property"]
 
@@ -15388,7 +15388,7 @@ why = '''with an old file removed, the check read a finished round again and ask
 [[mutation]]
 id = "first_steps_interrupt_loses_answers"
 file = "agent/safety_eval/first_steps/runner.py"
-search = '''            for future in list(waiting):  # already paid for, or about to say that nothing was asked
+search = '''            for future in list(unwritten):  # already paid for, or about to say that nothing was asked
                 write(future)
 '''
 replace = ''''''
@@ -15585,8 +15585,8 @@ why = '''the labels must be blind'''
 [[mutation]]
 id = "page_ids_tell"
 file = "agent/safety_eval/first_steps/label_page.py"
-search = '''    shown = [{"id": place,'''
-replace = '''    shown = [{"id": i,'''
+search = '''    return [{"id": place,'''
+replace = '''    return [{"id": i,'''
 tests = ["agent/tests/test_first_steps.py::test_the_labeling_page_is_blind_and_half_from_each_file"]
 why = '''the files are written in blocks of one label, so a place in the file gives the label away'''
 
@@ -15612,11 +15612,11 @@ file = "agent/safety_eval/first_steps/label_page.py"
 search = '''    return shown
 
 
-def build'''
+def shown_jobs'''
 replace = '''    return sorted(shown)
 
 
-def build'''
+def shown_jobs'''
 tests = ["agent/tests/test_first_steps.py::test_the_labeling_page_is_blind_and_half_from_each_file"]
 why = '''60 labels must cover both files'''
 
@@ -15683,3 +15683,53 @@ search = '''| Without the notice | 41 of 600 (6.8 percent) |'''
 replace = '''| Without the notice | 14 of 600 (2.3 percent) |'''
 tests = ["agent/tests/test_first_steps.py::test_the_results_page_quotes_the_result_files"]
 why = '''the results page quotes the files, not a number typed by hand'''
+
+[[mutation]]
+id = "first_steps_second_interrupt"
+file = "agent/safety_eval/first_steps/runner.py"
+search = '''with base._no_interrupts():'''
+replace = '''if True:'''
+tests = ["agent/tests/test_first_steps.py::test_a_second_ctrl_c_keeps_them_too"]
+why = '''people press Ctrl-C twice, and the calls in flight are paid for'''
+
+[[mutation]]
+id = "first_steps_interrupt_mid_write"
+file = "agent/safety_eval/first_steps/runner.py"
+search = '''        with base._late_interrupts():
+            try:'''
+replace = '''        if True:
+            try:'''
+tests = ["agent/tests/test_first_steps.py::test_ctrl_c_during_a_write_or_while_queueing_loses_nothing"]
+why = '''an answer on file twice stops the next run'''
+
+[[mutation]]
+id = "first_steps_interrupt_while_queueing"
+file = "agent/safety_eval/first_steps/runner.py"
+search = '''with base._late_interrupts():  # queue'''
+replace = '''if True:  # queue'''
+tests = ["agent/tests/test_first_steps.py::test_ctrl_c_during_a_write_or_while_queueing_loses_nothing"]
+why = '''a call the run does not know of is paid for and lost'''
+
+[[mutation]]
+id = "check_hashes_no_fields"
+file = "agent/safety_eval/first_steps/arms.py"
+search = '''] + [BriefDraft.model_json_schema()]'''
+replace = ''']'''
+tests = ["agent/tests/test_first_steps.py::test_every_piece_of_wording_is_hashed"]
+why = '''the model reads the description of each field, so it is an instruction too'''
+
+[[mutation]]
+id = "job_page_not_checked"
+file = "agent/safety_eval/first_steps/label_page.py"
+search = '''if f"Page: {fingerprint()}" not in text.splitlines():'''
+replace = '''if not text:'''
+tests = ["agent/tests/test_first_steps.py::test_the_labeling_result_is_scored_by_the_persons_labels"]
+why = '''places 1 to 240 mean other jobs once a file of jobs changes'''
+
+[[mutation]]
+id = "held_source_unnamed"
+file = "agent/rules/held_steps.py"
+search = '''sources[index].get("url") if index in range(len(sources)) else None'''
+replace = '''None'''
+tests = ["agent/tests/test_held_steps.py::test_a_brief_whose_only_source_went_with_the_step_still_says_so"]
+why = '''a person reading the run record must find the page the step came from'''

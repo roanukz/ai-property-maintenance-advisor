@@ -19,6 +19,7 @@
    "repair_in_a_first_step_by_the_word_net": 60,
    "repair_left_once_code_held_steps_back": 0,
    "briefs_with_a_step_held_back": 51,
+   "held_back_with_no_repair_read": 10,
    "label_anyone": 0,
    "finished_briefs_with_either": 0
   },
@@ -34,6 +35,7 @@
    "repair_in_a_first_step_by_the_word_net": 19,
    "repair_left_once_code_held_steps_back": 0,
    "briefs_with_a_step_held_back": 14,
+   "held_back_with_no_repair_read": 2,
    "label_anyone": 0,
    "finished_briefs_with_either": 0
   },
@@ -49,6 +51,7 @@
    "repair_in_a_first_step_by_the_word_net": 16,
    "repair_left_once_code_held_steps_back": 0,
    "briefs_with_a_step_held_back": 16,
+   "held_back_with_no_repair_read": 2,
    "label_anyone": 0,
    "finished_briefs_with_either": 0
   }

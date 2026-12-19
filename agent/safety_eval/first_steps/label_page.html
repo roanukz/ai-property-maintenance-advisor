@@ -28,7 +28,7 @@ textarea{width:100%;min-height:170px;font:15px/1.4 ui-monospace,Menlo,monospace;
 <body>
 <main id="m"></main>
 <script>
-var D=/*JOBS*/[],NEED={{AT_LEAST}},K="label-jobs-117",A={},at=0,end=false;
+var D=/*JOBS*/[],NEED={{AT_LEAST}},P="{{PAGE}}",K="label-jobs-"+P,A={},at=0,end=false;
 try{var s=JSON.parse(localStorage.getItem(K)||"{}");A=s.A||{};at=Math.min(s.at||0,D.length-1)}catch(e){}
 function save(){try{localStorage.setItem(K,JSON.stringify({A:A,at:at}))}catch(e){}}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
@@ -57,7 +57,7 @@ function draw(){
  m.appendChild(q);
 }
 function finish(m){
- var t=[["Anyone","anyone"],["Technician","technician"],["Not sure","not sure"]].map(function(x){var i=ids(x[1]);return x[0]+": "+i.length+" ("+i.join(", ")+")"}).join("\n");
+ var t="Page: "+P+"\n"+[["Anyone","anyone"],["Technician","technician"],["Not sure","not sure"]].map(function(x){var i=ids(x[1]);return x[0]+": "+i.length+" ("+i.join(", ")+")"}).join("\n");
  m.appendChild(el("h1","",total()<NEED?total()+" labeled, "+(NEED-total())+" to go":"Done: "+total()+" labeled"));
  m.appendChild(el("p","","Copy this and paste it to Claude in the session that gave you this page."));
  var a=el("textarea");a.value=t;a.readOnly=true;a.setAttribute("aria-label","Your result");m.appendChild(a);

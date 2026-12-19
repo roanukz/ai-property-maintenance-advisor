@@ -114,29 +114,37 @@ def run(names: Sequence[str], caller: Caller, *, workers: int = WORKERS) -> dict
         done |= {arms.Job(name, line["n"]).key for line in read(name, path)}
     todo = [job for job in arms.jobs(*names) if job.key not in done]
     failure: BaseException | None = None
-    with ThreadPoolExecutor(max_workers=workers) as pool:
-        waiting = {pool.submit(caller.ask, job): job for job in todo}
+    pool = ThreadPoolExecutor(max_workers=workers)
+    unwritten: dict[Future[dict[str, Any] | None], arms.Job] = {}
 
-        def write(future: Future[dict[str, Any] | None]) -> None:
-            nonlocal failure
-            job = waiting.pop(future)
+    def write(future: Future[dict[str, Any] | None]) -> None:
+        """Record one finished call. A Ctrl-C waits until it is on disk, so it is never lost and never written twice."""
+        nonlocal failure
+        with base._late_interrupts():
             try:
                 line = future.result()
             except Exception as exc:
                 failure = failure or exc
-                return
+                line = None
             if line is not None:
-                base.append_line(paths[job.arm], line)
+                base.append_line(paths[unwritten[future].arm], line)
+            del unwritten[future]
 
-        try:
-            for future in as_completed(list(waiting)):
-                write(future)
-        except BaseException:
+    try:
+        with base._late_interrupts():  # queue every job first, so no call goes out that nobody waits for
+            for job in todo:
+                unwritten[pool.submit(caller.ask, job)] = job
+        for future in as_completed(list(unwritten)):
+            write(future)
+    except BaseException:
+        with base._no_interrupts():  # a second Ctrl-C does not drop the calls in flight
             caller.stopping.set()
-            print("stopping: waiting for the calls in flight", flush=True)
-            for future in list(waiting):  # already paid for, or about to say that nothing was asked
+            print("stopping: waiting up to 2 minutes for the calls in flight", flush=True)
+            for future in list(unwritten):  # already paid for, or about to say that nothing was asked
                 write(future)
-            raise
+        raise
+    finally:
+        pool.shutdown(wait=True)
     if failure is not None:
         raise failure
     return paths

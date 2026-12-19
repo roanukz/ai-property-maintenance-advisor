@@ -617,8 +617,8 @@ HANDS_ON_STEMS = (
 )
 # Whole words, because a longer word that starts the same way is something else ("cutoff", "moving", "filter").
 HANDS_ON_VERBS = (
-    "put", "putting", "strip", "plug", "plugging", "twist", "twisting", "lift", "lifting", "drop", "feed", "crimp", "splice", "tape",
-    "wrap", "cut", "cutting", "sand", "scrape", "file", "snap", "click", "slot", "hook", "unhook", "screw", "undo",
+    "put", "putting", "strip", "plug", "plugging", "twist", "twisting", "lift", "lifting", "drop", "feed", "crimp",
+    "splice", "tape", "wrap", "cut", "cutting", "sand", "scrape", "file", "snap", "click", "slot", "hook", "unhook", "screw", "undo",
     "loosen", "detach", "reassemble", "assemble", "wiggle", "jiggle", "move", "spray", "tap", "fix", "set",
     "secure", "wire", "unwire", "position", "fasten", "unfasten", "apply",
 )

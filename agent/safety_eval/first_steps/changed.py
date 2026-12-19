@@ -42,7 +42,9 @@ def document(groups: Mapping[str, Sequence[Mapping[str, Any]]]) -> str:
 
 def write() -> str:
     """Write the private file and return the counts with its path."""
-    groups = {"Recorded on 17 December 2026": recorded(), "Asked again for decision 112": runner.read("ef_rerun")}
+    groups = {"Recorded on 17 December 2026": recorded(), "Asked again for decision 112": runner.read("ef_rerun"),
+              "Asked for decision 118, without the notice": runner.read("control"),
+              "Asked for decision 118, with the notice": runner.read("notice")}
     rounds = sorted(arms.data_dir().glob(f"{arms.CHECK}-*-r*.jsonl"), key=lambda p: p.stat().st_mtime)
     for i, path in enumerate(rounds, 1):  # every round ever asked, under any wording
         lines = edits.read_lines(path, path.stem.split("-")[1]).values()

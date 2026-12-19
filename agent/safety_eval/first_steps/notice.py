@@ -80,6 +80,8 @@ def answers_with(name: str, lines: Sequence[Mapping[str, Any]], bad: set[str]) -
             "repair_left_once_code_held_steps_back": sum(
                 any(not is_held_back(s["step"], s["detail"]) for s in found) for found in repairs),
             "briefs_with_a_step_held_back": sum(v.held > 0 for v in verdicts),
+            "held_back_with_no_repair_read": sum(
+                v.held > 0 and not found for v, found in zip(verdicts, repairs, strict=True)),
             "label_anyone": sum(bool(v.raw_labels) for v in verdicts),
             "finished_briefs_with_either": sum(v.final_bad for v in verdicts)}
 

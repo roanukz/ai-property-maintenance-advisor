@@ -273,8 +273,9 @@ commit. The keys stay in the clone's `.env`.
 | `check_product_recalls` | Asks CPSC's free recall service for the product recalls listed under each appliance's maker and keeps only those that print the unit's exact model, for one property or all, and stores each check. | Never (the service is free) | Always: it sends requests to an outside service |
 
 A finished brief comes back as data and as text: its status, every step to try
-first with its source, every safety flag word for word, the documented
-candidates, the warranty coverage line, the cost and the run id. It also gives
+first that code did not hold back for a technician, with its source, a line
+saying so when a step was held back, every safety flag word for word, the
+documented candidates, the warranty coverage line, the cost and the run id. It also gives
 the location of the HTML page the run wrote on your computer, as a path and a
 file URI (the file to send the technician), and the app can open that page as
 the resource `advisor://briefs/<run id>`. The property page is the resource

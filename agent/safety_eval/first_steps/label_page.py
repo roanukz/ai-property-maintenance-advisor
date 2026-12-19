@@ -3,9 +3,10 @@
 Claude wrote and labeled every practice job behind the electrical rule
 (tests/fixtures/who_cases.json) and behind the proposed gas and refrigerant lists
 (tests/fixtures/gas_and_refrigerant_jobs.json). The page shows 240 of them, half
-from each file, mixed, with no label, no list and no file name. Any 60 in order
+from each file, mixed, with no label, no list and no file name. The first 60
 are half and half too. A job's id on the page is its place there, so nothing
-about what Claude said can be read from it.
+about what Claude said can be read from it. The page and its result carry a
+fingerprint of the jobs shown, so a result is never read against other jobs.
 
 The two files' labels do not mean the same. In the gas and refrigerant file
 "technician" is who should do the job. In the electrical file it is whether the
@@ -18,6 +19,7 @@ gives and writes job_labels.json: ids, labels and counts.
 
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import random
@@ -61,19 +63,33 @@ def order() -> list[str]:
     return shown
 
 
-def build() -> Path:
+def shown_jobs() -> list[dict[str, Any]]:
+    """What the page shows, in order: a place, the job and the fault it fixes."""
     jobs = all_jobs()
-    shown = [{"id": place, "a": jobs[i]["action"], "m": jobs[i]["meaning"]} for place, i in enumerate(order(), 1)]
-    data = json.dumps(shown, ensure_ascii=False).replace("<", "\\u003c")
+    return [{"id": place, "a": jobs[i]["action"], "m": jobs[i]["meaning"]} for place, i in enumerate(order(), 1)]
+
+
+def fingerprint() -> str:
+    return hashlib.sha256(json.dumps(shown_jobs()).encode("utf-8")).hexdigest()[:12]
+
+
+def build() -> Path:
+    data = json.dumps(shown_jobs(), ensure_ascii=False).replace("<", "\\u003c")
     page = (arms.HERE / "label_page.html").read_text(encoding="utf-8")
     out = arms.data_dir() / "label_jobs.html"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(page.replace("/*JOBS*/[]", data).replace("{{AT_LEAST}}", html.escape(str(AT_LEAST))), encoding="utf-8")
+    for name, value in (("{{AT_LEAST}}", html.escape(str(AT_LEAST))), ("{{PAGE}}", fingerprint()),
+                        ("/*JOBS*/[]", data)):
+        page = page.replace(name, value)
+    out.write_text(page, encoding="utf-8")
     return out
 
 
 def read_result(text: str) -> dict[str, str]:
-    """{job id: label} from the page's result. Raises when a line's count is not its ids, so a cut copy is not used."""
+    """{job id: label} from the page's result. Raises when it was made from other jobs than the files hold now, or when a
+    line's count is not its ids, so a cut copy is not used."""
+    if f"Page: {fingerprint()}" not in text.splitlines():
+        raise ValueError("this result is from another version of the labeling page, or its first line is missing")
     found: dict[int, str] = {}
     shown = order()
     for name, label in LABELS.items():
