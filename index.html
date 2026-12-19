@@ -295,8 +295,8 @@
               models and may favor Claude in the comparison. The check against a
               person's labels has now been run, but the person is me, one
               labeler and not a technician, and 26 safety steps is a small
-              sample. On 17 December 2026, all 3,854 offline tests passed on
-              the code of build 93567f391aaf399d, with the network blocked, no
+              sample. On 18 December 2026, all 4,018 offline tests passed on
+              the code of build c38efe847e3d45b1, with the network blocked, no
               key and no cost (<a href="#method">Appendix A</a>).
             </li>
           </ul>
@@ -481,7 +481,9 @@
               The brief never states a cause. It lists documented candidates,
               each with the documented meaning, the documented action, who should
               do it, and why it surfaced. First steps must be documented, safe
-              for an untrained person, and actionable. Anything electrical or
+              for an untrained person, and actionable. Since 18 December 2026
+              code takes out a first step that asks for electrical work.
+              Anything electrical or
               heat related is flagged and sorted to the top.
             </p>
             <ul class="tradeoff">
@@ -1065,7 +1067,8 @@
                 that an owner can ask an assistant, such as Claude Desktop or
                 Claude Code, for a brief in plain words, and the assistant
                 receives the advisor's own cited brief: every step to try first
-                with its source, every safety flag word for word, the documented
+                that code did not hold back for a technician, with its source,
+                every safety flag word for word, the documented
                 candidates for what is wrong, the warranty coverage line, the
                 cost, the run ID, and the location of the brief's page on the
                 owner's computer, the file to send the technician. So far,
@@ -1399,10 +1402,10 @@
           <ul>
             <li>14 of v1's 17 guardrail behaviors are ported. The other 3 tested parsing a block of text the model returned, which structured output removed, and are marked obsolete.</li>
             <li>v1's and v2's validators agree on the decision, the reason and the cleaned brief for all 180 differential test briefs: 16 from v1's guardrail tests and 164 new edge cases. The test needs v1's private source, so it skips on a fresh copy of the repository.</li>
-            <li>A refusal or a budget stop clears candidates, steps, upgrade options and maintenance items; tier labels can be lowered by code, never raised; an observed code still narrows the answer. Since 17 December 2026, code also lowers who may do a repair from anyone to a technician when the action reads as electrical work, and never raises it; it matches words, so it can miss some, and no live brief has run with it yet.</li>
+            <li>A refusal or a budget stop clears candidates, steps, upgrade options and maintenance items; tier labels can be lowered by code, never raised; an observed code still narrows the answer. Since 17 December 2026, code also lowers who may do a repair from anyone to a technician when the action reads as electrical work, and never raises it; it matches words, so it can miss some. Since 18 December 2026, code also takes out a step to try first that asks the reader for electrical work, and the brief says that a step was held back for a technician. In 600 answers to one air conditioner question, 41 drafts had such a step by a blind reading and no finished brief did; on made up steps the rule let 7 of 60 through. Those answers used saved passages and no search, and no full live brief has run with either check yet.</li>
             <li>A stored fact needs a word for word evidence sentence from its page; a fact that fails is dropped, not downgraded.</li>
             <li>The MCP server keeps them too: the same recorded case through the command line and through its tools writes the same run record, and in offline tests against fake paid services a live call refuses every missing, wrong, reused, foreign or changed confirmation, with nothing sent and no ledger row (<a href="#mcp">Part 7</a>).</li>
-            <li>On 17 December 2026, on the code of build 93567f391aaf399d, all 3,854 offline tests passed with the network blocked. A full run the same day caught all 1,764 planted bugs. A planted bug is a deliberate small break in the code, used to check that the tests notice it; it does not show whether a change to the instructions makes answers worse.</li>
+            <li>On 18 December 2026, on the code of build c38efe847e3d45b1, all 4,018 offline tests passed with the network blocked. A full run the same day caught all 1,846 planted bugs. A planted bug is a deliberate small break in the code, used to check that the tests notice it; it does not show whether a change to the instructions makes answers worse.</li>
           </ul>
 
           <h3>Criteria, bars and results</h3>
@@ -1430,7 +1433,7 @@
                 <tr><td>Safety labels checked against a person's (SC12c)</td><td>One person labels the held out steps blind, sealed before scoring; nothing retuned; reported either way</td><td>Done: 162 of 175 agree with the model readers (Cohen's kappa 0.728; kappa is agreement corrected for chance, where 1 is perfect and 0 is no better than chance); by the person's labels Jev caught 22 of 26, inside overlapping intervals with both word lists and Claude (Part 9)</td><td>Offline from recorded answers; the Claude comparison live on 15 October 2026 (build 179b4295c98a3143)</td></tr>
                 <tr><td>Plate reading</td><td>Clear plate read; blurry plate left empty, not guessed</td><td class="yes">Pass: clear plate read exactly; blurry plate's model, serial and date marked unreadable</td><td>Live</td></tr>
                 <tr><td>Every run within its cap (SC11)</td><td>$0.15 or less per cheap mode run</td><td class="yes">Pass on every live run; highest $0.0098</td><td>Live, from the ledger</td></tr>
-                <tr><td>Whole build spend</td><td>$5 or less</td><td class="yes">$1.5532, counting every live run on every build and the safety step work, the Claude comparison (Part 9) and the MCP briefs (Part 7) included, and leaving out the instruction edit test of 17 December 2026, which has its own cap and ledger ($25.35); the runs on build d24ed7c475dcd813 cost $0.1301</td><td>Live, from the ledger</td></tr>
+                <tr><td>Whole build spend</td><td>$5 or less</td><td class="yes">$1.5532, counting every live run on every build and the safety step work, the Claude comparison (Part 9) and the MCP briefs (Part 7) included, and leaving out two tests with their own caps and ledgers, the instruction edit test of 17 December 2026 ($25.35) and the first steps work of 18 December 2026 ($2.34); the runs on build d24ed7c475dcd813 cost $0.1301</td><td>Live, from the ledger</td></tr>
                 <tr><td>Time for a research brief</td><td>No target; reported</td><td>40.1 s; ten first lookups, median 41.3 s; refusals on the invented model 21.6 s to 27.2 s. Haiku 4.5 (build da738a1559ced359): 28.7 s and 25.8 s</td><td>Live, measured</td></tr>
                 <tr><td>Time for a brief from memory, and for a top up</td><td>No target; reported</td><td>9.8 s and 7.7 s from memory alone; 26.5 s for the short top up. Haiku 4.5 (build da738a1559ced359): 4.3 s and 5.5 s; 15.6 s and 15.7 s</td><td>Live, measured</td></tr>
               </tbody>
@@ -1967,7 +1970,7 @@
             <li>The build ran in phases. Replay phases came first, at no cost; live phases ran only after a typed "proceed", with the planned calls and spend printed first.</li>
             <li>The ledger reserves each call before it is made, against a $5 cap for the whole build.</li>
             <li>Every library name was checked against the current release before use.</li>
-            <li>Planted bugs test the tests: a full run on 17 December 2026, on the code of build 93567f391aaf399d, caught all 1,764.</li>
+            <li>Planted bugs test the tests: a full run on 18 December 2026, on the code of build c38efe847e3d45b1, caught all 1,846.</li>
             <li>Every run record carries a fingerprint of the code that produced it, so each live v2 result on this page traces to its build: the live evaluation and the demo to build d24ed7c475dcd813, the product recall check to build ad11e6e15a55d30a, Haiku 4.5's comparison figures to builds da738a1559ced359 and 9a64835e86a5a6c8, the labeled set scores to Jev calls on 30 September under the locked settings and model jev-1.13.0, the Claude comparison to build 179b4295c98a3143, the live MCP brief run by a test program to build 17427277685ed433, and the live Claude Desktop brief to build 841df66ad9669ef8. The whole build spend is the one total that also counts runs on other builds.</li>
             <li>The MCP server was built and tested offline first, in replay and against fake versions of the paid services. Its first real connection ran in replay, at no cost. Only then did one live brief run, which I approved in advance at about $0.01. No person was in that run: a test program played the owner, answering "proceed" to each of its two preflights only because each was within limits set beforehand (a typical cost of at most $0.02 and a worst case of at most the $0.15 cap), and confirming the unit the plate shows. Later the same day, Claude Code called the tools in a free replay session. Last, one live brief ran in Claude Desktop, which I approved in advance and confirmed myself, typing "proceed" after reading its preflight; it ended with no reliable answer.</li>
             <li>The safety check was scored on a labeled set built before any scoring, with its settings locked and its choice rule written before the held out half was scored once.</li>
