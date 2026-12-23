@@ -92,21 +92,34 @@ changed finder, and has not changed since.
 | Picks | 9 | 15 |
 | Right | 8 (89 percent, 95 percent interval 57 to 98) | 11 (73 percent, 48 to 89) |
 | Needed for 9 in 10 | 9 | 14 |
-| Texts with a sentence worth finding | 24 | 19 |
+| Texts with a sentence that counts | 24 (14 by the second test's rule) | 19 |
 | Of those, found | 8 | 11 |
-| Marked sentences on which the labelers agreed | 344 of 349 | 394 of 395 |
+| Marked sentences where the labelers agreed on whether it counts | 344 of 349 | 394 of 395 |
+| Same on both labels | 306 of 349 | 379 of 395 |
 
-Of the 4 wrong picks, 3 were about one fault, one section or one part and 1 was about
-wiring at installation. That is the risk decision 113 named: advice about one job,
-shown above another. Matching words did not tell the two apart.
+Of the changed finder's 4 wrong picks, 1 was about wiring at installation, a mistake
+decision 113 expected. The other 3 were about one fault, one section or one part:
+advice about one job that would be shown above another. Matching words did not tell
+these from a rule for the whole unit.
 
 **What was wrong with these tests:**
-- One count in the second part is wrong. Of the 16 pages the first finder missed, 8
-  only greet the new owner, not 6. With the 2 videos for homeowners, 10 of the 16 say
-  nothing about who should do repairs. The first test should not have counted them as
-  misses. That does not touch its picks, so it does not change its result.
-- The first finder had already been run over some of the later parts, to count the
-  passages it would change. No label was involved.
+- One count in the second part is wrong. Of the 16 pages the first finder missed, on
+  8, not 6, the only sentence that counts is a greeting to the new owner. With the 2
+  videos for homeowners, 10 of the 16 have no sentence on who should repair the unit
+  as a whole. The first test should not have counted them as misses. That does not
+  touch its picks, so it does not change its result.
+- The second text was less new than it sounds. 10 of the 15 picks were in later parts
+  of manuals whose first part had been used, and 8 of those were right. On pages not
+  used before, 3 of 5 were.
+- The first finder had already been run over some of that text, pages not used before
+  included, to count the passages it would change. No label was involved.
+- Near copies were not all left out of the first test. 10 of its 79 pages sit mostly
+  inside another of them, and 1 sits mostly inside a page the finder was written from.
+  Also, 6 of the 79 are about the same maker as the 28, not another. None of this
+  changed a pick: it picked nothing on the 6 or on the 1, and no two of its picks are copies.
+- The work was split among more sessions than the first part says. Two read each page
+  and two labeled each sentence, but 6 and 4 shared that in the first test, and 8 and 4
+  in the second.
 - The numbers are small. 11 of 15 could come from a finder that is right half of the
   time or almost 9 times in 10.
 - Every label came from Claude sessions. No person has read these pages.

@@ -3,7 +3,7 @@
   "algorithm": "sha256",
   "files": {
     "index.html": "8d5b895e3ba6f3f851d1acbd428c79391969e6d11d5d82a96d2c544602440afe",
-    "tool.html": "f7b92202255697b12d408277d227feec88a21a39d5199ad000dfcf76e753084e",
+    "tool.html": "c723110a81679a060414146269a249da5521016b2fea630e15790a2d3144a8a6",
     "src/demo.css": "f476de1fe63aa4c705fd09fa335c571f8a7953a8ffa1eeb3e727686a1884a787",
     "src/demo.js": "39f88c207231f91125ac7aeaad457358b3feba81cc137b1da6b4845042475885",
     "src/fixtures.js": "bce5577f70ac6eba98347564726d54d9d116bfe9dedfc78f3daf159f59ff967f",

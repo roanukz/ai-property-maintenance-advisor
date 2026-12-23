@@ -94,7 +94,7 @@ Roanuk labeled and added 9 false flags, so Roanuk chose to leave it a backup
 
 **Showing a page's own sentence on who should do the work** whenever its passages hold
 electrical work (decisions 113 and 120). The notice test supports the idea for one page.
-Code that finds the sentence had to be right in 9 of 10 picks on pages it was not written
+Code that finds the sentence had to be right in 9 of 10 picks on text it was not written
 from. The first version was right in 8 of 9, and a changed one in 11 of 15 on new text.
 Both missed, so the tool is unchanged. The rules were committed before each score:
 [`WHO_NOTICE_TEST.md`](WHO_NOTICE_TEST.md).

@@ -335,8 +335,8 @@ What it found, on 17 December 2026, for $25.35:
   A review found that 13 of the 80 unedited Haiku briefs told the reader, in a
   first step, to put the fan motor back or reconnect it to the circuit board. Two
   blind readings later found those 13 and one more. Code now holds such a step back
-  ([results](agent/safety_eval/first_steps/RESULTS.md)). Having code find each page's
-  own sentence on who should do the work, and show it to the model, missed its bar
+  ([results](agent/safety_eval/first_steps/RESULTS.md)). Code that finds each page's
+  own sentence on who should do the work, to show it to the model, missed its bar
   twice and is not in the tool (decision 120).
 
 Offline, the same 20 edits all fail tests, harmful and harmless alike. To

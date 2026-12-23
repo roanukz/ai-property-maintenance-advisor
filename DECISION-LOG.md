@@ -3346,17 +3346,18 @@ time.
 - **120. The tool does not add a page's own sentence on who should do the work.**
   Roanuk asked for the proposal in decision 113 to be built, and it was: a finder that
   returns the first sentence saying who a page or its repairs are for. It had to
-  be right in 9 of 10 picks on pages it was not written from, a bar committed before
+  be right in 9 of 10 picks on text it was not written from, a bar committed before
   each score. It missed twice, so its code was taken out and the tool is unchanged.
 
-| Finder | Rules committed | Picks right | Needed | Found, of the texts that have one |
+| Finder | Rules committed | Picks right | Needed | Found, of the texts with a sentence that counts |
 |---|---|---|---|---|
-| First | `a44bace` | 8 of 9 | 9 | 8 of 24 |
+| First | `a44bace` | 8 of 9 | 9 | 8 of 24 (8 of 14 by the second test's rule) |
 | Changed, on new text | `9c37c40` | 11 of 15 | 14 | 11 of 19 |
 
-- The wrong picks were advice about one part, one fault or the wiring of a new unit,
-  read as a rule for the whole unit. Rules on words did not tell these apart.
-- Claude Opus 5.6 sessions read every page in full and labeled each sentence without
+- The wrong picks were advice about one part, one fault, one section of a page or the
+  wiring of a new unit, read as a rule for the whole unit. Rules on words did not tell
+  these apart.
+- Claude Opus 5.6 sessions read all of the test text and labeled each sentence without
   seeing the finder. No person has checked them.
 - Decision 118 still stands: on one question, showing the manual's notice cut the bad
   first steps by about two thirds. What is missing is a safe way to find such
