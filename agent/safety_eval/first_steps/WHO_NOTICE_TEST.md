@@ -130,3 +130,7 @@ these from a rule for the whole unit.
 
 Both finders are in the commits named above, at `agent/research/who_notice.py`, and
 were taken out afterward. The pages and labels are private, like the rest of `data/`.
+
+Both commits were remade once, before they were first published, to take two sentences
+quoted from saved manuals out of a comment. The code and the rules are the same. Only
+the number of the first commit, named in the second part, changed with it.
