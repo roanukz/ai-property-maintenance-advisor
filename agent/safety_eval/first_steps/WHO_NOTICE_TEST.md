@@ -116,7 +116,11 @@ these from a rule for the whole unit.
 - Near copies were not all left out of the first test. 10 of its 79 pages sit mostly
   inside another of them, and 1 sits mostly inside a page the finder was written from.
   Also, 6 of the 79 are about the same maker as the 28, not another. None of this
-  changed a pick: it picked nothing on the 6 or on the 1, and no two of its picks are copies.
+  changed a pick: it picked nothing on the 6 or on the 1, and no two of the pages it
+  picked from are copies.
+- Some picks are the same stock sentence in different manuals. By their opening words
+  there are 7 different sentences among the 9 picks and 12 among the 15, so the tests
+  say even less than their counts suggest.
 - The work was split among more sessions than the first part says. Two read each page
   and two labeled each sentence, but 6 and 4 shared that in the first test, and 8 and 4
   in the second.
