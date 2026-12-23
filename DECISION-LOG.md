@@ -3335,3 +3335,40 @@ percent, 80 answers without the notice would have met that rule about a third of
 time.
 
 **Cost:** $2.0087 for the 1,200 answers, on the first steps ledger.
+
+## Two open questions closed, 22 December 2026
+
+**Decided:**
+- **119. The word list stays a backup.** Decision 116 asked whether the published word
+  list should add safety flags on every run, and not only when a call to Jev fails.
+  Roanuk chose to leave it as it is. On the 175 steps Roanuk labeled it would have
+  caught no safety step that Jev missed, and added 9 false flags. No code changed.
+- **120. The tool does not add a page's own sentence on who should do the work.**
+  Roanuk asked for the proposal in decision 113 to be built, and it was: a finder that
+  returns the first sentence saying who a page or its repairs are for. It had to
+  be right in 9 of 10 picks on pages it was not written from, a bar committed before
+  each score. It missed twice, so its code was taken out and the tool is unchanged.
+
+| Finder | Rules committed | Picks right | Needed | Found, of the texts that have one |
+|---|---|---|---|---|
+| First | `a44bace` | 8 of 9 | 9 | 8 of 24 |
+| Changed, on new text | `9c37c40` | 11 of 15 | 14 | 11 of 19 |
+
+- The wrong picks were advice about one part, one fault or the wiring of a new unit,
+  read as a rule for the whole unit. Rules on words did not tell these apart.
+- Claude Opus 5.6 sessions read every page in full and labeled each sentence without
+  seeing the finder. No person has checked them.
+- Decision 118 still stands: on one question, showing the manual's notice cut the bad
+  first steps by about two thirds. What is missing is a safe way to find such
+  a notice on any page. Code still takes the bad steps out (decision 112).
+- The rules, both results and what was wrong with the tests are in
+  [`WHO_NOTICE_TEST.md`](agent/safety_eval/first_steps/WHO_NOTICE_TEST.md).
+
+**The demo page now says what came after its recordings.** Its eight runs are from
+14 October 2026. Their briefs hold only four steps to try first and one repair marked
+"anyone". All five pass the checks of decisions 111 and 112 unchanged, and an offline
+test keeps that true. A new run could still differ, since decision 113 changed which
+passages the model is shown.
+
+**Cost:** nothing on any ledger. No paid call and no search was made, and the build is
+still `c14b252cb59b57b8`, so the live check of decision 115 did not need to run again.

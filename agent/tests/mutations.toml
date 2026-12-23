@@ -15750,3 +15750,29 @@ search = '''                except Exception as exc:  # a full disk'''
 replace = '''                except ZeroDivisionError as exc:  # a full disk'''
 tests = ["agent/tests/test_first_steps.py::test_answers_that_cannot_be_written_do_not_lose_the_others"]
 why = '''two answers are lost, and the others are paid for too'''
+
+[[mutation]]
+id = "installed_demo_later_checks_dropped"
+file = "tool.html"
+search = '''            <strong>Added since these recordings, in December 2026.</strong>
+'''
+replace = ''''''
+tests = ["agent/tests/test_build_demo.py::test_the_checks_added_since_change_nothing_in_the_recorded_briefs"]
+why = "a reader would take the recorded briefs for what the tool does now"
+
+[[mutation]]
+id = "demo_page_later_checks_dropped"
+file = "agent/replay/demo_page.html"
+search = '''            <strong>Added since these recordings, in December 2026.</strong>
+'''
+replace = ''''''
+tests = ["agent/tests/test_build_demo.py::test_the_checks_added_since_change_nothing_in_the_recorded_briefs"]
+why = "the next build of the demo would lose the note"
+
+[[mutation]]
+id = "demo_brief_step_now_held"
+file = "briefs/v2/t-88d15d19cba943ec.html"
+search = '''<strong>Check water level.</strong>'''
+replace = '''<strong>Reconnect the pump motor to the circuit board.</strong>'''
+tests = ["agent/tests/test_build_demo.py::test_the_checks_added_since_change_nothing_in_the_recorded_briefs"]
+why = "the page would say the recorded steps pass while one does not"

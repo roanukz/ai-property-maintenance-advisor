@@ -11,7 +11,9 @@ mutations.toml.
 
 from __future__ import annotations
 
+import html
 import json
+import re
 import shutil
 import sqlite3
 from datetime import date
@@ -21,6 +23,8 @@ import pytest
 
 from agent import build_info, config
 from agent.replay import build_demo, check_demo, privacy_diff
+from agent.rules.held_steps import is_held_back
+from agent.rules.who import is_electrical_work
 
 ROOT = config.REPO_ROOT
 FIXTURES = Path(__file__).resolve().parent / "fixtures" / "demo"
@@ -589,6 +593,33 @@ def test_installed_demo_shows_the_safety_check() -> None:
     js = (ROOT / "src" / "demo.js").read_text(encoding="utf-8")
     assert "stepSafety(c), stepBrief(c)" in js and "Jev raised a flag the writer left off" in js
     assert "This page does not judge which steps are safety steps." in js
+
+
+def test_the_checks_added_since_change_nothing_in_the_recorded_briefs() -> None:
+    """The demo page says so, and says the checks came after its recordings. Every step to try first and every
+    documented action in the eight cases' briefs is put through both checks as they are now. Mutations
+    installed_demo_later_checks_dropped, demo_page_later_checks_dropped and demo_brief_step_now_held."""
+    demo = build_demo.parse_fixtures((ROOT / "src" / "fixtures.js").read_text(encoding="utf-8"))
+    steps_seen, anyone = 0, 0
+    for path in sorted((ROOT / "briefs" / "v2").glob("*.html")):
+        page = path.read_text(encoding="utf-8")
+        steps = [(_text(a), _text(b)) for a, b in re.findall(r"<li[^>]*>\s*<strong>(.*?)</strong>\s*<p>(.*?)</p>", page, re.S)]
+        assert not [s for s in steps if is_held_back(s[0].removeprefix("SAFETY: "), s[1])], path.name
+        cells = [[_text(c) for c in re.findall(r"<td>(.*?)</td>", row, re.S)] for row in re.findall(r"<tr.*?</tr>", page, re.S)]
+        rows = [c for c in cells if len(c) == 6 and c[3] == "Anyone"]
+        assert not [c for c in rows if is_electrical_work(c[2], c[1])], path.name
+        steps_seen, anyone = steps_seen + len(steps), anyone + len(rows)
+    assert steps_seen == sum((c.get("outcome") or {}).get("try_first_steps") or 0 for c in demo["cases"])
+    assert (steps_seen, anyone) == (4, 1)  # the page gives both numbers
+    for page_path in (ROOT / "tool.html", ROOT / "agent" / "replay" / "demo_page.html"):
+        text = " ".join(page_path.read_text(encoding="utf-8").split())
+        assert "Added since these recordings, in December 2026." in text, page_path.name
+        assert ('The recorded briefs hold four steps to try first and one repair marked "anyone", and all five pass those '
+                "checks unchanged.") in text, page_path.name
+
+
+def _text(markup: str) -> str:
+    return html.unescape(re.sub(r"<a .*?</a>|<[^>]+>", " ", markup, flags=re.S)).strip()
 
 
 def _fallback_run(status: str = "partial", **step: object) -> object:

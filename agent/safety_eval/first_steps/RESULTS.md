@@ -6,7 +6,7 @@ Haiku 5.5 briefs written with the shipped instructions for one air conditioner
 fault, a step to try first told the reader to put the fan motor back or reconnect
 it to the circuit board. The instructions say those steps must be safe for an
 untrained person, and nothing in code checked them. This page is what was done
-about it on 18 December 2026. The decisions are 112 to 118 in `DECISION-LOG.md`.
+about it on 18 and 22 December 2026. The decisions are 112 to 120 in `DECISION-LOG.md`.
 
 The answers in the first three sections come from Claude Haiku 5.5 and one question:
 a Trane air conditioner showing the fault code EF, with passages picked by hand from
@@ -80,7 +80,8 @@ Its 80 recorded answers, 40 each from Claude Haiku 5.5 and Claude Sonnet 5.5, ar
 a hot tub that does not warm up. That test scored it as if Jev, the paid safety check, had not answered. Asked now, Jev flags
 80 of 80 of those heater steps, where the writer alone flagged 10 of 80. Letting the
 backup word list run every time would have caught nothing new on the 175 steps
-Roanuk labeled and added 9 false flags, so it stays a backup.
+Roanuk labeled and added 9 false flags, so Roanuk chose to leave it a backup
+(decision 119).
 
 ## Proposed, not in the tool
 
@@ -88,8 +89,15 @@ Roanuk labeled and added 9 false flags, so it stays a backup.
   electrical list. On 120 practice jobs written by sessions that never saw them,
   they sent 50 of 58 technician jobs to a technician and left 60 of 62 everyday jobs
   alone. They wait for a person's labels.
-- **Showing a page's own words on who should do the work** whenever its passages
-  hold electrical work (decision 113). The notice test supports it for one page.
+
+## Tried, and not in the tool
+
+**Showing a page's own sentence on who should do the work** whenever its passages hold
+electrical work (decisions 113 and 120). The notice test supports the idea for one page.
+Code that finds the sentence had to be right in 9 of 10 picks on pages it was not written
+from. The first version was right in 8 of 9, and a changed one in 11 of 15 on new text.
+Both missed, so the tool is unchanged. The rules were committed before each score:
+[`WHO_NOTICE_TEST.md`](WHO_NOTICE_TEST.md).
 
 ## The numbers behind the counts
 

@@ -256,8 +256,6 @@ SYNTH_SOURCE_TOKEN_BUDGET = 11_200
 SYNTH_PROMPT_TOKENS_ESTIMATE = 3_000
 # Characters kept on each side of a matched term when cutting an excerpt.
 EXCERPT_WINDOW_CHARS = 200
-# The longest sentence on who should do the work that may join a page's excerpts, a fifth of the limit (decision 120).
-WHO_NOTICE_MAX_CHARS = 300
 # Symptom words shorter than this are not used as excerpt anchors.
 EXCERPT_MIN_SYMPTOM_WORD_CHARS = 4
 

@@ -76,3 +76,40 @@ changed finder is compared with any label.
   parts, so the bar here is 14 of 15.
 - If it misses again, the sentence does not go into the tool, and there is no third
   try in this round.
+
+---
+
+# The second result, 22 December 2026
+
+The second part was committed as `9c37c40`, before any label was compared with the
+changed finder, and has not changed since.
+
+**The changed finder missed the bar too, by more.** The sentence is not in the tool.
+
+| | First finder | Changed finder |
+|---|---|---|
+| Blind text | 79 pages | 97 parts of 78 pages |
+| Picks | 9 | 15 |
+| Right | 8 (89 percent, 95 percent interval 57 to 98) | 11 (73 percent, 48 to 89) |
+| Needed for 9 in 10 | 9 | 14 |
+| Texts with a sentence worth finding | 24 | 19 |
+| Of those, found | 8 | 11 |
+| Marked sentences on which the labelers agreed | 344 of 349 | 394 of 395 |
+
+Of the 4 wrong picks, 3 were about one fault, one section or one part and 1 was about
+wiring at installation. That is the risk decision 113 named: advice about one job,
+shown above another. Matching words did not tell the two apart.
+
+**What was wrong with these tests:**
+- One count in the second part is wrong. Of the 16 pages the first finder missed, 8
+  only greet the new owner, not 6. With the 2 videos for homeowners, 10 of the 16 say
+  nothing about who should do repairs. The first test should not have counted them as
+  misses. That does not touch its picks, so it does not change its result.
+- The first finder had already been run over some of the later parts, to count the
+  passages it would change. No label was involved.
+- The numbers are small. 11 of 15 could come from a finder that is right half of the
+  time or almost 9 times in 10.
+- Every label came from Claude sessions. No person has read these pages.
+
+Both finders are in the commits named above, at `agent/research/who_notice.py`, and
+were taken out afterward. The pages and labels are private, like the rest of `data/`.
