@@ -42,3 +42,37 @@ each sentence whose labels would change the score. No person has labeled these p
   does not go into the tool. There is no bar for misses, because a missed page
   leaves the tool as it is today. They are counted and published.
 - The finder is scored once. A changed finder needs new pages.
+
+---
+
+# The first result, and a second test
+
+Everything above was committed first, as `a44bace`, and has not changed.
+
+**The first finder missed its bar.** 8 of its 9 picks on the 79 blind pages were
+right (89 percent). The wrong one was about a single part. 24 pages had a sentence
+that counts, and it found 8 of them. Of the 16 it missed, 6 only greet the new owner
+and 2 say a video is for homeowners. Those say who the page is for, so the rule
+above counts them, but they do not say who should do repairs. That finder is not in
+the tool.
+
+The two sessions that labeled the sentences agreed on 344 of 349.
+
+**A changed finder, on new text.** The finder was changed after reading those 79
+pages, so they are used up. The second test is written and committed before the
+changed finder is compared with any label.
+
+- **The new blind text:** 97 parts of saved pages, each at most 40,000 characters,
+  that no reader and no version of the finder had been checked against. 61 are from
+  pages not used before. The rest are later parts of long manuals whose first part
+  was. A part that shares three tenths of its text with anything used before was left
+  out. Some name no electrical work, so the tool would never look in them; they test
+  the finder all the same.
+- **The reading** is as in the first test, with one kind added: "owner", a sentence
+  that only greets the owner or says the page is for owners or homeowners. It does not
+  count as a sentence worth finding, and picking one is wrong.
+- **The score and the bar are the same:** at least 9 in 10 picks right. Before any
+  label was made, the changed finder was counted to pick a sentence in 15 of the 97
+  parts, so the bar here is 14 of 15.
+- If it misses again, the sentence does not go into the tool, and there is no third
+  try in this round.

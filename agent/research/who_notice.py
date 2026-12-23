@@ -34,9 +34,9 @@ _PERSON = (r"(?:technicians?|electricians?|personnel|persons?|people|individuals
            r"|contractors?|installers?|plumbers?|dealers?|professionals?|engineers?|speciali[sz]ts?|mechanics?"
            r"|agenc(?:y|ies)|agents?|cent(?:er|re)s?|organi[sz]ations?|compan(?:y|ies)|providers?|representatives?)")
 # "qualified personnel", "a licensed and insured HVAC contractor", "an electrician", "a service technician".
-_WHO = (rf"(?:{_QUALIFIED}\b(?:[\s,/-]+[\w&-]+){{0,5}}?[\s,/-]+{_PERSON}"
+_WHO = (rf"(?:{_QUALIFIED}\b(?:[\s,/-]+(?:\[[\d:]+\]|[\w&-]+)){{0,5}}?[\s,/-]+{_PERSON}"
         rf"|electricians?|(?:service|repair|hvac|spa|pool)\s+(?:technicians?|personnel|professionals?|agents?)"
-        rf"|professionals?|technicians?|your\s+(?:\w+\s+){{0,2}}?dealer)\b")
+        rf"|professionals?|technicians?|experts?|your\s+(?:\w+\s+){{0,2}}?dealer)\b")
 _WORK = (r"(?:servic(?:e|es|ed|ing)|repair(?:s|ed|ing)?|fix(?:ed|ing)?|maint(?:enance|ain|ained|aining)|troubleshoot(?:ing)?"
          r"|electrical\s+(?:work|repairs?|connections?|service)|diagnos(?:e|ed|is|ing|tics?))\b")
 _DOCUMENT = (r"(?:information|manual|guide|documents?|instructions?|article|bulletin|publication|literature|procedures?"
@@ -64,10 +64,12 @@ _NOTICES = tuple(re.compile(p, re.IGNORECASE | re.DOTALL) for p in (
     rf"\b(?:must|should|shall|to)\s+(?:only\s+)?be\s+(?:\w+,?\s+){{0,3}}?(?:serviced|repaired|maintained)\b{_GAP}{{0,40}}?"
     rf"\bby\s+{_GAP}{{0,30}}?{_WHO}",
     rf"\bhave\s+(?:all\s+)?{_WORK}{_GAP}{{0,30}}?\b{_DONE}\b{_GAP}{{0,20}}?\bby\s+{_GAP}{{0,30}}?{_WHO}",
+    rf"\b{_WORK}{_GAP}{{0,120}}?\bleft\s+to\s+{_GAP}{{0,30}}?{_WHO}",
     rf"\b(?:refer|leave)\s+(?:all\s+|any\s+)?(?:\w+\s+){{0,2}}?{_WORK}{_GAP}{{0,40}}?\bto\s+{_GAP}{{0,30}}?{_WHO}",
     # anyone who does the work must be trained
     r"\b(?:anyone|any\s+(?:individual|person)|(?:individuals|persons|people|technicians)\s+who|all\s+(?:persons|personnel))\b"
     rf"{_GAP}{{0,60}}?\b{_WORK}{_GAP}{{0,60}}?\b(?:must|should|shall)\b{_GAP}{{0,40}}?\b{_QUALIFIED}\b",
+    rf"\b{_WORK}{_GAP}{{0,80}}?\bby\s+(?:an?\s+|any\s+)?(?:unqualified|untrained|unlicensed|inexperienced)\b",
     rf"\b{_WORK}{_GAP}{{0,120}}?\brequires?\s+{_GAP}{{0,30}}?(?:{_WHO}|(?:knowledge|training|skills?)\b)",
     rf"\brequires?\s+(?:{_QUALIFIED}\s+)+{_WORK}",
     rf"\b{_WORK}{_GAP}{{0,80}}?\b(?:dangerous|hazardous)\b{_GAP}{{0,60}}?(?:{_WHO}|\b(?:knowledge|training)\b)",
@@ -77,16 +79,24 @@ _NOTICES = tuple(re.compile(p, re.IGNORECASE | re.DOTALL) for p in (
     rf"\b(?:do\s+not|don['\u2019]?t|never|should\s+not|must\s+not|not)\s+(?:attempt\s+(?:to\s+)?|try\s+(?:to\s+)?)?"
     rf"(?:\w+\s+(?:or\s+|and\s+)?){{0,3}}?{_WORK}{_GAP}{{0,60}}?\b{_YOURSELF}",
     r"\bno\s+(?:user|owner|customer|homeowner)[\s-]+serviceable\b",
+    r"\bdo\s+not\s+(?:\w+\s+){0,8}?attempt\s+(?:to\s+make\s+)?(?:any\s+)?(?:electrical\s+)?(?:repairs|servicing|service)\b",
+    rf"\bnot\s+(?:intended|meant|designed)\s+(?:for|to\s+be\s+used\s+by)\s+{_GAP}{{0,20}}?"
+    r"\b(?:homeowners?|owners?|consumers?|do-it-yourself\w*)\b",
 ))
 # About one fault, one part or one task, so it does not speak for the unit.
 _ONE_CASE = re.compile(
     r"\b(?:if(?!\s+you\s+(?:are\s+not|aren['\u2019]t)\s+(?:\w+\s+){0,3}?" + _QUALIFIED + r"\b)"
     r"|when(?!\s+(?:servic|repair|perform|working))|whenever|once|until|in\s+(?:this|that|the|such)\s+(?:case|event|instance)|should\s+(?:you|the|any)"
-    r"|cords?|refrigerants?|leaks?|children|recovery|this\s+(?:issue|problem|is))\b", re.IGNORECASE)
+    r"|cords?|refrigerants?(?!\s+system)|leaks?|children|recovery"
+    r"|(?:this|these|it|they)\s+(?:is|are|must|should|shall|can|may|needs?|requires?|issue|problem|part|procedure|operation"
+    r"|step|task|job)"
+    r"|(?<!heat\s)pumps?|motors?|elements?|compressors?|valves?|(?:control|circuit)\s+boards?|thermostats?|sensors?|fuses?"
+    r"|capacitors?|ignit(?:or|er|ion)s?|burners?|blowers?|annual(?:ly)?|yearly|once\s+a)\b", re.IGNORECASE)
 _WARRANTY = re.compile(r"\b(?:warrant(?:y|ies)|void(?:s|ed)?|claims?|coverage|covered)\b", re.IGNORECASE)
 _ADVERTISEMENT = re.compile(
     r"\b(?:our|we(?!\s+(?:strongly\s+|highly\s+)?(?:recommend|advise|suggest))|we['\u2019]\w+|quote|today|near\s+you"
     r"|call\s+now|(?:schedule|book)\s+(?:an?|your|now|online|service|repair))\b", re.IGNORECASE)
+_SPLIT_WORD = re.compile(r"\u00ad\s*")
 # Where a sentence ends: a stop before a space, a blank line, a bullet, a table's bar.
 _END = re.compile(r"[.!?][)\"'\u201d\u2019]?(?=\s|$)|\n\s*\n|\s[|\u2022\u25cf\u25aa*]\s|\n\s*[-#\u2022\u25cf\u25aa*]")
 
@@ -104,28 +114,41 @@ def sentences(text: str) -> Iterator[tuple[int, int]]:
         start = end
 
 
-def _speaks_for_the_unit(sentence: str) -> re.Match[str] | None:
-    if _WARRANTY.search(sentence) or _ADVERTISEMENT.search(sentence) or _ONE_CASE.search(sentence):
-        return None
-    return next((m for p in _NOTICES if (m := p.search(sentence))), None)
+def _about_something_else(words: str) -> bool:
+    return any(p.search(words) for p in (_WARRANTY, _ADVERTISEMENT, _ONE_CASE))
+
+
+def _first(text: str, limit: int) -> tuple[int, int] | None:
+    for start, end in sentences(text):
+        said = next((m for p in _NOTICES if (m := p.search(text, start, end))), None)
+        if said is None:
+            continue
+        if end - start > limit:
+            if said.end() - start > limit:  # a long run of text with no stop in it: begin at the words that matter
+                start = said.start()
+            if said.end() - start > limit:
+                continue
+            end = start + limit
+            while not (text[end - 1].isspace() or text[end].isspace()):  # never past the match, which ends a word
+                end -= 1
+            end = start + len(text[start:end].rstrip())
+        if not _about_something_else(text[start:end]):
+            return start, end
+    return None
 
 
 def find(text: str, limit: int = config.WHO_NOTICE_MAX_CHARS) -> tuple[int, int] | None:
     """(start, end) of the page's first such sentence, or None. One longer than `limit` is cut after a whole word, and
     left out when the words that say who do not fit."""
-    for start, end in sentences(text):
-        said = _speaks_for_the_unit(text[start:end])
-        if said is None:
-            continue
-        if end - start > limit:
-            first, last = start + said.start(), start + said.end()
-            if last - start > limit:  # a long run of text with no stop in it: begin at the words that matter
-                start = first
-            if last - start > limit:
-                continue
-            end = start + limit
-            while not (text[end - 1].isspace() or text[end].isspace()):  # never past `last`, which ends a word
-                end -= 1
-            end = start + len(text[start:end].rstrip())
-        return start, end
-    return None
+    if _SPLIT_WORD.search(text) is None:
+        return _first(text, limit)
+    # A PDF can leave a soft hyphen and a space inside a word ("quali- fied"): read past them, and answer in places of
+    # the page as it is.
+    kept, places, at = [], [], 0
+    for gap in [*_SPLIT_WORD.finditer(text), None]:
+        stop = len(text) if gap is None else gap.start()
+        kept.append(text[at:stop])
+        places.extend(range(at, stop))
+        at = stop if gap is None else gap.end()
+    found = _first("".join(kept), limit)
+    return None if found is None else (places[found[0]], places[found[1] - 1] + 1)
